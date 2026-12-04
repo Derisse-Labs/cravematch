@@ -1,4 +1,5 @@
 import { useMemo, useState } from "react";
+import type { KeyboardEvent } from "react";
 
 import { MapPinIcon } from "@/components/icons";
 import { PlaceRow } from "@/components/place-row";
@@ -32,8 +33,10 @@ export function LocationsScreen({ food, roomCode, places, preferenceSummary, onL
   return (
     <div ref={sheet.containerRef} className="relative min-h-0 flex-1 overflow-hidden">
       {/* Map fills the area above the half-height sheet, so its pin stays visible. */}
+      {/* While the sheet is dragged the map iframe must not take the pointer: a cross-origin frame
+          swallows the moves and the release, and the sheet would stay stuck mid-drag. */}
       <div
-        className="absolute inset-x-0 top-0 bg-fill"
+        className={`absolute inset-x-0 top-0 bg-fill ${sheet.isDragging ? "pointer-events-none" : ""}`}
         style={{ height: sheet.halfTop !== null ? sheet.halfTop + 28 : "calc(50% + 28px)" }}
       >
         <MapPlaceholder />
@@ -64,23 +67,28 @@ export function LocationsScreen({ food, roomCode, places, preferenceSummary, onL
         style={sheet.sheetStyle}
       >
         <div
-          aria-expanded={isFull}
-          aria-label={isFull ? "Collapse list" : "Expand list"}
-          className="shrink-0 cursor-grab touch-none px-4 pb-3"
-          onClick={sheet.toggle}
-          role="button"
-          tabIndex={0}
-          onKeyDown={(event) => {
-            if (event.key === "Enter" || event.key === " ") {
-              event.preventDefault();
-              sheet.toggle();
-            }
-          }}
+          className={`shrink-0 touch-none px-4 pb-3 ${sheet.canExpand ? "cursor-grab" : ""}`}
+          {...(sheet.canExpand
+            ? {
+                "aria-expanded": isFull,
+                "aria-label": isFull ? "Collapse list" : "Expand list",
+                onClick: sheet.toggle,
+                onKeyDown: (event: KeyboardEvent<HTMLDivElement>) => {
+                  if (event.key === "Enter" || event.key === " ") {
+                    event.preventDefault();
+                    sheet.toggle();
+                  }
+                },
+                role: "button",
+                tabIndex: 0,
+              }
+            : undefined)}
           {...sheet.dragHandlers}
         >
+          {/* The grabber only appears when there is more list to reveal. */}
           <div
             className={`mx-auto mb-2.5 mt-[6px] h-[5px] w-9 rounded-full bg-label-tertiary ${
-              sheet.canExpand || isFull ? "" : "invisible"
+              sheet.canExpand ? "" : "invisible"
             }`}
           />
           <h1 className="text-[22px] font-bold leading-7">
@@ -90,6 +98,7 @@ export function LocationsScreen({ food, roomCode, places, preferenceSummary, onL
         </div>
 
         <ul
+          ref={sheet.listRef}
           className={`min-h-0 border-t-[0.5px] border-separator pb-[env(safe-area-inset-bottom)] [&>li+li]:border-t-[0.5px] [&>li+li]:border-separator ${
             isFull ? "overflow-y-auto overscroll-contain" : "touch-none overflow-hidden"
           }`}

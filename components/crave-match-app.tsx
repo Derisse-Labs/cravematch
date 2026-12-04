@@ -6,6 +6,7 @@ import { MatchScreen } from "@/components/match-screen";
 import { PreferencesScreen } from "@/components/preferences-screen";
 import { SwipeScreen } from "@/components/swipe-screen";
 import { Toast } from "@/components/toast";
+import { errorCopy } from "@/lib/error-copy";
 import type { Step } from "@/lib/types";
 import { useRoomSession } from "@/lib/use-room-session";
 import { useSwipeGesture } from "@/lib/use-swipe-gesture";
@@ -31,6 +32,8 @@ export function CraveMatchApp() {
     disabled: session.step !== "swipe" || !session.currentFood,
   });
 
+  const error = errorCopy(session.error);
+
   // Remember the step we came from to pick the transition (state adjusted during render).
   const [steps, setSteps] = useState({ current: session.step, previous: session.step });
   if (steps.current !== session.step) {
@@ -46,7 +49,7 @@ export function CraveMatchApp() {
         >
           {session.step === "home" ? (
             <HomeScreen
-              error={session.error}
+              error={error}
               isLoading={session.isLoading}
               joinCode={session.joinCode}
               onCreateRoom={session.createRoomSession}
@@ -93,7 +96,7 @@ export function CraveMatchApp() {
         </div>
 
         {/* Home shows its errors inline; every other screen uses the toast. */}
-        <Toast message={session.step === "home" ? "" : session.error} />
+        <Toast message={session.step === "home" ? "" : error} />
       </div>
     </div>
   );

@@ -46,7 +46,7 @@ export function PlaceRow({ place, rank, selected, onSelect }: PlaceRowProps) {
             {place.tags.length > 0 ? ` · ${place.tags.join(", ")}` : ""}
           </p>
           <a
-            className="mt-3 inline-flex h-9 items-center rounded-full bg-fill px-4 text-[15px] font-semibold text-label transition-opacity active:opacity-60 active:duration-0"
+            className="relative after:absolute after:inset-x-0 after:-inset-y-1 after:content-[''] mt-3 inline-flex h-9 items-center rounded-full bg-fill px-4 text-[15px] font-semibold text-label transition-opacity active:opacity-60 active:duration-0"
             href={place.googleMapsUrl}
             rel="noreferrer"
             target="_blank"

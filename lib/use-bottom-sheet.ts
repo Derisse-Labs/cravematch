@@ -1,4 +1,4 @@
-import { useCallback, useLayoutEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
 import type { CSSProperties, HTMLAttributes, PointerEvent as ReactPointerEvent } from "react";
 
 import { usePrefersReducedMotion } from "@/lib/use-reduced-motion";
@@ -29,11 +29,12 @@ export function useBottomSheet() {
   const reducedMotion = usePrefersReducedMotion();
   const containerRef = useRef<HTMLDivElement>(null);
   const sheetRef = useRef<HTMLDivElement>(null);
+  const listRef = useRef<HTMLUListElement>(null);
   const dragRef = useRef<DragState | null>(null);
   const suppressClickRef = useRef(false);
 
   const [sizes, setSizes] = useState({ container: 0, sheet: 0 });
-  const [snap, setSnap] = useState<SheetSnap>("half");
+  const [requestedSnap, setSnap] = useState<SheetSnap>("half");
   const [dragTranslate, setDragTranslate] = useState<number | null>(null);
 
   useLayoutEffect(() => {
@@ -53,7 +54,17 @@ export function useBottomSheet() {
   }, []);
 
   const halfTranslate = Math.max(0, sizes.sheet - sizes.container * HALF_VISIBLE);
+  // When everything already fits at half there is nothing to expand to.
+  const canExpand = halfTranslate > 0;
+  const snap: SheetSnap = canExpand ? requestedSnap : "half";
   const restTranslate = snap === "full" ? 0 : halfTranslate;
+
+  // The list only scrolls at full: collapsing must bring its top rows back into view.
+  useEffect(() => {
+    if (snap === "half" && listRef.current) {
+      listRef.current.scrollTop = 0;
+    }
+  }, [snap]);
   const translate = dragTranslate ?? restTranslate;
 
   const onPointerDown = useCallback(
@@ -126,7 +137,9 @@ export function useBottomSheet() {
       const current = drag.startTranslate + (event.clientY - drag.startY);
       const velocity = event.type === "pointercancel" ? 0 : drag.velocity;
 
-      if (velocity <= -FLICK_VELOCITY) {
+      if (!canExpand) {
+        setSnap("half");
+      } else if (velocity <= -FLICK_VELOCITY) {
         setSnap("full");
       } else if (velocity >= FLICK_VELOCITY) {
         setSnap("half");
@@ -135,7 +148,7 @@ export function useBottomSheet() {
       }
       setDragTranslate(null);
     },
-    [halfTranslate],
+    [canExpand, halfTranslate],
   );
 
   const dragHandlers: HTMLAttributes<HTMLElement> = {
@@ -150,8 +163,10 @@ export function useBottomSheet() {
       suppressClickRef.current = false;
       return;
     }
-    setSnap((current) => (current === "full" ? "half" : "full"));
-  }, []);
+    if (canExpand) {
+      setSnap(snap === "full" ? "half" : "full");
+    }
+  }, [canExpand, snap]);
 
   const sheetStyle: CSSProperties = {
     transform: `translate3d(0, ${translate}px, 0)`,
@@ -166,11 +181,13 @@ export function useBottomSheet() {
   return {
     containerRef,
     sheetRef,
+    listRef,
     snap,
     sheetStyle,
     dragHandlers,
     toggle,
     halfTop,
-    canExpand: halfTranslate > 0,
+    canExpand,
+    isDragging: dragTranslate !== null,
   };
 }

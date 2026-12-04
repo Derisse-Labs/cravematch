@@ -17,8 +17,20 @@ type PreferencesScreenProps = {
 const MAX_LENGTH = 140;
 const SUGGESTIONS = ["cheap", "close", "top rated", "cozy", "date night"];
 
+const suggestionPattern = (suggestion: string, flags = "i") => new RegExp(`\\b${suggestion}\\b`, flags);
+
 function hasSuggestion(prompt: string, suggestion: string) {
-  return prompt.toLowerCase().includes(suggestion);
+  return suggestionPattern(suggestion).test(prompt);
+}
+
+/** Remove a suggestion's words and tidy the commas and spaces it leaves behind. */
+function removeSuggestion(prompt: string, suggestion: string) {
+  return prompt
+    .replace(suggestionPattern(suggestion, "gi"), "")
+    .replace(/\s*,(\s*,)+/g, ",")
+    .replace(/\s+,/g, ",")
+    .replace(/\s{2,}/g, " ")
+    .replace(/^[\s,]+|[\s,]+$/g, "");
 }
 
 function appendSuggestion(prompt: string, suggestion: string) {
@@ -82,11 +94,16 @@ export function PreferencesScreen({
               <button
                 key={suggestion}
                 aria-pressed={selected}
-                className={`h-9 rounded-full px-3.5 text-[15px] font-medium transition-opacity active:opacity-60 active:duration-0 ${
+                className={`relative after:absolute after:inset-x-0 after:-inset-y-1 after:content-[''] h-9 rounded-full px-3.5 text-[15px] font-medium transition-opacity active:opacity-60 active:duration-0 ${
                   selected ? "bg-label text-bg" : "bg-fill text-label"
                 }`}
-                disabled={selected}
-                onClick={() => setPrompt((current) => appendSuggestion(current, suggestion))}
+                onClick={() =>
+                  setPrompt((current) =>
+                    hasSuggestion(current, suggestion)
+                      ? removeSuggestion(current, suggestion)
+                      : appendSuggestion(current, suggestion),
+                  )
+                }
                 type="button"
               >
                 {suggestion}
