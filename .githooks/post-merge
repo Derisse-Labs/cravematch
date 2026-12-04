@@ -1,0 +1,80 @@
+#!/usr/bin/env bash
+# post-merge: once main has been updated (`git pull` or `git merge` while on main),
+# delete the local branches whose work is now in main, and remove the worktrees
+# that have them checked out.
+#
+# A branch counts as merged when GitHub merged it with any of its three buttons:
+#   - merge commit: the branch tip is in main, but not on main's own line of commits
+#   - rebase:       every commit of the branch has an equal commit in main
+#   - squash:       the branch's whole change equals a commit in main
+# A branch with no commits of its own (just created from main) is never deleted.
+# A worktree with uncommitted changes is kept, and so is its branch.
+#
+# Enable once per clone:  git config core.hooksPath .githooks
+# Skip for one command:   SKIP_BRANCH_CLEANUP=1 git pull
+
+set -u
+MAIN=main
+
+[ "${SKIP_BRANCH_CLEANUP:-}" = 1 ] && exit 0
+current=$(git symbolic-ref --quiet --short HEAD) || exit 0
+[ "$current" = "$MAIN" ] || exit 0
+
+main_line=$(git rev-list --first-parent "$MAIN")
+
+worktree_for() {
+  git worktree list --porcelain | awk -v ref="refs/heads/$1" '
+    /^worktree / { path = substr($0, 10) }
+    $0 == "branch " ref { print path }'
+}
+
+merge_kind() {
+  local b=$1 tip base tmp cherry
+  tip=$(git rev-parse "$b")
+
+  # No commits of its own: tip sits on main's own line. Leave it alone.
+  printf '%s\n' "$main_line" | grep -qx "$tip" && return 1
+
+  if git merge-base --is-ancestor "$tip" "$MAIN"; then
+    echo merged; return 0
+  fi
+
+  cherry=$(git cherry "$MAIN" "$tip")
+  if [ -n "$cherry" ] && ! printf '%s\n' "$cherry" | grep -q '^+'; then
+    echo rebased; return 0
+  fi
+
+  base=$(git merge-base "$MAIN" "$tip") || return 1
+  tmp=$(git commit-tree "$tip^{tree}" -p "$base" -m squash-check) || return 1
+  if [ "$(git cherry "$MAIN" "$tmp" | cut -c1)" = "-" ]; then
+    echo squashed; return 0
+  fi
+  return 1
+}
+
+deleted=0
+for b in $(git for-each-ref --format='%(refname:short)' refs/heads); do
+  [ "$b" = "$MAIN" ] && continue
+  kind=$(merge_kind "$b") || continue
+
+  wt=$(worktree_for "$b")
+  if [ -n "$wt" ]; then
+    if git worktree remove "$wt" 2>/dev/null; then
+      echo "post-merge: removed worktree $wt"
+    else
+      echo "post-merge: kept worktree $wt and branch $b (uncommitted or untracked files)"
+      continue
+    fi
+  fi
+
+  # -d refuses squashed/rebased branches because git cannot see them in main;
+  # merge_kind has already proven their changes are there.
+  if git branch -D "$b" >/dev/null; then
+    echo "post-merge: deleted branch $b ($kind into $MAIN)"
+    deleted=$((deleted + 1))
+  fi
+done
+
+git worktree prune
+[ "$deleted" -gt 0 ] && echo "post-merge: $deleted branch(es) cleaned up. Remote branches are untouched."
+exit 0
