@@ -17,7 +17,11 @@ export function PlaceRow({ place, rank, selected, onSelect }: PlaceRowProps) {
         onClick={onSelect}
         type="button"
       >
-        <span className="w-5 shrink-0 text-center text-[17px] font-semibold tabular-nums text-label-secondary">
+        <span
+          className={`flex h-6 w-6 shrink-0 items-center justify-center rounded-[6px] text-[15px] font-semibold tabular-nums transition-colors ${
+            selected ? "bg-accent text-on-accent" : "text-label-secondary"
+          }`}
+        >
           {rank}
         </span>
         <span className="min-w-0 flex-1">
@@ -35,7 +39,7 @@ export function PlaceRow({ place, rank, selected, onSelect }: PlaceRowProps) {
       </button>
 
       {selected ? (
-        <div className="pb-4 pl-12 pr-4">
+        <div className="pb-4 pl-[52px] pr-4">
           <p className="text-[15px] leading-5">{place.address}</p>
           <p className="mt-1 text-[15px] leading-5 text-label-secondary">
             {place.reviewCount.toLocaleString()} reviews

@@ -1,5 +1,6 @@
 import type { CSSProperties, HTMLAttributes } from "react";
 
+import { sizedImage } from "@/lib/image-url";
 import type { FoodItem } from "@/lib/types";
 
 type SwipeCardProps = {
@@ -25,7 +26,7 @@ export function SwipeCard({ food, style, isTop, pointerHandlers, likeStampStyle,
         alt={isTop ? food.name : ""}
         className="pointer-events-none h-full w-full object-cover"
         draggable={false}
-        src={food.image}
+        {...sizedImage(food.image, 440, 640)}
       />
       <div className="pointer-events-none absolute inset-x-0 bottom-0 h-2/5 bg-gradient-to-t from-black/70 to-transparent" />
       <h2 className="pointer-events-none absolute inset-x-0 bottom-0 p-5 text-[28px] font-bold leading-[34px] text-white">

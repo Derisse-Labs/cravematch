@@ -40,7 +40,7 @@ export function HomeScreen({ joinCode, error, isLoading, onJoinCodeChange, onCre
     <>
       <div className="flex min-h-0 flex-1 flex-col overflow-y-auto overscroll-contain px-4 pt-[calc(env(safe-area-inset-top)+20px)]">
         <h1 className="text-[34px] font-bold leading-[41px] tracking-[-0.01em]">CraveMatch</h1>
-        <p className="mt-1 text-[17px] leading-[22px] text-label-secondary">
+        <p className="mt-1 text-balance text-[17px] leading-[22px] text-label-secondary">
           Swipe dishes together. Eat the one you both like.
         </p>
 

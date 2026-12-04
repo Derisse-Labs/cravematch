@@ -11,7 +11,7 @@ type TopBarProps = {
 
 export function TopBar({ title, subtitle, onClose, trailing }: TopBarProps) {
   return (
-    <header className="shrink-0 pt-[env(safe-area-inset-top)]">
+    <header className="relative shrink-0 pt-[env(safe-area-inset-top)]">
       <div className="grid h-[52px] grid-cols-[1fr_auto_1fr] items-center px-2">
         <div className="flex">{onClose ? <CloseButton onClick={onClose} /> : null}</div>
         <div className="min-w-0 text-center">

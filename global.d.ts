@@ -19,6 +19,10 @@ declare module "canvas-confetti" {
     reset(): void;
   }
 
-  const confetti: Confetti;
+  interface ConfettiModule extends Confetti {
+    create(canvas: HTMLCanvasElement, options?: { resize?: boolean; disableForReducedMotion?: boolean }): Confetti;
+  }
+
+  const confetti: ConfettiModule;
   export default confetti;
 }

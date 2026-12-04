@@ -21,7 +21,10 @@ type DragState = {
   velocity: number;
 };
 
-/** A two-snap bottom sheet driven by pointer events and a CSS transform. */
+/**
+ * A two-snap bottom sheet driven by pointer events and a CSS transform. The sheet is as tall as
+ * its content (capped by CSS), so "full" never opens onto empty space.
+ */
 export function useBottomSheet() {
   const reducedMotion = usePrefersReducedMotion();
   const containerRef = useRef<HTMLDivElement>(null);
@@ -157,6 +160,9 @@ export function useBottomSheet() {
     visibility: sizes.sheet > 0 ? "visible" : "hidden",
   };
 
+  // Where the sheet's top edge rests at the half snap, so content above it can centre in what stays visible.
+  const halfTop = sizes.container > 0 ? sizes.container - (sizes.sheet - halfTranslate) : null;
+
   return {
     containerRef,
     sheetRef,
@@ -164,5 +170,7 @@ export function useBottomSheet() {
     sheetStyle,
     dragHandlers,
     toggle,
+    halfTop,
+    canExpand: halfTranslate > 0,
   };
 }
