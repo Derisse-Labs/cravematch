@@ -1,5 +1,3 @@
-"use client";
-
 import { HomeScreen } from "@/components/home-screen";
 import { LocationsScreen } from "@/components/locations-screen";
 import { MatchScreen } from "@/components/match-screen";

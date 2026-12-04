@@ -5,21 +5,20 @@
 - Two phones join the same room code, like foods, and both see a match when they overlap.
 
 ## Hard Constraints
-- Next.js App Router.
+- Vite + React + TypeScript PWA (`vite-plugin-pwa`), Tailwind v4.
 - Single page only. No route-based UI flow.
-- No authentication.
-- No database.
-- No external APIs.
+- Rooms live in self-hosted Supabase (schema `cravematch`); players sign in anonymously.
 - Use only the static food data in `lib/foods.ts`.
-- Sync with polling, not WebSockets.
+- Sync with Supabase Realtime, with a slow poll as fallback.
 - Keep the app fast and simple.
 
 ## Architecture
-- `app/page.tsx` only mounts the client app.
+- `index.html` + `src/main.tsx` mount the client app; global styles in `src/index.css`.
 - UI lives in `components/`.
 - Logic and business rules live in `lib/`.
-- API handlers call `lib/room-service.ts`.
-- In-memory rooms are stored in `lib/room-store.ts`.
+- `lib/supabase.ts` creates the client and the anonymous session.
+- `lib/room-client.ts` talks to Supabase (RPCs `create_room`, `join_room`, `leave_room`; tables `rooms`, `room_members`, `likes`).
+- Schema and RLS: `db/migrations/`. Matches are set by a database trigger.
 
 ## UI References
 - Use `ui-samples/swipe-screen.html` for swipe-screen styling direction.
@@ -39,7 +38,7 @@
 - The result screen transition is local to each device.
 
 ## Local Demo Notes
-- Run `npm run dev`.
+- Copy `.env.example` to `.env` and set the Supabase URL and anon key.
+- Run `pnpm dev`.
 - App binds to `0.0.0.0` for local network testing.
 - Open the host machine LAN IP on both phones.
-- In-memory room data resets on server restart.

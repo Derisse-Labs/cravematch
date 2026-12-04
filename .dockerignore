@@ -1,0 +1,17 @@
+node_modules
+dist
+dev-dist
+.git
+.gitignore
+.env
+.env.*
+!.env.example
+.DS_Store
+.next
+.playwright-mcp
+ui-samples
+bootstrap
+db
+Dockerfile
+.dockerignore
+*.log
