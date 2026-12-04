@@ -1,12 +1,13 @@
-// Generates the placeholder PWA icons in public/ (a white heart on the CraveMatch basil green).
-// Run with `pnpm icons`. Replace the PNGs with real artwork whenever you have it.
+// Generates the PWA icons in public/: a white heart holding a bowl-and-chopsticks outline,
+// on the CraveMatch accent. The geometry matches public/favicon.svg (64-unit grid).
+// Run with `pnpm icons` after changing BG or the shapes below.
 import { writeFileSync } from "node:fs";
 import { deflateSync } from "node:zlib";
 
-// Flat fill: TOP and BOTTOM are kept so a vertical gradient stays one edit away.
-const TOP = [31, 107, 69];
-const BOTTOM = [31, 107, 69];
+const BG = [31, 107, 69]; // keep in step with favicon.svg fill
+const HEART = [255, 255, 255];
 const SAMPLES = 4;
+const STROKE = 2.5;
 
 const crcTable = Array.from({ length: 256 }, (_, n) => {
   let c = n;
@@ -29,30 +30,54 @@ function chunk(type, data) {
   return Buffer.concat([length, body, crc]);
 }
 
-// Heart curve (x^2 + y^2 - 1)^3 - x^2 y^3 <= 0, scaled to ~55% of the icon so it sits in the maskable safe zone.
-function inHeart(px, py, size) {
-  const scale = size * 0.21;
-  const x = (px - size / 2) / scale;
-  const y = -(py - size * 0.53) / scale;
-  const a = x * x + y * y - 1;
-  return a * a * a - x * x * y * y * y <= 0;
+// Heart = diamond (16,33)-(32,17)-(48,33)-(32,49) plus two circles on its upper edges.
+// It stays inside the maskable safe zone (radius 25.6 around the centre).
+const R = Math.SQRT2 * 8;
+function inHeart(x, y) {
+  if (Math.abs(x - 32) + Math.abs(y - 33) <= 16) return true;
+  return Math.hypot(x - 24, y - 25) <= R || Math.hypot(x - 40, y - 25) <= R;
+}
+
+function segmentDistance(x, y, [ax, ay, bx, by]) {
+  const dx = bx - ax;
+  const dy = by - ay;
+  const t = Math.max(0, Math.min(1, ((x - ax) * dx + (y - ay) * dy) / (dx * dx + dy * dy)));
+  return Math.hypot(x - (ax + t * dx), y - (ay + t * dy));
+}
+
+// Bowl: rim line, lower half-circle, small foot. Chopsticks: two lines rising from the rim.
+const SEGMENTS = [
+  [21.5, 30, 42.5, 30],
+  [29.5, 43, 34.5, 43],
+  [30, 30, 41, 17],
+  [34, 30, 45, 20],
+];
+const BOWL = { cx: 32, cy: 30, r: 10.5 };
+
+function onOutline(x, y) {
+  const half = STROKE / 2;
+  if (SEGMENTS.some((segment) => segmentDistance(x, y, segment) <= half)) return true;
+  return y >= BOWL.cy && Math.abs(Math.hypot(x - BOWL.cx, y - BOWL.cy) - BOWL.r) <= half;
+}
+
+function colorAt(x, y) {
+  return inHeart(x, y) && !onOutline(x, y) ? HEART : BG;
 }
 
 function png(size) {
   const raw = Buffer.alloc((size * 3 + 1) * size);
-  for (let y = 0; y < size; y += 1) {
-    const row = y * (size * 3 + 1);
-    const t = y / (size - 1);
-    const bg = TOP.map((c, i) => c + (BOTTOM[i] - c) * t);
-    for (let x = 0; x < size; x += 1) {
-      let hits = 0;
+  const unit = 64 / size;
+  for (let py = 0; py < size; py += 1) {
+    const row = py * (size * 3 + 1);
+    for (let px = 0; px < size; px += 1) {
+      const sum = [0, 0, 0];
       for (let sy = 0; sy < SAMPLES; sy += 1) {
         for (let sx = 0; sx < SAMPLES; sx += 1) {
-          if (inHeart(x + (sx + 0.5) / SAMPLES, y + (sy + 0.5) / SAMPLES, size)) hits += 1;
+          const color = colorAt((px + (sx + 0.5) / SAMPLES) * unit, (py + (sy + 0.5) / SAMPLES) * unit);
+          for (let i = 0; i < 3; i += 1) sum[i] += color[i];
         }
       }
-      const cover = hits / (SAMPLES * SAMPLES);
-      for (let i = 0; i < 3; i += 1) raw[row + 1 + x * 3 + i] = Math.round(bg[i] + (255 - bg[i]) * cover);
+      for (let i = 0; i < 3; i += 1) raw[row + 1 + px * 3 + i] = Math.round(sum[i] / (SAMPLES * SAMPLES));
     }
   }
   const header = Buffer.alloc(13);
