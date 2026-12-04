@@ -41,13 +41,14 @@ export function CraveMatchApp() {
           />
         ) : null}
 
-        {session.step === "swipe" && session.currentFood ? (
+        {session.step === "swipe" ? (
           <SwipeScreen
             currentFood={session.currentFood}
             error={session.error}
             onLeaveRoom={session.leaveRoom}
             nextFood={session.nextFood}
             onLike={swipeGesture.triggerLike}
+            onRestart={session.restartDeck}
             onSkip={swipeGesture.triggerSkip}
             pointerHandlers={swipeGesture.pointerHandlers}
             role={session.role}
