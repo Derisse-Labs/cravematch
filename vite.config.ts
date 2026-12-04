@@ -38,13 +38,13 @@ export default defineConfig(({ mode }) => {
         manifest: {
           name: "CraveMatch",
           short_name: "CraveMatch",
-          description: "Minimal Tinder for Vietnamese food in Da Nang",
+          description: "Swipe Vietnamese dishes with a friend and eat the one you both like.",
           start_url: "/",
           scope: "/",
           display: "standalone",
           orientation: "portrait",
-          background_color: "#fff7f4",
-          theme_color: "#ff5f40",
+          background_color: "#f2f2f7",
+          theme_color: "#f2f2f7",
           icons: [
             { src: "pwa-192x192.png", sizes: "192x192", type: "image/png" },
             { src: "pwa-512x512.png", sizes: "512x512", type: "image/png" },

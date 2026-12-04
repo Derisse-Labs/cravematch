@@ -1,5 +1,8 @@
-import { useCallback, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import type { CSSProperties, HTMLAttributes, PointerEvent as ReactPointerEvent } from "react";
+
+import { haptic } from "@/lib/haptics";
+import { usePrefersReducedMotion } from "@/lib/use-reduced-motion";
 
 type SwipeGestureOptions = {
   onLike: () => void | Promise<void>;
@@ -8,76 +11,145 @@ type SwipeGestureOptions = {
 };
 
 type SwipeDirection = "left" | "right";
+type Phase = "idle" | "dragging" | "returning" | "flying";
+type Point = { x: number; y: number };
+type Sample = { x: number; t: number };
 
-const SWIPE_THRESHOLD = 90;
-const SWIPE_FLYOUT_X = 520;
-const SWIPE_DURATION_MS = 160;
+const SWIPE_THRESHOLD = 110; // px of horizontal travel that commits a swipe
+const FLICK_VELOCITY = 0.55; // px/ms; a faster release commits even below the threshold
+const FLICK_MIN_DISTANCE = 24;
+const RETURN_MS = 460;
+const SPRING_EASING = "cubic-bezier(0.18, 0.89, 0.32, 1.22)";
+const FLY_EASING = "cubic-bezier(0.25, 0.6, 0.35, 1)";
+const SAMPLE_WINDOW_MS = 90;
+const BACK_SCALE = 0.94;
+const BACK_OFFSET_Y = 14;
+const REST: Point = { x: 0, y: 0 };
+
+const clamp = (value: number, min: number, max: number) => Math.min(max, Math.max(min, value));
+
+function releaseVelocity(samples: Sample[]) {
+  if (samples.length < 2) {
+    return 0;
+  }
+
+  const first = samples[0];
+  const last = samples[samples.length - 1];
+  const elapsed = last.t - first.t;
+
+  return elapsed > 0 ? (last.x - first.x) / elapsed : 0;
+}
 
 export function useSwipeGesture({ onLike, onSkip, disabled = false }: SwipeGestureOptions) {
-  const [offsetX, setOffsetX] = useState(0);
-  const [isAnimating, setIsAnimating] = useState(false);
-  const [useTransition, setUseTransition] = useState(false);
+  const reducedMotion = usePrefersReducedMotion();
+  const [offset, setOffset] = useState<Point>(REST);
+  const [phase, setPhase] = useState<Phase>("idle");
+  const [flyMs, setFlyMs] = useState(260);
 
+  const offsetRef = useRef<Point>(REST);
+  const phaseRef = useRef<Phase>("idle");
+  const startRef = useRef<Point>(REST);
+  const samplesRef = useRef<Sample[]>([]);
   const pointerIdRef = useRef<number | null>(null);
-  const startXRef = useRef(0);
+  const timerRef = useRef<number | undefined>(undefined);
+
+  const update = useCallback((nextPhase: Phase, nextOffset: Point) => {
+    phaseRef.current = nextPhase;
+    offsetRef.current = nextOffset;
+    setPhase(nextPhase);
+    setOffset(nextOffset);
+  }, []);
+
+  useEffect(() => () => window.clearTimeout(timerRef.current), []);
 
   const finishSwipe = useCallback(
-    (direction: SwipeDirection) => {
-      if (disabled || isAnimating) {
+    (direction: SwipeDirection, velocity = 0) => {
+      if (disabled || phaseRef.current === "flying") {
         return;
       }
 
+      window.clearTimeout(timerRef.current);
       const callback = direction === "right" ? onLike : onSkip;
+      haptic("tap");
 
-      setIsAnimating(true);
-      setUseTransition(true);
-      setOffsetX(direction === "right" ? SWIPE_FLYOUT_X : -SWIPE_FLYOUT_X);
-
-      window.setTimeout(() => {
+      if (reducedMotion) {
+        update("idle", REST);
         void callback();
+        return;
+      }
 
-        window.requestAnimationFrame(() => {
-          setUseTransition(false);
-          setOffsetX(0);
-          setIsAnimating(false);
-        });
-      }, SWIPE_DURATION_MS);
+      const sign = direction === "right" ? 1 : -1;
+      const from = offsetRef.current;
+      const targetX = sign * Math.max(window.innerWidth, 430) * 1.25;
+      const slope = Math.abs(from.x) > 12 ? from.y / Math.abs(from.x) : 0;
+      const targetY = clamp(from.y + slope * Math.abs(targetX - from.x) * 0.6, -320, 320);
+      const speed = Math.max(Math.abs(velocity), 1.6);
+      const duration = clamp(Math.abs(targetX - from.x) / speed, 200, 340);
+
+      setFlyMs(duration);
+      update("flying", { x: targetX, y: targetY });
+
+      timerRef.current = window.setTimeout(() => {
+        // Reset and advance in the same batch so the next card never renders off-screen.
+        update("idle", REST);
+        void callback();
+      }, duration);
     },
-    [disabled, isAnimating, onLike, onSkip],
+    [disabled, onLike, onSkip, reducedMotion, update],
   );
 
-  const resetSwipe = useCallback(() => {
-    setUseTransition(true);
-    setOffsetX(0);
+  const springBack = useCallback(() => {
+    if (reducedMotion) {
+      update("idle", REST);
+      return;
+    }
 
-    window.setTimeout(() => {
-      setUseTransition(false);
-    }, SWIPE_DURATION_MS);
-  }, []);
+    update("returning", REST);
+    timerRef.current = window.setTimeout(() => {
+      if (phaseRef.current === "returning") {
+        update("idle", REST);
+      }
+    }, RETURN_MS);
+  }, [reducedMotion, update]);
 
   const onPointerDown = useCallback(
     (event: ReactPointerEvent<HTMLDivElement>) => {
-      if (disabled || isAnimating) {
+      if (disabled || phaseRef.current === "flying" || pointerIdRef.current !== null) {
         return;
       }
 
+      window.clearTimeout(timerRef.current);
+      event.currentTarget.setPointerCapture(event.pointerId);
       pointerIdRef.current = event.pointerId;
-      startXRef.current = event.clientX;
-      setUseTransition(false);
+
+      // Pick the card up from where it is (it may still be springing back).
+      const current = offsetRef.current;
+      startRef.current = { x: event.clientX - current.x, y: event.clientY - current.y / 0.35 };
+      samplesRef.current = [{ x: event.clientX, t: event.timeStamp }];
+      update("dragging", current);
     },
-    [disabled, isAnimating],
+    [disabled, update],
   );
 
-  const onPointerMove = useCallback(
-    (event: ReactPointerEvent<HTMLDivElement>) => {
-      if (disabled || isAnimating || pointerIdRef.current !== event.pointerId) {
-        return;
-      }
+  const onPointerMove = useCallback((event: ReactPointerEvent<HTMLDivElement>) => {
+    if (pointerIdRef.current !== event.pointerId || phaseRef.current !== "dragging") {
+      return;
+    }
 
-      setOffsetX(event.clientX - startXRef.current);
-    },
-    [disabled, isAnimating],
-  );
+    const samples = samplesRef.current;
+    samples.push({ x: event.clientX, t: event.timeStamp });
+    while (samples.length > 2 && event.timeStamp - samples[0].t > SAMPLE_WINDOW_MS) {
+      samples.shift();
+    }
+
+    const next = {
+      x: event.clientX - startRef.current.x,
+      // Vertical travel follows the finger with resistance.
+      y: (event.clientY - startRef.current.y) * 0.35,
+    };
+    offsetRef.current = next;
+    setOffset(next);
+  }, []);
 
   const onPointerEnd = useCallback(
     (event: ReactPointerEvent<HTMLDivElement>) => {
@@ -87,19 +159,26 @@ export function useSwipeGesture({ onLike, onSkip, disabled = false }: SwipeGestu
 
       pointerIdRef.current = null;
 
-      if (offsetX >= SWIPE_THRESHOLD) {
-        finishSwipe("right");
+      if (phaseRef.current !== "dragging") {
         return;
       }
 
-      if (offsetX <= -SWIPE_THRESHOLD) {
-        finishSwipe("left");
-        return;
-      }
+      const { x } = offsetRef.current;
+      const velocity = event.type === "pointercancel" ? 0 : releaseVelocity(samplesRef.current);
+      const flicked =
+        Math.abs(velocity) >= FLICK_VELOCITY &&
+        Math.abs(x) >= FLICK_MIN_DISTANCE &&
+        Math.sign(velocity) === Math.sign(x);
 
-      resetSwipe();
+      if (x >= SWIPE_THRESHOLD || (flicked && x > 0)) {
+        finishSwipe("right", velocity);
+      } else if (x <= -SWIPE_THRESHOLD || (flicked && x < 0)) {
+        finishSwipe("left", velocity);
+      } else {
+        springBack();
+      }
     },
-    [finishSwipe, offsetX, resetSwipe],
+    [finishSwipe, springBack],
   );
 
   const pointerHandlers = useMemo<HTMLAttributes<HTMLDivElement>>(
@@ -112,29 +191,46 @@ export function useSwipeGesture({ onLike, onSkip, disabled = false }: SwipeGestu
     [onPointerDown, onPointerEnd, onPointerMove],
   );
 
-  const cardStyle = useMemo<CSSProperties>(() => {
-    const rotation = offsetX / 18;
+  // -1 (fully toward skip) .. 1 (fully toward like)
+  const progress = clamp(offset.x / SWIPE_THRESHOLD, -1, 1);
+  const lift = Math.abs(progress);
 
-    return {
-      transform: `translateX(${offsetX}px) rotate(${rotation}deg)`,
-      transition: useTransition ? `transform ${SWIPE_DURATION_MS}ms ease-out` : undefined,
-      cursor: isAnimating ? "grabbing" : "grab",
-      willChange: "transform",
-    };
-  }, [isAnimating, offsetX, useTransition]);
+  const transition =
+    phase === "flying" ? `${flyMs}ms ${FLY_EASING}` : phase === "returning" ? `${RETURN_MS}ms ${SPRING_EASING}` : "";
 
-  const triggerLike = useCallback(() => {
-    finishSwipe("right");
-  }, [finishSwipe]);
+  const cardStyle: CSSProperties = {
+    transform: `translate3d(${offset.x}px, ${offset.y}px, 0) rotate(${clamp(offset.x / 22, -16, 16)}deg)`,
+    transformOrigin: "50% 100%",
+    transition: transition ? `transform ${transition}` : "none",
+    touchAction: "none",
+    cursor: phase === "dragging" ? "grabbing" : "grab",
+    willChange: "transform",
+  };
 
-  const triggerSkip = useCallback(() => {
-    finishSwipe("left");
-  }, [finishSwipe]);
+  const backCardStyle: CSSProperties = {
+    transform: `translate3d(0, ${(1 - lift) * BACK_OFFSET_Y}px, 0) scale(${BACK_SCALE + (1 - BACK_SCALE) * lift})`,
+    transformOrigin: "50% 100%",
+    transition: transition ? `transform ${transition}` : "none",
+  };
+
+  const stampOpacity = (value: number) => clamp((value * SWIPE_THRESHOLD - 16) / (SWIPE_THRESHOLD - 16), 0, 1);
+  const stampTransition = phase === "dragging" ? "none" : "opacity 180ms ease-out";
+  const likeStampStyle: CSSProperties = { opacity: stampOpacity(progress), transition: stampTransition };
+  const nopeStampStyle: CSSProperties = { opacity: stampOpacity(-progress), transition: stampTransition };
+
+  const triggerLike = useCallback(() => finishSwipe("right"), [finishSwipe]);
+  const triggerSkip = useCallback(() => finishSwipe("left"), [finishSwipe]);
 
   return {
+    progress,
     cardStyle,
+    backCardStyle,
+    likeStampStyle,
+    nopeStampStyle,
     pointerHandlers,
     triggerLike,
     triggerSkip,
   };
 }
+
+export type SwipeGesture = ReturnType<typeof useSwipeGesture>;

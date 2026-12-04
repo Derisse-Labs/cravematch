@@ -1,0 +1,39 @@
+import { useEffect, useState } from "react";
+
+import { ExclamationIcon } from "@/components/icons";
+
+const AUTO_DISMISS_MS = 5000;
+
+/** Error banner at the top of the screen; tap to dismiss, hides itself after a few seconds. */
+export function Toast({ message }: { message: string }) {
+  const [dismissed, setDismissed] = useState("");
+
+  useEffect(() => {
+    if (!message) {
+      return;
+    }
+    setDismissed("");
+    const timer = window.setTimeout(() => setDismissed(message), AUTO_DISMISS_MS);
+    return () => window.clearTimeout(timer);
+  }, [message]);
+
+  if (!message || dismissed === message) {
+    return null;
+  }
+
+  return (
+    <div className="pointer-events-none absolute inset-x-0 top-0 z-50 px-3 pt-[calc(env(safe-area-inset-top)+8px)]">
+      <button
+        className="anim-toast pointer-events-auto flex w-full items-center gap-3 rounded-[14px] bg-surface px-4 py-3 text-left text-[15px] leading-snug text-label shadow-[0_6px_24px_rgba(0,0,0,0.16)] ring-[0.5px] ring-separator"
+        onClick={() => setDismissed(message)}
+        role="alert"
+        type="button"
+      >
+        <span className="shrink-0 text-danger">
+          <ExclamationIcon />
+        </span>
+        {message}
+      </button>
+    </div>
+  );
+}

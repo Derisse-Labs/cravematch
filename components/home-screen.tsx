@@ -1,4 +1,9 @@
-import { PrimaryButton } from "@/components/primary-button";
+import { useState } from "react";
+
+import { BottomBar } from "@/components/bottom-bar";
+import { Button } from "@/components/button";
+import { CodeInput } from "@/components/code-input";
+import { foods } from "@/lib/foods";
 
 type HomeScreenProps = {
   joinCode: string;
@@ -9,104 +14,79 @@ type HomeScreenProps = {
   onJoinRoom: () => Promise<void>;
 };
 
-export function HomeScreen({
-  joinCode,
-  error,
-  isLoading,
-  onJoinCodeChange,
-  onCreateRoom,
-  onJoinRoom,
-}: HomeScreenProps) {
-  const handleCreatePress = () => {
-    void onCreateRoom();
-  };
+const heroFood = foods[0];
 
-  const handleJoinPress = () => {
-    if (joinCode.length === 0) {
-      return;
+export function HomeScreen({ joinCode, error, isLoading, onJoinCodeChange, onCreateRoom, onJoinRoom }: HomeScreenProps) {
+  // The session has one error string; show it next to whichever action produced it.
+  const [lastAction, setLastAction] = useState<"create" | "join" | null>(null);
+  const [pending, setPending] = useState<"create" | "join" | null>(null);
+  const canJoin = joinCode.length === 4 && !isLoading;
+
+  const run = async (action: "create" | "join") => {
+    setLastAction(action);
+    setPending(action);
+    try {
+      await (action === "create" ? onCreateRoom() : onJoinRoom());
+    } finally {
+      setPending(null);
     }
-
-    void onJoinRoom();
   };
+
+  // Join failures sit under the code field; anything else (create failed, room expired) by Create.
+  const joinError = error && lastAction === "join" ? error : "";
+  const createError = error && lastAction !== "join" ? error : "";
 
   return (
-    <div className="flex min-h-0 flex-1 flex-col justify-between overflow-y-auto px-4 pb-[calc(1.25rem+env(safe-area-inset-bottom))] pt-[calc(1rem+env(safe-area-inset-top))] sm:px-6 sm:py-8">
-      <div className="space-y-6">
-        <div className="inline-flex rounded-full bg-[#ff5f40]/12 px-4 py-2 text-xs font-bold uppercase tracking-[0.22em] text-[#b3290f]">
-          Mobile demo
-        </div>
+    <>
+      <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-4 pt-[calc(env(safe-area-inset-top)+20px)]">
+        <h1 className="text-[34px] font-bold leading-[41px] tracking-[-0.01em]">CraveMatch</h1>
+        <p className="mt-1 text-[17px] leading-[22px] text-label-secondary">
+          Swipe dishes together. Eat the one you both like.
+        </p>
 
-        <div className="space-y-4">
-          <h1 className="max-w-[14rem] text-5xl font-extrabold tracking-[-0.05em] text-[#221b19]">
-            CraveMatch
-          </h1>
-          <p className="max-w-[20rem] text-base leading-7 text-[#6b4a42]">
-            Two phones. One room code. Like Vietnamese food together and instantly match on what to eat in Da Nang.
-          </p>
-        </div>
+        <img
+          alt={heroFood.name}
+          className="mt-5 aspect-[4/3] max-h-[34dvh] w-full rounded-[20px] bg-fill object-cover"
+          draggable={false}
+          src={heroFood.image}
+        />
 
-        <div className="overflow-hidden rounded-[28px] border border-white/80 bg-white/92 p-5 shadow-[0_18px_40px_rgba(255,95,64,0.10)]">
-          <div className="space-y-4">
-            <div>
-              <p className="text-xs font-bold uppercase tracking-[0.2em] text-[#9a3412]">Start a room</p>
-              <h2 className="mt-2 text-2xl font-bold tracking-[-0.03em] text-[#2b211e]">
-                Create a private code for both phones.
-              </h2>
-            </div>
-            <PrimaryButton disabled={isLoading} className="w-full" onClick={handleCreatePress} type="button">
-              {isLoading ? "Creating..." : "Create Room"}
-            </PrimaryButton>
-          </div>
-        </div>
-
-        <div className="overflow-hidden rounded-[28px] border border-white/80 bg-white/92 p-5 shadow-[0_18px_40px_rgba(255,95,64,0.08)]">
-          <div className="space-y-4">
-            <div>
-              <p className="text-xs font-bold uppercase tracking-[0.2em] text-[#9a3412]">Join a room</p>
-              <h2 className="mt-2 text-2xl font-bold tracking-[-0.03em] text-[#2b211e]">
-                Enter the shared code and become Player B.
-              </h2>
-            </div>
-
-            <input
-              className="h-14 w-full rounded-2xl border border-[#f3d0c7] bg-white px-4 text-base font-semibold uppercase tracking-[0.18em] text-[#7c2d12] outline-none ring-0 placeholder:tracking-[0.18em] placeholder:text-[#c08472] focus:border-[#ff5f40]"
-              enterKeyHint="go"
-              inputMode="numeric"
-              maxLength={4}
-              onKeyDown={(event) => {
-                if (event.key === "Enter") {
-                  event.preventDefault();
-                  handleJoinPress();
-                }
-              }}
-              onChange={(event) => onJoinCodeChange(event.target.value)}
-              placeholder="1234"
-              value={joinCode}
-            />
-
-            <PrimaryButton
-              disabled={isLoading || joinCode.length === 0}
-              className="w-full"
-              onClick={handleJoinPress}
-              type="button"
-              variant="secondary"
-            >
-              {isLoading ? "Joining..." : "Join Room"}
-            </PrimaryButton>
-          </div>
-        </div>
+        <section className="mt-7" aria-labelledby="join-heading">
+          <h2 className="text-[20px] font-semibold leading-[25px]" id="join-heading">
+            Join a room
+          </h2>
+          <p className="mb-3 mt-0.5 text-[15px] text-label-secondary">Enter the code from the other phone.</p>
+          <CodeInput
+            invalid={Boolean(joinError)}
+            onChange={onJoinCodeChange}
+            onSubmit={() => {
+              if (canJoin) {
+                void run("join");
+              }
+            }}
+            value={joinCode}
+          />
+          {joinError ? (
+            <p className="mt-2 text-[15px] text-danger" role="alert">
+              {joinError}
+            </p>
+          ) : null}
+          <Button className="mt-3" disabled={!canJoin} onClick={() => void run("join")} variant="secondary">
+            {pending === "join" ? "Joining…" : "Join"}
+          </Button>
+        </section>
       </div>
 
-      <div className="space-y-3 pt-6">
-        {error ? (
-          <p className="rounded-2xl border border-red-200 bg-red-50 px-4 py-3 text-sm font-medium text-red-700">
-            {error}
+      <BottomBar>
+        {createError ? (
+          <p className="pb-2 text-center text-[15px] text-danger" role="alert">
+            {createError}
           </p>
         ) : null}
-        <p className="text-sm leading-6 text-[#7b5e56]">
-          Tip: open the app on both phones on the same Wi-Fi, then share the room code.
-        </p>
-      </div>
-    </div>
+        <Button disabled={isLoading} onClick={() => void run("create")}>
+          {pending === "create" ? "Creating…" : "Create room"}
+        </Button>
+      </BottomBar>
+    </>
   );
 }

@@ -1,103 +1,100 @@
-"use client";
+import { useMemo, useState } from "react";
 
-import { useEffect, useMemo, useState } from "react";
-
-import { PlacesMiniMap } from "@/components/places-mini-map";
-import { RoomExitButton } from "@/components/room-exit-button";
+import { PlaceRow } from "@/components/place-row";
+import { CloseButton, CodeChip } from "@/components/top-bar";
+import { getEmbeddedMapUrl } from "@/lib/place-map";
 import type { FoodItem, RankedFoodPlace } from "@/lib/types";
+import { useBottomSheet } from "@/lib/use-bottom-sheet";
 
 type LocationsScreenProps = {
   food: FoodItem;
+  roomCode: string;
   places: RankedFoodPlace[];
   preferenceSummary: string;
   onLeaveRoom: () => void;
 };
 
-export function LocationsScreen({ food, places, preferenceSummary, onLeaveRoom }: LocationsScreenProps) {
-  const [selectedPlaceKey, setSelectedPlaceKey] = useState<string>("");
+const placeKey = (place: RankedFoodPlace) => `${place.name}__${place.address}`;
 
-  useEffect(() => {
-    const firstPlace = places[0];
-    setSelectedPlaceKey(firstPlace ? `${firstPlace.name}__${firstPlace.address}` : "");
-  }, [places]);
+export function LocationsScreen({ food, roomCode, places, preferenceSummary, onLeaveRoom }: LocationsScreenProps) {
+  const [selectedKey, setSelectedKey] = useState("");
+  const sheet = useBottomSheet();
 
   const selectedPlace = useMemo(
-    () => places.find((place) => `${place.name}__${place.address}` === selectedPlaceKey) ?? places[0] ?? null,
-    [places, selectedPlaceKey],
+    () => places.find((place) => placeKey(place) === selectedKey) ?? places[0] ?? null,
+    [places, selectedKey],
   );
+  const mapUrl = selectedPlace ? getEmbeddedMapUrl(selectedPlace) : "";
+  const isFull = sheet.snap === "full";
 
   return (
-    <div className="flex min-h-0 flex-1 flex-col overflow-y-auto px-4 pb-[calc(1.25rem+env(safe-area-inset-bottom))] pt-[calc(1rem+env(safe-area-inset-top))] sm:px-6 sm:pb-8 sm:pt-7">
-      <div className="flex items-start justify-between gap-3">
-        <div className="space-y-3">
-          <p className="text-xs font-bold uppercase tracking-[0.22em] text-[#9a3412]">Nearby picks</p>
-          <h1 className="text-4xl font-extrabold tracking-[-0.05em] text-[#221b19]">
-            Where to eat <span className="text-[#ff5f40]">{food.name}</span>
-          </h1>
-          <p className="max-w-[18rem] text-sm leading-6 text-[#6f534b]">
-            {preferenceSummary}
-          </p>
+    <div ref={sheet.containerRef} className="relative min-h-0 flex-1 overflow-hidden">
+      {/* Map fills the area above the half-height sheet, so its pin stays visible. */}
+      <div className="absolute inset-x-0 top-0 h-[calc(50%+28px)] bg-fill">
+        {mapUrl ? (
+          <iframe
+            className="h-full w-full border-0"
+            referrerPolicy="no-referrer-when-downgrade"
+            src={mapUrl}
+            title={selectedPlace ? `Map of ${selectedPlace.name}` : "Map"}
+          />
+        ) : null}
+      </div>
+
+      <div className="pointer-events-none absolute inset-x-0 top-0 flex items-center justify-between px-2 pt-[calc(env(safe-area-inset-top)+4px)]">
+        <div className="pointer-events-auto">
+          <CloseButton floating onClick={onLeaveRoom} />
         </div>
-        <RoomExitButton onClick={onLeaveRoom} />
+        <div className="pointer-events-auto pr-2">
+          <CodeChip code={roomCode} floating />
+        </div>
       </div>
 
-      <div className="mt-6">
-        <PlacesMiniMap
-          onSelectPlace={(place) => setSelectedPlaceKey(`${place.name}__${place.address}`)}
-          places={places}
-          selectedPlace={selectedPlace}
-        />
-      </div>
+      <section
+        ref={sheet.sheetRef}
+        aria-label={`Places for ${food.name}`}
+        className="absolute inset-x-0 bottom-0 flex h-[calc(100%-env(safe-area-inset-top)-56px)] flex-col rounded-t-[16px] bg-surface shadow-[0_-2px_16px_rgba(0,0,0,0.12)]"
+        style={sheet.sheetStyle}
+      >
+        <div
+          aria-expanded={isFull}
+          aria-label={isFull ? "Collapse list" : "Expand list"}
+          className="shrink-0 cursor-grab touch-none px-4 pb-3"
+          onClick={sheet.toggle}
+          role="button"
+          tabIndex={0}
+          onKeyDown={(event) => {
+            if (event.key === "Enter" || event.key === " ") {
+              event.preventDefault();
+              sheet.toggle();
+            }
+          }}
+          {...sheet.dragHandlers}
+        >
+          <div className="mx-auto mb-2.5 mt-[6px] h-[5px] w-9 rounded-full bg-label-tertiary" />
+          <h1 className="text-[22px] font-bold leading-7">
+            {food.name} <span className="font-normal">{food.emoji}</span>
+          </h1>
+          <p className="text-[13px] leading-[18px] text-label-secondary">{preferenceSummary}</p>
+        </div>
 
-      <div className="mt-8 space-y-4">
-        {places.map((place, index) => (
-          <div
-            key={`${place.name}-${place.address}`}
-            className={`rounded-[26px] border bg-white/72 p-5 shadow-[0_18px_40px_rgba(255,95,64,0.10)] backdrop-blur-md transition ${
-              selectedPlace?.name === place.name && selectedPlace.address === place.address
-                ? "cursor-pointer border-[#ff5f40]/70 ring-2 ring-[#ff5f40]/18"
-                : "cursor-pointer border-white/80"
-            }`}
-            onClick={() => setSelectedPlaceKey(`${place.name}__${place.address}`)}
-          >
-            <div className="flex items-start justify-between gap-4">
-              <div className="space-y-3">
-                <div className="flex items-center gap-3">
-                  <div className="rounded-full bg-[#ffefe9] px-3 py-1 text-xs font-bold uppercase tracking-[0.16em] text-[#b3290f]">
-                    #{index + 1}
-                  </div>
-                  <div className="rounded-full bg-[#ff5f40]/12 px-3 py-1 text-xs font-bold uppercase tracking-[0.16em] text-[#b3290f]">
-                    {place.price}
-                  </div>
-                </div>
-                <h2 className="text-xl font-bold tracking-[-0.03em] text-[#221b19]">{place.name}</h2>
-                <p className="text-sm font-medium text-[#7b5e56]">
-                  {place.distanceLabel} away • {place.rating.toFixed(1)} stars • {place.reviewCount} reviews
-                </p>
-                <p className="text-sm leading-6 text-[#8a5b4d]">{place.address}</p>
-                <div className="flex flex-wrap gap-2">
-                  {place.tags.map((tag) => (
-                    <span
-                      key={tag}
-                      className="rounded-full bg-white px-3 py-1 text-xs font-bold uppercase tracking-[0.12em] text-[#8a5b4d]"
-                    >
-                      {tag}
-                    </span>
-                  ))}
-                </div>
-              </div>
-              <a
-                className="inline-flex rounded-full bg-[#ff5f40]/12 px-3 py-2 text-xs font-bold uppercase tracking-[0.16em] text-[#b3290f] transition hover:bg-[#ff5f40]/18"
-                href={place.googleMapsUrl}
-                rel="noreferrer"
-                target="_blank"
-              >
-                Map
-              </a>
-            </div>
-          </div>
-        ))}
-      </div>
+        <ul
+          className={`min-h-0 flex-1 border-t-[0.5px] border-separator pb-[env(safe-area-inset-bottom)] [&>li+li]:border-t-[0.5px] [&>li+li]:border-separator ${
+            isFull ? "overflow-y-auto overscroll-contain" : "touch-none overflow-hidden"
+          }`}
+          {...(isFull ? undefined : sheet.dragHandlers)}
+        >
+          {places.map((place, index) => (
+            <PlaceRow
+              key={placeKey(place)}
+              onSelect={() => setSelectedKey(placeKey(place))}
+              place={place}
+              rank={index + 1}
+              selected={selectedPlace !== null && placeKey(place) === placeKey(selectedPlace)}
+            />
+          ))}
+        </ul>
+      </section>
     </div>
   );
 }

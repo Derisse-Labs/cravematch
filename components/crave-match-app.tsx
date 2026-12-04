@@ -1,11 +1,27 @@
+import { useState } from "react";
+
 import { HomeScreen } from "@/components/home-screen";
 import { LocationsScreen } from "@/components/locations-screen";
 import { MatchScreen } from "@/components/match-screen";
-import { MobileShell } from "@/components/mobile-shell";
 import { PreferencesScreen } from "@/components/preferences-screen";
 import { SwipeScreen } from "@/components/swipe-screen";
+import { Toast } from "@/components/toast";
+import type { Step } from "@/lib/types";
 import { useRoomSession } from "@/lib/use-room-session";
 import { useSwipeGesture } from "@/lib/use-swipe-gesture";
+
+const STEP_ORDER: Record<Step, number> = { home: 0, preferences: 1, swipe: 2, match: 3, result: 4 };
+
+/** Forward steps slide in, the match presents as a modal, going back (leaving) fades. */
+function enterAnimation(previous: Step, current: Step) {
+  if (previous === current) {
+    return "";
+  }
+  if (current === "match") {
+    return "anim-modal";
+  }
+  return STEP_ORDER[current] > STEP_ORDER[previous] ? "anim-push" : "anim-fade";
+}
 
 export function CraveMatchApp() {
   const session = useRoomSession();
@@ -15,64 +31,70 @@ export function CraveMatchApp() {
     disabled: session.step !== "swipe" || !session.currentFood,
   });
 
+  // Remember the step we came from to pick the transition (state adjusted during render).
+  const [steps, setSteps] = useState({ current: session.step, previous: session.step });
+  if (steps.current !== session.step) {
+    setSteps({ current: session.step, previous: steps.current });
+  }
+
   return (
-    <main className="flex min-h-dvh items-center justify-center px-0 py-0 sm:min-h-screen sm:px-4 sm:py-6">
-      <MobileShell variant={session.step === "match" ? "match" : "default"}>
-        {session.step === "home" ? (
-          <HomeScreen
-            error={session.error}
-            isLoading={session.isLoading}
-            joinCode={session.joinCode}
-            onCreateRoom={session.createRoomSession}
-            onJoinCodeChange={session.updateJoinCode}
-            onJoinRoom={session.joinRoomSession}
-          />
-        ) : null}
+    <div className="flex h-full justify-center">
+      <div className="relative h-full w-full max-w-[430px] overflow-hidden bg-bg min-[431px]:border-x-[0.5px] min-[431px]:border-separator">
+        <div
+          key={session.step}
+          className={`absolute inset-0 flex flex-col ${enterAnimation(steps.previous, steps.current)}`}
+        >
+          {session.step === "home" ? (
+            <HomeScreen
+              error={session.error}
+              isLoading={session.isLoading}
+              joinCode={session.joinCode}
+              onCreateRoom={session.createRoomSession}
+              onJoinCodeChange={session.updateJoinCode}
+              onJoinRoom={session.joinRoomSession}
+            />
+          ) : null}
 
-        {session.step === "preferences" ? (
-          <PreferencesScreen
-            error={session.error}
-            initialPrompt={session.placePrompt}
-            isLoading={session.isLoading}
-            onContinue={session.savePlacePreferences}
-            onLeaveRoom={session.leaveRoom}
-            onSkip={session.skipPlacePreferences}
-            roomCode={session.roomCode}
-          />
-        ) : null}
+          {session.step === "preferences" ? (
+            <PreferencesScreen
+              initialPrompt={session.placePrompt}
+              isLoading={session.isLoading}
+              onContinue={session.savePlacePreferences}
+              onLeaveRoom={session.leaveRoom}
+              onSkip={session.skipPlacePreferences}
+              roomCode={session.roomCode}
+            />
+          ) : null}
 
-        {session.step === "swipe" && session.currentFood ? (
-          <SwipeScreen
-            currentFood={session.currentFood}
-            error={session.error}
-            onLeaveRoom={session.leaveRoom}
-            nextFood={session.nextFood}
-            onLike={swipeGesture.triggerLike}
-            onSkip={swipeGesture.triggerSkip}
-            pointerHandlers={swipeGesture.pointerHandlers}
-            role={session.role}
-            roomCode={session.roomCode}
-            swipeStyle={swipeGesture.cardStyle}
-          />
-        ) : null}
+          {session.step === "swipe" && session.currentFood ? (
+            <SwipeScreen
+              currentFood={session.currentFood}
+              gesture={swipeGesture}
+              nextFood={session.nextFood}
+              onLeaveRoom={session.leaveRoom}
+              role={session.role}
+              roomCode={session.roomCode}
+            />
+          ) : null}
 
-        {session.step === "match" && session.matchedFood ? (
-          <MatchScreen
-            food={session.matchedFood}
-            onLeaveRoom={session.leaveRoom}
-            onSeePlaces={session.showResults}
-          />
-        ) : null}
+          {session.step === "match" && session.matchedFood ? (
+            <MatchScreen food={session.matchedFood} onLeaveRoom={session.leaveRoom} onSeePlaces={session.showResults} />
+          ) : null}
 
-        {session.step === "result" && session.matchedFood ? (
-          <LocationsScreen
-            food={session.matchedFood}
-            onLeaveRoom={session.leaveRoom}
-            places={session.rankedPlaces}
-            preferenceSummary={session.placePreferenceSummary}
-          />
-        ) : null}
-      </MobileShell>
-    </main>
+          {session.step === "result" && session.matchedFood ? (
+            <LocationsScreen
+              food={session.matchedFood}
+              onLeaveRoom={session.leaveRoom}
+              places={session.rankedPlaces}
+              preferenceSummary={session.placePreferenceSummary}
+              roomCode={session.roomCode}
+            />
+          ) : null}
+        </div>
+
+        {/* Home shows its errors inline; every other screen uses the toast. */}
+        <Toast message={session.step === "home" ? "" : session.error} />
+      </div>
+    </div>
   );
 }

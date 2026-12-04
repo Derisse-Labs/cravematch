@@ -239,7 +239,7 @@ export function getPlacePreferenceSummary(prompt: string) {
   const trimmedPrompt = prompt.trim();
 
   if (!trimmedPrompt) {
-    return "Sorted by static demo distance";
+    return "Sorted by distance";
   }
 
   const parsedPrompt = parsePrompt(trimmedPrompt);

@@ -3,11 +3,22 @@ declare module "canvas-confetti" {
     particleCount?: number;
     spread?: number;
     startVelocity?: number;
+    gravity?: number;
+    ticks?: number;
+    scalar?: number;
+    colors?: string[];
+    disableForReducedMotion?: boolean;
     origin?: {
       x?: number;
       y?: number;
     };
   };
 
-  export default function confetti(options?: Options): Promise<null> | null;
+  interface Confetti {
+    (options?: Options): Promise<null> | null;
+    reset(): void;
+  }
+
+  const confetti: Confetti;
+  export default confetti;
 }
