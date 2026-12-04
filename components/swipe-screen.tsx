@@ -1,5 +1,6 @@
 import { HeartIcon, CloseIcon } from "@/components/icons";
 import { SwipeCard } from "@/components/swipe-card";
+import { SwipeFeedback } from "@/components/swipe-feedback";
 import { RoomPlate, TopBar } from "@/components/top-bar";
 import type { SwipeGesture } from "@/lib/use-swipe-gesture";
 import type { FoodItem, Role } from "@/lib/types";
@@ -42,6 +43,9 @@ export function SwipeScreen({ roomCode, role, currentFood, nextFood, gesture, on
               />
             );
           })}
+          {gesture.feedback ? (
+            <SwipeFeedback key={gesture.feedback.key} direction={gesture.feedback.direction} />
+          ) : null}
         </div>
       </div>
 

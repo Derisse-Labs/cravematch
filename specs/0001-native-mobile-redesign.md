@@ -50,6 +50,7 @@ Swipe
 - Card shows photo, name and emoji only. While dragging, a "Like" / "Nope" stamp fades in with drag distance; the card rotates around its bottom edge.
 - Release past the threshold flies the card out along the drag direction; otherwise it springs back. Velocity flick also counts.
 - Skip and Like buttons stay visible below the stack. No instructional copy.
+- Every like or skip (drag, flick or button) plays a short confirmation over the stack: a like pops a basil heart badge with a ring and a toss of herb leaves; a skip draws a cross from two chopsticks sliding in. It fades out in under a second; with reduced motion it only fades.
 - Errors appear as a toast at the top, not inside the layout.
 
 Match

@@ -154,6 +154,149 @@ img {
   animation: caret-blink 1s steps(1) infinite;
 }
 
+/* Like / skip confirmation over the swipe stack (components/swipe-feedback.tsx). */
+@keyframes fb-out-like {
+  0%,
+  62% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.12);
+  }
+}
+
+@keyframes fb-out-skip {
+  0%,
+  62% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+}
+
+@keyframes fb-pop {
+  0% {
+    transform: scale(0.35);
+  }
+  55% {
+    transform: scale(1.1);
+  }
+  78% {
+    transform: scale(0.96);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+@keyframes fb-beat {
+  0%,
+  35% {
+    transform: scale(0.6);
+  }
+  60% {
+    transform: scale(1.18);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+@keyframes fb-ring {
+  0% {
+    opacity: 0.9;
+    transform: scale(0.8);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.9);
+  }
+}
+
+@keyframes fb-leaf {
+  0% {
+    opacity: 0;
+    transform: translate(0, 0) rotate(var(--tilt)) scale(0.4);
+  }
+  20% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translate(var(--dx), calc(var(--dy) + 18px)) rotate(calc(var(--tilt) + var(--spin))) scale(1);
+  }
+}
+
+@keyframes fb-stick {
+  from {
+    opacity: 0;
+    transform: rotate(var(--r)) translateX(-34px);
+  }
+  to {
+    opacity: 1;
+    transform: rotate(var(--r)) translateX(0);
+  }
+}
+
+@keyframes fb-settle {
+  from {
+    transform: scale(0.7) rotate(-8deg);
+  }
+  to {
+    transform: scale(1) rotate(0);
+  }
+}
+
+.swipe-feedback-like {
+  animation: fb-out-like 820ms ease-out both;
+}
+
+.swipe-feedback-skip {
+  animation: fb-out-skip 760ms ease-out both;
+}
+
+.swipe-feedback-like .fb-badge {
+  animation: fb-pop 460ms var(--ease-ios) both;
+}
+
+.swipe-feedback-skip .fb-badge {
+  animation: fb-settle 380ms var(--ease-ios) both;
+}
+
+.fb-heart {
+  animation: fb-beat 520ms var(--ease-ios) both;
+}
+
+.fb-ring {
+  animation: fb-ring 560ms 60ms ease-out both;
+}
+
+.fb-leaf {
+  animation: fb-leaf 700ms 80ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.fb-stick {
+  transform-box: view-box;
+  transform-origin: 0 0;
+  animation: fb-stick 260ms var(--ease-ios) both;
+}
+
+@keyframes fb-fade {
+  0%,
+  100% {
+    opacity: 0;
+  }
+  20%,
+  65% {
+    opacity: 1;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
@@ -161,5 +304,10 @@ img {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
+  }
+
+  /* The like/skip confirmation keeps a plain fade; its moving parts snap to their resting state. */
+  .swipe-feedback {
+    animation: fb-fade 800ms ease-out both !important;
   }
 }

@@ -44,6 +44,8 @@ export function useSwipeGesture({ onLike, onSkip, disabled = false }: SwipeGestu
   const [offset, setOffset] = useState<Point>(REST);
   const [phase, setPhase] = useState<Phase>("idle");
   const [flyMs, setFlyMs] = useState(260);
+  // Bumped on every like/skip so the feedback overlay can replay its animation.
+  const [feedback, setFeedback] = useState<{ direction: SwipeDirection; key: number } | null>(null);
 
   const offsetRef = useRef<Point>(REST);
   const phaseRef = useRef<Phase>("idle");
@@ -70,6 +72,7 @@ export function useSwipeGesture({ onLike, onSkip, disabled = false }: SwipeGestu
       window.clearTimeout(timerRef.current);
       const callback = direction === "right" ? onLike : onSkip;
       haptic("tap");
+      setFeedback((previous) => ({ direction, key: (previous?.key ?? 0) + 1 }));
 
       if (reducedMotion) {
         update("idle", REST);
@@ -221,6 +224,7 @@ export function useSwipeGesture({ onLike, onSkip, disabled = false }: SwipeGestu
   const triggerSkip = useCallback(() => finishSwipe("left"), [finishSwipe]);
 
   return {
+    feedback,
     progress,
     cardStyle,
     backCardStyle,
