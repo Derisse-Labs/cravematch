@@ -38,7 +38,7 @@ export function PreferencesScreen({
               What are you in the mood for?
             </h1>
             <p className="max-w-[20rem] text-sm leading-6 text-[#6b4a42]">
-              Add a short vibe and we&apos;ll rank the static place list by things like distance, price, reviews, and vibe.
+              Add a short vibe and we&apos;ll rank the places by distance, price and vibe.
             </p>
           </div>
           <RoomExitButton onClick={onLeaveRoom} />
@@ -61,11 +61,11 @@ export function PreferencesScreen({
                 enterKeyHint="done"
                 maxLength={140}
                 onChange={(event) => setPrompt(event.target.value)}
-                placeholder="Cheap and close, or maybe cozy with strong reviews..."
+                placeholder="Cheap and close, or a lively local spot..."
                 value={prompt}
               />
               <p className="text-sm leading-6 text-[#7b5e56]">
-                Try: <span className="font-semibold text-[#9a3412]">cheap</span>, <span className="font-semibold text-[#9a3412]">close</span>, <span className="font-semibold text-[#9a3412]">top rated</span>, <span className="font-semibold text-[#9a3412]">cozy</span>, or <span className="font-semibold text-[#9a3412]">date night</span>.
+                Try: <span className="font-semibold text-[#9a3412]">cheap</span>, <span className="font-semibold text-[#9a3412]">close</span>, <span className="font-semibold text-[#9a3412]">quick</span>, <span className="font-semibold text-[#9a3412]">local</span>, or <span className="font-semibold text-[#9a3412]">lively</span>.
               </p>
             </div>
           </div>

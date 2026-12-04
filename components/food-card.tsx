@@ -1,5 +1,6 @@
 import type { CSSProperties, HTMLAttributes } from "react";
 
+import { photoCredits } from "@/lib/credits";
 import type { FoodItem } from "@/lib/types";
 
 type FoodCardProps = {
@@ -10,6 +11,8 @@ type FoodCardProps = {
 };
 
 export function FoodCard({ food, nextFood, style, pointerHandlers }: FoodCardProps) {
+  const photoCredit = photoCredits.find((credit) => credit.foodId === food.id);
+
   return (
     <div className="relative h-[min(54dvh,560px)] min-h-[360px] w-full max-w-[382px] sm:h-[560px]">
       {nextFood ? (
@@ -45,6 +48,11 @@ export function FoodCard({ food, nextFood, style, pointerHandlers }: FoodCardPro
           <p className="max-w-[18rem] text-sm text-white/85">
             Match your next bowl, baguette, or noodle craving together.
           </p>
+          {photoCredit ? (
+            <p className="text-[10px] leading-4 text-white/60">
+              Photo: {photoCredit.author} · {photoCredit.license}
+            </p>
+          ) : null}
         </div>
       </div>
     </div>

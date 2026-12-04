@@ -65,10 +65,11 @@ export default defineConfig(({ mode }) => {
               handler: "NetworkOnly" as const,
             })),
             {
-              urlPattern: /^https:\/\/images\.unsplash\.com\//,
+              // Dish photos in public/foods/: cached on first view, not precached.
+              urlPattern: /\/foods\/[^/]+\.webp$/,
               handler: "CacheFirst",
               options: {
-                cacheName: "unsplash-images",
+                cacheName: "food-images",
                 expiration: { maxEntries: 60, maxAgeSeconds: 60 * 60 * 24 * 30 },
                 cacheableResponse: { statuses: [0, 200] },
               },

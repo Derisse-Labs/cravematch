@@ -4,6 +4,7 @@ import { useEffect, useMemo, useState } from "react";
 
 import { PlacesMiniMap } from "@/components/places-mini-map";
 import { RoomExitButton } from "@/components/room-exit-button";
+import { photoCredits } from "@/lib/credits";
 import type { FoodItem, RankedFoodPlace } from "@/lib/types";
 
 type LocationsScreenProps = {
@@ -20,6 +21,8 @@ export function LocationsScreen({ food, places, preferenceSummary, onLeaveRoom }
     const firstPlace = places[0];
     setSelectedPlaceKey(firstPlace ? `${firstPlace.name}__${firstPlace.address}` : "");
   }, [places]);
+
+  const photoCredit = photoCredits.find((credit) => credit.foodId === food.id);
 
   const selectedPlace = useMemo(
     () => places.find((place) => `${place.name}__${place.address}` === selectedPlaceKey) ?? places[0] ?? null,
@@ -72,9 +75,10 @@ export function LocationsScreen({ food, places, preferenceSummary, onLeaveRoom }
                 </div>
                 <h2 className="text-xl font-bold tracking-[-0.03em] text-[#221b19]">{place.name}</h2>
                 <p className="text-sm font-medium text-[#7b5e56]">
-                  {place.distanceLabel} away • {place.rating.toFixed(1)} stars • {place.reviewCount} reviews
+                  {place.distanceLabel} away
                 </p>
                 <p className="text-sm leading-6 text-[#8a5b4d]">{place.address}</p>
+                {place.tags.length > 0 ? (
                 <div className="flex flex-wrap gap-2">
                   {place.tags.map((tag) => (
                     <span
@@ -85,6 +89,7 @@ export function LocationsScreen({ food, places, preferenceSummary, onLeaveRoom }
                     </span>
                   ))}
                 </div>
+                ) : null}
               </div>
               <a
                 className="inline-flex rounded-full bg-[#ff5f40]/12 px-3 py-2 text-xs font-bold uppercase tracking-[0.16em] text-[#b3290f] transition hover:bg-[#ff5f40]/18"
@@ -98,6 +103,24 @@ export function LocationsScreen({ food, places, preferenceSummary, onLeaveRoom }
           </div>
         ))}
       </div>
+
+      <footer className="mt-8 space-y-1 text-center text-xs leading-5 text-[#8a5b4d]">
+        <p>
+          Places ©{" "}
+          <a className="underline" href="https://www.openstreetmap.org/copyright" rel="noreferrer" target="_blank">
+            OpenStreetMap contributors
+          </a>
+        </p>
+        {photoCredit ? (
+          <p>
+            Photo:{" "}
+            <a className="underline" href={photoCredit.sourceUrl} rel="noreferrer" target="_blank">
+              {photoCredit.author}
+            </a>
+            , {photoCredit.license}
+          </p>
+        ) : null}
+      </footer>
     </div>
   );
 }
