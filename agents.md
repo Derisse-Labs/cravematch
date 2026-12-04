@@ -1,25 +1,54 @@
 # Agents Notes
 
 ## Goal
-- Build a minimal mobile-first "Tinder for Vietnamese food" demo called `CraveMatch`.
-- Two phones join the same room code, like foods, and both see a match when they overlap.
+- `CraveMatch`: a mobile-first "Tinder for Vietnamese food" PWA for two people.
+- Two phones join the same room code, swipe foods, and both see a match when they like the same one.
+- Live at https://cravematch.derisselabs.com, against the self-hosted Supabase at https://api.derisselabs.com.
+
+## Workflow: spec-driven development
+- Every feature or behavior change starts as a spec in `specs/` (template in `specs/README.md`). Implement only approved specs.
+- Record architecture decisions as ADRs in `docs/adrs/` (template in `docs/adrs/README.md`). Never rewrite an accepted ADR; supersede it with a new one.
+- Keep specs and code in agreement: update the spec status in the change that ships it.
+- If a request has no spec yet, write the spec first and ask for approval before coding.
 
 ## Hard Constraints
-- Next.js App Router.
-- Single page only. No route-based UI flow.
-- No authentication.
-- No database.
-- No external APIs.
+- Vite + React + TypeScript PWA (`vite-plugin-pwa`), Tailwind v4. No Next.js, no server of our own.
+- Single page only. No route-based UI flow; the screen is chosen by `step` in `lib/use-room-session.ts`.
+- Rooms live in self-hosted Supabase (schema `cravematch`); players sign in anonymously.
 - Use only the static food data in `lib/foods.ts`.
-- Sync with polling, not WebSockets.
+- Sync with Supabase Realtime, with a 10-second poll as fallback.
+- Never put the `service_role` key, or any other secret, in the app or the repo. The anon key is public by design.
 - Keep the app fast and simple.
 
 ## Architecture
-- `app/page.tsx` only mounts the client app.
-- UI lives in `components/`.
+- `index.html` + `src/main.tsx` mount the client app; global styles in `src/index.css`.
+- UI lives in `components/` (screens: home, preferences, swipe, match, locations).
 - Logic and business rules live in `lib/`.
-- API handlers call `lib/room-service.ts`.
-- In-memory rooms are stored in `lib/room-store.ts`.
+- `lib/supabase.ts` creates the client (schema `cravematch`) and the anonymous session.
+- `lib/room-client.ts` talks to Supabase: RPCs `create_room`, `join_room`, `leave_room`; tables `rooms`, `room_members`, `likes`; the Realtime subscription.
+- `lib/use-room-session.ts` holds the session state, screen steps, Realtime refetch and the fallback poll.
+- Place ranking (`lib/place-ranking.ts`) and the map embed (`lib/place-map.ts`) run in the browser.
+- Explainer with diagrams: "CraveMatch: how it works" (Claude doc).
+
+## Database
+- Schema, RLS, functions and the match trigger: `db/migrations/` (dbmate, history table `cravematch.schema_migrations`).
+- Admin steps, run once as `supabase_admin`: `bootstrap/cravematch.sql` (schema, migrator role, grants), `bootstrap/cravematch-realtime.sql` (Realtime publication, after the migration).
+- Matches are decided only in the database (trigger `sync_match`); clients never write `matched_food_id`.
+- Rooms and members are written only through the RPCs; clients may insert likes and the host may update `place_prompt`, `preferences_ready`.
+- Migrations are forward-only. Back up production before running one.
+
+## Behavior Rules
+- The player who creates a room is Player A (host); the one who joins is Player B (guest).
+- A third player is rejected ("Room already has two players."); an unknown code is rejected ("Room not found.").
+- Room codes are 4 digits. Input is trimmed and uppercased, and a leading `FOOD` is stripped.
+- The host sets an optional place prompt on Preferences; the guest goes straight to Swipe.
+- Swiping right likes. Swiping left skips. Keep buttons visible even with gestures enabled.
+- When both players like the same food, both devices switch to the match screen. The first match wins.
+- The result (locations) screen transition is local to each device.
+- Refresh restores `roomId`, `roomCode` and `role` from local storage.
+- Host leaving deletes the room; the guest is sent home ("Room expired. Create a new room.").
+- Guest leaving deletes the guest's likes and clears the match.
+- Rooms older than a day are deleted when anyone creates a room.
 
 ## UI References
 - Use `ui-samples/swipe-screen.html` for swipe-screen styling direction.
@@ -27,19 +56,15 @@
 - Use `ui-samples/locations-screen.html` for locations-screen styling direction.
 - Treat samples as inspiration, not exact structure.
 
-## Behavior Rules
-- First user to create a room is Player A.
-- Second user to join is Player B.
-- Third user must be rejected.
-- Room codes are normalized to uppercase trimmed values.
-- Refresh restores `roomCode` and `role` from local storage.
-- Swiping right likes. Swiping left skips.
-- Keep buttons visible even with gestures enabled.
-- When a shared match exists, both devices switch to the match screen.
-- The result screen transition is local to each device.
+## Local Development
+- Copy `.env.example` to `.env.local` and set `VITE_SUPABASE_URL` and `VITE_SUPABASE_ANON_KEY` (local stack or https://api.derisselabs.com).
+- `pnpm dev` binds to `0.0.0.0`: open the machine's LAN IP on both phones.
+- `pnpm build` type-checks and builds.
+- For schema work, use the local Supabase stack (`supabase start`), then run the bootstrap SQL and `dbmate up` against it. Never `supabase db push` or `db reset`.
 
-## Local Demo Notes
-- Run `npm run dev`.
-- App binds to `0.0.0.0` for local network testing.
-- Open the host machine LAN IP on both phones.
-- In-memory room data resets on server restart.
+## Deployment
+- Full steps and commands: `docs/deploy.md`.
+- VPS: `~/docker/cravematch` (compose file, `.env` build args, `deploy.sh`, `releases/`).
+- Ship: `git archive` the branch to `cravematch-<sha>.tar.gz`, copy it to `releases/`, run `./deploy.sh releases/cravematch-<sha>.tar.gz`.
+- `VITE_*` values are baked in at build time: change `.env` on the VPS, then run `./deploy.sh` with no argument.
+- Run migrations before deploying a frontend that needs them.

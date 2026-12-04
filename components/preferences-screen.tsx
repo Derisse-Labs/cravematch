@@ -1,5 +1,3 @@
-"use client";
-
 import { useEffect, useState } from "react";
 
 import { PrimaryButton } from "@/components/primary-button";

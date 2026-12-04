@@ -3,21 +3,25 @@ import { useCallback, useEffect, useMemo, useState } from "react";
 import { foods } from "@/lib/foods";
 import { getPlacePreferenceSummary, rankPlaces } from "@/lib/place-ranking";
 import {
-  ApiError,
   createRoomRequest,
   getRoomStateRequest,
   joinRoomRequest,
   leaveRoomRequest,
   likeFoodRequest,
   saveRoomPreferencesRequest,
+  subscribeToRoom,
 } from "@/lib/room-client";
 import { normalizeRoomCode } from "@/lib/room-utils";
+import { ensureSession } from "@/lib/supabase";
 import type { Role, Step } from "@/lib/types";
 
+const ROOM_ID_KEY = "cravematch-roomId";
 const ROOM_CODE_KEY = "cravematch-roomCode";
 const ROLE_KEY = "cravematch-role";
+const FALLBACK_POLL_MS = 10_000;
 
 export function useRoomSession() {
+  const [roomId, setRoomId] = useState("");
   const [roomCode, setRoomCode] = useState("");
   const [role, setRole] = useState<Role | null>(null);
   const [currentIndex, setCurrentIndex] = useState(0);
@@ -49,11 +53,13 @@ export function useRoomSession() {
   }, []);
 
   const clearStoredSession = useCallback(() => {
+    window.localStorage.removeItem(ROOM_ID_KEY);
     window.localStorage.removeItem(ROOM_CODE_KEY);
     window.localStorage.removeItem(ROLE_KEY);
   }, []);
 
   const resetToHome = useCallback((nextError = "") => {
+    setRoomId("");
     setRoomCode("");
     setRole(null);
     setMatch(null);
@@ -73,6 +79,7 @@ export function useRoomSession() {
 
       const response = await createRoomRequest();
 
+      setRoomId(response.roomId);
       setRoomCode(response.roomCode);
       setRole(response.role);
       setCurrentIndex(0);
@@ -95,6 +102,7 @@ export function useRoomSession() {
       const normalizedCode = normalizeRoomCode(joinCode);
       const response = await joinRoomRequest(normalizedCode);
 
+      setRoomId(response.roomId);
       setRoomCode(response.roomCode);
       setRole(response.role);
       setCurrentIndex(0);
@@ -110,7 +118,7 @@ export function useRoomSession() {
   }, [joinCode]);
 
   const likeCurrentFood = useCallback(async () => {
-    if (!roomCode || !role || !currentFood) {
+    if (!roomId || !role || !currentFood) {
       return;
     }
 
@@ -119,13 +127,9 @@ export function useRoomSession() {
     advanceFood();
 
     try {
-      const room = await likeFoodRequest({
-        roomCode,
-        role,
-        foodId: selectedFoodId,
-      });
+      const room = await likeFoodRequest(roomId, selectedFoodId);
 
-      if (room.match) {
+      if (room?.match) {
         setMatch(room.match);
         setPlacePrompt(room.placePrompt);
         setPreferencesReady(room.preferencesReady);
@@ -134,7 +138,7 @@ export function useRoomSession() {
     } catch (requestError) {
       setError(requestError instanceof Error ? requestError.message : "Unable to save like.");
     }
-  }, [advanceFood, currentFood, role, roomCode]);
+  }, [advanceFood, currentFood, role, roomId]);
 
   const skipCurrentFood = useCallback(async () => {
     setError("");
@@ -147,7 +151,7 @@ export function useRoomSession() {
 
   const savePlacePreferences = useCallback(
     async (prompt: string) => {
-      if (!roomCode || role !== "A") {
+      if (!roomId || role !== "A") {
         return;
       }
 
@@ -155,11 +159,7 @@ export function useRoomSession() {
         setIsLoading(true);
         setError("");
 
-        const room = await saveRoomPreferencesRequest({
-          roomCode,
-          role,
-          prompt,
-        });
+        const room = await saveRoomPreferencesRequest(roomId, prompt);
 
         setPlacePrompt(room.placePrompt);
         setPreferencesReady(room.preferencesReady);
@@ -170,7 +170,7 @@ export function useRoomSession() {
         setIsLoading(false);
       }
     },
-    [role, roomCode],
+    [role, roomId],
   );
 
   const skipPlacePreferences = useCallback(async () => {
@@ -178,56 +178,81 @@ export function useRoomSession() {
   }, [savePlacePreferences]);
 
   const leaveRoom = useCallback(async () => {
-    if (roomCode && role) {
+    if (roomId && role) {
       try {
-        await leaveRoomRequest(roomCode, role);
+        await leaveRoomRequest(roomId);
       } catch {
         // Local exit should still work even if the room has already disappeared.
       }
     }
 
     resetToHome();
-  }, [resetToHome, role, roomCode]);
+  }, [resetToHome, role, roomId]);
 
   const updateJoinCode = useCallback((value: string) => {
     setJoinCode(normalizeRoomCode(value));
   }, []);
 
   useEffect(() => {
+    // Sign in anonymously up front; room actions retry this if it fails here.
+    ensureSession().catch((sessionError: unknown) => {
+      console.warn("CraveMatch: Supabase sign-in failed.", sessionError);
+    });
+  }, []);
+
+  useEffect(() => {
+    const storedRoomId = window.localStorage.getItem(ROOM_ID_KEY);
     const storedRoomCode = window.localStorage.getItem(ROOM_CODE_KEY);
     const storedRole = window.localStorage.getItem(ROLE_KEY);
 
-    if (!storedRoomCode || (storedRole !== "A" && storedRole !== "B")) {
+    if (!storedRoomId || !storedRoomCode || (storedRole !== "A" && storedRole !== "B")) {
       return;
     }
 
+    setRoomId(storedRoomId);
     setRoomCode(storedRoomCode);
     setRole(storedRole);
     setStep("swipe");
   }, []);
 
   useEffect(() => {
-    if (!roomCode || !role) {
+    if (!roomId || !roomCode || !role) {
       clearStoredSession();
       return;
     }
 
+    window.localStorage.setItem(ROOM_ID_KEY, roomId);
     window.localStorage.setItem(ROOM_CODE_KEY, roomCode);
     window.localStorage.setItem(ROLE_KEY, role);
-  }, [clearStoredSession, role, roomCode]);
+  }, [clearStoredSession, role, roomCode, roomId]);
 
   useEffect(() => {
-    if (!roomCode || !role || (step !== "preferences" && step !== "swipe")) {
+    if (!roomId || !role || (step !== "preferences" && step !== "swipe")) {
       return;
     }
 
     let active = true;
+    let running = false;
+    let queued = false;
+    let debounceId: number | undefined;
 
     const syncRoomState = async () => {
+      if (running) {
+        queued = true;
+        return;
+      }
+
+      running = true;
+
       try {
-        const room = await getRoomStateRequest(roomCode);
+        const room = await getRoomStateRequest(roomId);
 
         if (!active) {
+          return;
+        }
+
+        if (!room) {
+          resetToHome("Room expired. Create a new room.");
           return;
         }
 
@@ -248,23 +273,42 @@ export function useRoomSession() {
           return;
         }
 
-        if (requestError instanceof ApiError && requestError.status === 404) {
-          resetToHome("Room expired. Create a new room.");
-          return;
-        }
-
         setError(requestError instanceof Error ? requestError.message : "Unable to sync room.");
+      } finally {
+        running = false;
+
+        if (queued && active) {
+          queued = false;
+          void syncRoomState();
+        }
       }
     };
 
+    // Realtime events arrive in bursts (e.g. a like plus the match update), so coalesce them.
+    const scheduleSync = () => {
+      window.clearTimeout(debounceId);
+      debounceId = window.setTimeout(() => void syncRoomState(), 150);
+    };
+
     void syncRoomState();
-    const intervalId = window.setInterval(syncRoomState, 1500);
+
+    let unsubscribe = () => {};
+
+    try {
+      unsubscribe = subscribeToRoom(roomId, scheduleSync);
+    } catch {
+      // Without realtime the fallback poll below still keeps the room in sync.
+    }
+
+    const intervalId = window.setInterval(() => void syncRoomState(), FALLBACK_POLL_MS);
 
     return () => {
       active = false;
+      window.clearTimeout(debounceId);
       window.clearInterval(intervalId);
+      unsubscribe();
     };
-  }, [resetToHome, role, roomCode, step]);
+  }, [resetToHome, role, roomId, step]);
 
   return {
     roomCode,

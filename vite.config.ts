@@ -1,0 +1,81 @@
+import { fileURLToPath, URL } from "node:url";
+
+import tailwindcss from "@tailwindcss/vite";
+import react from "@vitejs/plugin-react";
+import { defineConfig, loadEnv } from "vite";
+import { VitePWA } from "vite-plugin-pwa";
+
+function escapeRegExp(value: string) {
+  return value.replace(/[.*+?^${}()|[\]\\/]/g, "\\$&");
+}
+
+export default defineConfig(({ mode }) => {
+  const env = loadEnv(mode, process.cwd(), "VITE_");
+  const supabaseOrigin = env.VITE_SUPABASE_URL ? new URL(env.VITE_SUPABASE_URL).origin : null;
+
+  // Workbox serialises these patterns into sw.js, so they must be literal RegExps (no closures).
+  const supabasePatterns = [
+    ...(supabaseOrigin ? [new RegExp(`^${escapeRegExp(supabaseOrigin)}/`)] : []),
+    /\/(auth|rest|realtime|storage|functions|graphql)\/v1\//,
+  ];
+
+  return {
+    resolve: {
+      alias: {
+        "@": fileURLToPath(new URL(".", import.meta.url)),
+      },
+    },
+    server: {
+      host: "0.0.0.0",
+    },
+    plugins: [
+      react(),
+      tailwindcss(),
+      VitePWA({
+        registerType: "autoUpdate",
+        injectRegister: "auto",
+        includeAssets: ["favicon.svg", "apple-touch-icon.png"],
+        manifest: {
+          name: "CraveMatch",
+          short_name: "CraveMatch",
+          description: "Minimal Tinder for Vietnamese food in Da Nang",
+          start_url: "/",
+          scope: "/",
+          display: "standalone",
+          orientation: "portrait",
+          background_color: "#fff7f4",
+          theme_color: "#ff5f40",
+          icons: [
+            { src: "pwa-192x192.png", sizes: "192x192", type: "image/png" },
+            { src: "pwa-512x512.png", sizes: "512x512", type: "image/png" },
+            { src: "pwa-512x512.png", sizes: "512x512", type: "image/png", purpose: "maskable" },
+          ],
+        },
+        workbox: {
+          // Only the app shell and static assets are precached.
+          globPatterns: ["**/*.{js,css,html,svg,png,ico,woff2}"],
+          globIgnores: ["presentation.html"],
+          navigateFallback: "/index.html",
+          navigateFallbackDenylist: [/^\/presentation\.html$/, /^\/(auth|rest|realtime|storage|functions|graphql)\/v1\//],
+          cleanupOutdatedCaches: true,
+          runtimeCaching: [
+            // Supabase is never cached.
+            ...supabasePatterns.map((urlPattern) => ({
+              urlPattern,
+              handler: "NetworkOnly" as const,
+            })),
+            {
+              urlPattern: /^https:\/\/images\.unsplash\.com\//,
+              handler: "CacheFirst",
+              options: {
+                cacheName: "unsplash-images",
+                expiration: { maxEntries: 60, maxAgeSeconds: 60 * 60 * 24 * 30 },
+                cacheableResponse: { statuses: [0, 200] },
+              },
+            },
+          ],
+        },
+      }),
+    ],
+  };
+});

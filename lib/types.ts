@@ -29,6 +29,7 @@ export type RankedFoodPlace = FoodPlace & {
 };
 
 export type RoomState = {
+  roomId: string;
   roomCode: string;
   playerA: string[];
   playerB: string[];
@@ -37,24 +38,8 @@ export type RoomState = {
   preferencesReady: boolean;
 };
 
-export type StoredRoomState = RoomState & {
-  playerAJoined: boolean;
-  playerBJoined: boolean;
-};
-
 export type RoomJoinResponse = {
+  roomId: string;
   roomCode: string;
   role: Role;
-};
-
-export type LikePayload = {
-  roomCode: string;
-  role: Role;
-  foodId: string;
-};
-
-export type RoomPreferencesPayload = {
-  roomCode: string;
-  role: Role;
-  prompt: string;
 };
