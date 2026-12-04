@@ -21,10 +21,11 @@ const FLICK_MIN_DISTANCE = 24;
 const RETURN_MS = 460;
 const SPRING_EASING = "cubic-bezier(0.18, 0.89, 0.32, 1.22)";
 const FLY_EASING = "cubic-bezier(0.25, 0.6, 0.35, 1)";
-// A button press throws the card from rest: start gently so the motion reads, then accelerate away.
-const THROW_EASING = "cubic-bezier(0.3, 0.05, 0.7, 0.55)";
-const THROW_MS = 420;
-const THROW_LIFT = -56;
+// A button press replays a finger swipe: drag the card past the threshold, then release it.
+const AUTO_DRAG_MS = 180;
+const AUTO_DRAG_DISTANCE = SWIPE_THRESHOLD + 30;
+const AUTO_DRAG_LIFT = -10; // a thumb drifts up a little as it swipes
+const AUTO_RELEASE_VELOCITY = 1.8; // px/ms, a brisk real-world release
 const SAMPLE_WINDOW_MS = 90;
 const BACK_SCALE = 0.92;
 const REST: Point = { x: 0, y: 0 };
@@ -47,7 +48,7 @@ export function useSwipeGesture({ onLike, onSkip, disabled = false }: SwipeGestu
   const reducedMotion = usePrefersReducedMotion();
   const [offset, setOffset] = useState<Point>(REST);
   const [phase, setPhase] = useState<Phase>("idle");
-  const [fly, setFly] = useState({ ms: 260, easing: FLY_EASING });
+  const [flyMs, setFlyMs] = useState(260);
   // Bumped on every like/skip so the feedback overlay can replay its animation.
   const [feedback, setFeedback] = useState<{ direction: SwipeDirection; key: number } | null>(null);
 
@@ -57,6 +58,7 @@ export function useSwipeGesture({ onLike, onSkip, disabled = false }: SwipeGestu
   const samplesRef = useRef<Sample[]>([]);
   const pointerIdRef = useRef<number | null>(null);
   const timerRef = useRef<number | undefined>(undefined);
+  const autoDragRef = useRef<number | null>(null); // rAF id while a button press is "dragging" the card
 
   const update = useCallback((nextPhase: Phase, nextOffset: Point) => {
     phaseRef.current = nextPhase;
@@ -65,14 +67,19 @@ export function useSwipeGesture({ onLike, onSkip, disabled = false }: SwipeGestu
     setOffset(nextOffset);
   }, []);
 
-  useEffect(() => () => window.clearTimeout(timerRef.current), []);
-
-  const finishSwipe = useCallback(
-    (direction: SwipeDirection, velocity = 0, source: "gesture" | "button" = "gesture") => {
-      if (disabled || phaseRef.current === "flying") {
-        return;
+  useEffect(
+    () => () => {
+      window.clearTimeout(timerRef.current);
+      if (autoDragRef.current !== null) {
+        cancelAnimationFrame(autoDragRef.current);
       }
+    },
+    [],
+  );
 
+  /** Commit a like or skip: the release half of a swipe, flying the card out from where it is. */
+  const flyOut = useCallback(
+    (direction: SwipeDirection, velocity: number) => {
       window.clearTimeout(timerRef.current);
       const callback = direction === "right" ? onLike : onSkip;
       haptic("tap");
@@ -87,30 +94,60 @@ export function useSwipeGesture({ onLike, onSkip, disabled = false }: SwipeGestu
       const sign = direction === "right" ? 1 : -1;
       const from = offsetRef.current;
       const targetX = sign * Math.max(window.innerWidth, 430) * 1.25;
+      // Keep the drag's direction of travel and its speed.
+      const slope = Math.abs(from.x) > 12 ? from.y / Math.abs(from.x) : 0;
+      const targetY = clamp(from.y + slope * Math.abs(targetX - from.x) * 0.6, -320, 320);
+      const speed = Math.max(Math.abs(velocity), 1.6);
+      const duration = clamp(Math.abs(targetX - from.x) / speed, 200, 340);
 
-      let target: Point;
-      let motion: { ms: number; easing: string };
-      if (source === "button") {
-        target = { x: targetX, y: THROW_LIFT };
-        motion = { ms: THROW_MS, easing: THROW_EASING };
-      } else {
-        // Keep the drag's direction of travel and its speed.
-        const slope = Math.abs(from.x) > 12 ? from.y / Math.abs(from.x) : 0;
-        target = { x: targetX, y: clamp(from.y + slope * Math.abs(targetX - from.x) * 0.6, -320, 320) };
-        const speed = Math.max(Math.abs(velocity), 1.6);
-        motion = { ms: clamp(Math.abs(targetX - from.x) / speed, 200, 340), easing: FLY_EASING };
-      }
-
-      setFly(motion);
-      update("flying", target);
+      setFlyMs(duration);
+      update("flying", { x: targetX, y: targetY });
 
       timerRef.current = window.setTimeout(() => {
         // Reset and advance in the same batch so the next card never renders off-screen.
         update("idle", REST);
         void callback();
-      }, motion.ms);
+      }, duration);
     },
-    [disabled, onLike, onSkip, reducedMotion, update],
+    [onLike, onSkip, reducedMotion, update],
+  );
+
+  /** Like/Skip buttons: drag the card the way a finger would, then release it like a real swipe. */
+  const swipeFromButton = useCallback(
+    (direction: SwipeDirection) => {
+      if (disabled || phaseRef.current === "flying" || autoDragRef.current !== null || pointerIdRef.current !== null) {
+        return;
+      }
+
+      const sign = direction === "right" ? 1 : -1;
+      if (reducedMotion) {
+        flyOut(direction, sign);
+        return;
+      }
+
+      window.clearTimeout(timerRef.current);
+      const from = offsetRef.current;
+      const startedAt = performance.now();
+
+      const step = (now: number) => {
+        const t = Math.min(1, (now - startedAt) / AUTO_DRAG_MS);
+        const eased = t < 0.5 ? 4 * t * t * t : 1 - (-2 * t + 2) ** 3 / 2; // ease-in-out, like a thumb
+        update("dragging", {
+          x: from.x + (sign * AUTO_DRAG_DISTANCE - from.x) * eased,
+          y: from.y + (AUTO_DRAG_LIFT - from.y) * eased,
+        });
+
+        if (t < 1) {
+          autoDragRef.current = requestAnimationFrame(step);
+        } else {
+          autoDragRef.current = null;
+          flyOut(direction, sign * AUTO_RELEASE_VELOCITY);
+        }
+      };
+
+      autoDragRef.current = requestAnimationFrame(step);
+    },
+    [disabled, flyOut, reducedMotion, update],
   );
 
   const springBack = useCallback(() => {
@@ -129,7 +166,7 @@ export function useSwipeGesture({ onLike, onSkip, disabled = false }: SwipeGestu
 
   const onPointerDown = useCallback(
     (event: ReactPointerEvent<HTMLDivElement>) => {
-      if (disabled || phaseRef.current === "flying" || pointerIdRef.current !== null) {
+      if (disabled || phaseRef.current === "flying" || autoDragRef.current !== null || pointerIdRef.current !== null) {
         return;
       }
 
@@ -186,14 +223,14 @@ export function useSwipeGesture({ onLike, onSkip, disabled = false }: SwipeGestu
         Math.sign(velocity) === Math.sign(x);
 
       if (x >= SWIPE_THRESHOLD || (flicked && x > 0)) {
-        finishSwipe("right", velocity);
+        flyOut("right", velocity);
       } else if (x <= -SWIPE_THRESHOLD || (flicked && x < 0)) {
-        finishSwipe("left", velocity);
+        flyOut("left", velocity);
       } else {
         springBack();
       }
     },
-    [finishSwipe, springBack],
+    [flyOut, springBack],
   );
 
   const pointerHandlers = useMemo<HTMLAttributes<HTMLDivElement>>(
@@ -211,7 +248,7 @@ export function useSwipeGesture({ onLike, onSkip, disabled = false }: SwipeGestu
   const lift = Math.abs(progress);
 
   const transition =
-    phase === "flying" ? `${fly.ms}ms ${fly.easing}` : phase === "returning" ? `${RETURN_MS}ms ${SPRING_EASING}` : "";
+    phase === "flying" ? `${flyMs}ms ${FLY_EASING}` : phase === "returning" ? `${RETURN_MS}ms ${SPRING_EASING}` : "";
 
   const cardStyle: CSSProperties = {
     transform: `translate3d(${offset.x}px, ${offset.y}px, 0) rotate(${clamp(offset.x / 22, -16, 16)}deg)`,
@@ -233,8 +270,8 @@ export function useSwipeGesture({ onLike, onSkip, disabled = false }: SwipeGestu
   const likeStampStyle: CSSProperties = { opacity: stampOpacity(progress), transition: stampTransition };
   const nopeStampStyle: CSSProperties = { opacity: stampOpacity(-progress), transition: stampTransition };
 
-  const triggerLike = useCallback(() => finishSwipe("right", 0, "button"), [finishSwipe]);
-  const triggerSkip = useCallback(() => finishSwipe("left", 0, "button"), [finishSwipe]);
+  const triggerLike = useCallback(() => swipeFromButton("right"), [swipeFromButton]);
+  const triggerSkip = useCallback(() => swipeFromButton("left"), [swipeFromButton]);
 
   return {
     feedback,
