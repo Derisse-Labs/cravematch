@@ -3,7 +3,7 @@ import { useEffect, useState } from "react";
 import { BottomBar } from "@/components/bottom-bar";
 import { Button } from "@/components/button";
 import { ShareCodeButton } from "@/components/share-code-button";
-import { TopBar } from "@/components/top-bar";
+import { RoomPlate, TopBar } from "@/components/top-bar";
 
 type PreferencesScreenProps = {
   roomCode: string;
@@ -46,7 +46,9 @@ export function PreferencesScreen({
 
       <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-4 pb-4">
         <div className="flex items-center justify-between gap-3">
-          <h1 className="text-[34px] font-bold leading-[41px] tracking-[-0.01em] tabular-nums">Room {roomCode}</h1>
+          <h1 className="flex items-center gap-2.5 text-[34px] font-bold leading-[41px] tracking-[-0.01em]">
+            Room <RoomPlate code={roomCode} size="lg" />
+          </h1>
           <ShareCodeButton roomCode={roomCode} />
         </div>
         <p className="mt-1 text-[17px] leading-[22px] text-label-secondary">
@@ -60,7 +62,7 @@ export function PreferencesScreen({
 
         <div className="mt-3 rounded-[12px] bg-surface ring-[0.5px] ring-separator focus-within:ring-2 focus-within:ring-label">
           <textarea
-            className="block min-h-28 w-full resize-none bg-transparent px-4 pt-3 text-[17px] leading-[22px] text-label outline-none placeholder:text-label-tertiary"
+            className="block min-h-28 w-full resize-none bg-transparent px-4 pt-3 text-[17px] leading-[22px] text-label outline-none placeholder:text-label-secondary"
             enterKeyHint="done"
             id="place-prompt"
             maxLength={MAX_LENGTH}

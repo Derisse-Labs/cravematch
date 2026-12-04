@@ -1,18 +1,18 @@
 @import "tailwindcss";
 
-/* Design tokens. Light values here, dark overrides below. */
+/* Design tokens: basil green on herb-tinted neutrals. Light values here, dark overrides below. */
 @theme {
   --font-sans: -apple-system, BlinkMacSystemFont, system-ui, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
 
-  --color-bg: #f2f2f7;
+  --color-bg: #f1f3ef;
   --color-surface: #ffffff;
-  --color-fill: #e5e5ea;
-  --color-label: #000000;
-  --color-label-secondary: #6c6c70;
-  --color-label-tertiary: #aeaeb2;
-  --color-separator: #c6c6c8;
-  --color-accent: #d4361f;
-  --color-accent-text: #c42f1a;
+  --color-fill: #e4e8e2;
+  --color-label: #111612;
+  --color-label-secondary: #5d665f;
+  --color-label-tertiary: #a3aba5;
+  --color-separator: #cfd5cf;
+  --color-accent: #1f6b45;
+  --color-accent-text: #1f6b45;
   --color-on-accent: #ffffff;
   --color-danger: #c4161c;
 
@@ -21,14 +21,15 @@
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --color-bg: #000000;
-    --color-surface: #1c1c1e;
-    --color-fill: #2c2c2e;
-    --color-label: #ffffff;
-    --color-label-secondary: #98989f;
-    --color-label-tertiary: #636366;
-    --color-separator: #38383a;
-    --color-accent-text: #ff6a55;
+    --color-bg: #0c0f0d;
+    --color-surface: #171b18;
+    --color-fill: #232925;
+    --color-label: #f3f5f2;
+    --color-label-secondary: #9aa39c;
+    --color-label-tertiary: #5b635d;
+    --color-separator: #2e3530;
+    --color-accent: #237a4e;
+    --color-accent-text: #66cf92;
     --color-danger: #ff6961;
   }
 }
@@ -73,6 +74,20 @@ button,
 input,
 textarea {
   font: inherit;
+}
+
+input,
+textarea {
+  caret-color: var(--color-accent-text);
+}
+
+::selection {
+  background: color-mix(in srgb, var(--color-accent) 28%, transparent);
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-accent-text);
+  outline-offset: 2px;
 }
 
 img {

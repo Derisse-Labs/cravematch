@@ -3,7 +3,7 @@ import type { ReactNode } from "react";
 import { CloseIcon } from "@/components/icons";
 
 type TopBarProps = {
-  title?: string;
+  title?: ReactNode;
   subtitle?: string;
   onClose?: () => void;
   trailing?: ReactNode;
@@ -43,15 +43,30 @@ export function CloseButton({ onClick, floating = false }: { onClick: () => void
   );
 }
 
-export function CodeChip({ code, floating = false }: { code: string; floating?: boolean }) {
+type RoomPlateProps = {
+  code: string;
+  size?: "sm" | "lg";
+  /** Prefix "Room" for screen readers when no visible label sits beside the plate. */
+  srLabel?: boolean;
+  floating?: boolean;
+};
+
+/** The room code drawn like a Vietnamese house-number plate: enamel field, inset white rule. */
+export function RoomPlate({ code, size = "sm", srLabel = false, floating = false }: RoomPlateProps) {
   return (
     <span
-      aria-label={`Room ${code}`}
-      className={`rounded-[8px] px-2 py-1 text-[13px] font-semibold tabular-nums text-label-secondary ${
-        floating ? "bg-surface shadow-[0_1px_4px_rgba(0,0,0,0.18)]" : "bg-fill"
+      className={`inline-flex rounded-[6px] bg-accent align-middle text-on-accent ${size === "lg" ? "p-[3px]" : "p-[2px]"} ${
+        floating ? "shadow-[0_1px_4px_rgba(0,0,0,0.22)]" : ""
       }`}
     >
-      {code}
+      {srLabel ? <span className="sr-only">Room </span> : null}
+      <span
+        className={`rounded-[4px] border border-on-accent/75 font-bold tabular-nums leading-none ${
+          size === "lg" ? "px-2.5 py-1.5 text-[28px]" : "px-1.5 py-[3px] text-[15px]"
+        }`}
+      >
+        {code}
+      </span>
     </span>
   );
 }

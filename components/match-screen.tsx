@@ -14,7 +14,7 @@ type MatchScreenProps = {
   onSeePlaces: () => void;
 };
 
-const CONFETTI_COLORS = ["#d4361f", "#e8735f", "#8e8e93", "#c7c7cc"];
+const CONFETTI_COLORS = ["#1f6b45", "#66cf92", "#9aa39c", "#cfd5cf"];
 
 export function MatchScreen({ food, onLeaveRoom, onSeePlaces }: MatchScreenProps) {
   useEffect(() => {

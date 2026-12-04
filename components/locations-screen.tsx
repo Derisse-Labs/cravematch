@@ -1,7 +1,8 @@
 import { useMemo, useState } from "react";
 
+import { MapPinIcon } from "@/components/icons";
 import { PlaceRow } from "@/components/place-row";
-import { CloseButton, CodeChip } from "@/components/top-bar";
+import { CloseButton, RoomPlate } from "@/components/top-bar";
 import { getEmbeddedMapUrl } from "@/lib/place-map";
 import type { FoodItem, RankedFoodPlace } from "@/lib/types";
 import { useBottomSheet } from "@/lib/use-bottom-sheet";
@@ -18,6 +19,7 @@ const placeKey = (place: RankedFoodPlace) => `${place.name}__${place.address}`;
 
 export function LocationsScreen({ food, roomCode, places, preferenceSummary, onLeaveRoom }: LocationsScreenProps) {
   const [selectedKey, setSelectedKey] = useState("");
+  const [mapLoaded, setMapLoaded] = useState(false);
   const sheet = useBottomSheet();
 
   const selectedPlace = useMemo(
@@ -31,9 +33,11 @@ export function LocationsScreen({ food, roomCode, places, preferenceSummary, onL
     <div ref={sheet.containerRef} className="relative min-h-0 flex-1 overflow-hidden">
       {/* Map fills the area above the half-height sheet, so its pin stays visible. */}
       <div className="absolute inset-x-0 top-0 h-[calc(50%+28px)] bg-fill">
+        <MapPlaceholder />
         {mapUrl ? (
           <iframe
-            className="h-full w-full border-0"
+            className={`relative h-full w-full border-0 transition-opacity duration-300 ${mapLoaded ? "opacity-100" : "opacity-0"}`}
+            onLoad={() => setMapLoaded(true)}
             referrerPolicy="no-referrer-when-downgrade"
             src={mapUrl}
             title={selectedPlace ? `Map of ${selectedPlace.name}` : "Map"}
@@ -46,7 +50,7 @@ export function LocationsScreen({ food, roomCode, places, preferenceSummary, onL
           <CloseButton floating onClick={onLeaveRoom} />
         </div>
         <div className="pointer-events-auto pr-2">
-          <CodeChip code={roomCode} floating />
+          <RoomPlate code={roomCode} floating srLabel />
         </div>
       </div>
 
@@ -95,6 +99,26 @@ export function LocationsScreen({ food, roomCode, places, preferenceSummary, onL
           ))}
         </ul>
       </section>
+    </div>
+  );
+}
+
+/** Street-grid ground shown until the map embed paints (the iframe is white while loading). */
+function MapPlaceholder() {
+  return (
+    <div
+      aria-hidden="true"
+      className="absolute inset-0 flex flex-col items-center justify-center gap-2 text-label-secondary"
+      style={{
+        backgroundImage:
+          "repeating-linear-gradient(0deg, transparent 0 46px, var(--color-surface) 46px 52px), repeating-linear-gradient(90deg, transparent 0 70px, var(--color-surface) 70px 76px)",
+        backgroundPosition: "-20px -10px",
+      }}
+    >
+      <span className="flex h-10 w-10 items-center justify-center rounded-full bg-surface shadow-[0_1px_4px_rgba(0,0,0,0.18)]">
+        <MapPinIcon />
+      </span>
+      <span className="rounded-[6px] bg-surface px-2 py-0.5 text-[13px]">Loading map</span>
     </div>
   );
 }

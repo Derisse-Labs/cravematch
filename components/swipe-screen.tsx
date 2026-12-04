@@ -1,6 +1,6 @@
 import { HeartIcon, CloseIcon } from "@/components/icons";
 import { SwipeCard } from "@/components/swipe-card";
-import { TopBar } from "@/components/top-bar";
+import { RoomPlate, TopBar } from "@/components/top-bar";
 import type { SwipeGesture } from "@/lib/use-swipe-gesture";
 import type { FoodItem, Role } from "@/lib/types";
 
@@ -13,16 +13,21 @@ type SwipeScreenProps = {
   onLeaveRoom: () => void;
 };
 
+// The button on the side the card is dragged toward swells with the drag.
 export function SwipeScreen({ roomCode, role, currentFood, nextFood, gesture, onLeaveRoom }: SwipeScreenProps) {
   // Keyed by food id so the back card's element (and loaded image) becomes the top card.
   const stack = nextFood.id === currentFood.id ? [currentFood] : [nextFood, currentFood];
 
   return (
     <>
-      <TopBar onClose={onLeaveRoom} subtitle={role ? `Player ${role}` : undefined} title={`Room ${roomCode}`} />
+      <TopBar
+        onClose={onLeaveRoom}
+        subtitle={role ? `Player ${role}` : undefined}
+        title={<RoomPlate code={roomCode} srLabel />}
+      />
 
-      <div className="relative min-h-0 flex-1 px-3 pb-2 pt-1">
-        <div className="relative h-full w-full">
+      <div className="flex min-h-0 flex-1 items-center px-3 pb-5 pt-2">
+        <div className="relative h-full max-h-[540px] w-full">
           {stack.map((food) => {
             const isTop = food.id === currentFood.id;
             return (
@@ -40,11 +45,12 @@ export function SwipeScreen({ roomCode, role, currentFood, nextFood, gesture, on
         </div>
       </div>
 
-      <div className="flex shrink-0 items-center justify-center gap-8 pb-[max(20px,env(safe-area-inset-bottom))] pt-4">
+      <div className="flex shrink-0 items-center justify-center gap-8 pb-[max(24px,env(safe-area-inset-bottom))]">
         <button
           aria-label="Skip"
           className="flex h-16 w-16 items-center justify-center rounded-full bg-surface text-label shadow-[0_2px_10px_rgba(0,0,0,0.12)] ring-[0.5px] ring-separator transition-transform duration-200 active:scale-90 active:duration-75"
           onClick={gesture.triggerSkip}
+          style={{ transform: `scale(${1 + 0.12 * Math.max(0, -gesture.progress)})` }}
           type="button"
         >
           <CloseIcon className="h-6 w-6" />
@@ -53,6 +59,7 @@ export function SwipeScreen({ roomCode, role, currentFood, nextFood, gesture, on
           aria-label="Like"
           className="flex h-16 w-16 items-center justify-center rounded-full bg-accent text-on-accent shadow-[0_2px_10px_rgba(0,0,0,0.16)] transition-transform duration-200 active:scale-90 active:duration-75"
           onClick={gesture.triggerLike}
+          style={{ transform: `scale(${1 + 0.12 * Math.max(0, gesture.progress)})` }}
           type="button"
         >
           <HeartIcon />

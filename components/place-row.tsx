@@ -1,4 +1,4 @@
-import { ChevronRightIcon } from "@/components/icons";
+import { ChevronRightIcon, StarIcon } from "@/components/icons";
 import type { RankedFoodPlace } from "@/lib/types";
 
 type PlaceRowProps = {
@@ -22,8 +22,11 @@ export function PlaceRow({ place, rank, selected, onSelect }: PlaceRowProps) {
         </span>
         <span className="min-w-0 flex-1">
           <span className="block truncate text-[17px] font-semibold leading-[22px]">{place.name}</span>
-          <span className="block truncate text-[15px] leading-5 text-label-secondary">
-            {place.distanceLabel} · {place.rating.toFixed(1)} ★ · {place.price}
+          <span className="flex items-center gap-1 truncate text-[15px] leading-5 text-label-secondary">
+            {place.distanceLabel} ·
+            <StarIcon className="h-3.5 w-3.5 shrink-0" />
+            <span className="sr-only">Rating</span>
+            {place.rating.toFixed(1)} · {place.price}
           </span>
         </span>
         <ChevronRightIcon

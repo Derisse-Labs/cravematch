@@ -25,7 +25,7 @@ Out of scope:
 
 Design language
 - System font stack (`-apple-system, system-ui, Roboto, ...`); drop Plus Jakarta Sans. Sentence case everywhere; no letter-spaced uppercase labels.
-- One accent color (warm chili red) used only for the primary action and the like state. Neutral surfaces: grouped background + plain cards, hairline separators, no glass, no colored shadows, no radial gradients.
+- One accent color, basil green (`#1f6b45` light, `#237a4e` dark fill, `#66cf92` dark text), used only for the primary action, the like state and the room-code plate. Neutrals are tinted toward the herb: light ground `#f1f3ef`, surfaces `#ffffff`, fill `#e4e8e2`, text `#111612` / `#5d665f`; dark ground `#0c0f0d`, surfaces `#171b18`, fill `#232925`, text `#f3f5f2` / `#9aa39c`. Errors use red (`#c4161c` / `#ff6961`). Grouped background + plain cards, hairline separators, no glass, no colored shadows, no radial gradients.
 - Light and dark themes from `prefers-color-scheme`; `theme-color` meta follows the theme.
 - Tap feedback is a press state (opacity/scale on `:active`), never hover scaling. `-webkit-tap-highlight-color: transparent`, no text selection on controls, `overscroll-behavior: none` on the document, scrolling only inside screen bodies.
 - Every screen has a top bar (title, room code chip, close button) inside `env(safe-area-inset-top)` and a bottom action area inside `env(safe-area-inset-bottom)`. Hit targets ≥ 44px.

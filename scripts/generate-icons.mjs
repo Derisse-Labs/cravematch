@@ -1,10 +1,11 @@
-// Generates the placeholder PWA icons in public/ (a white heart on the CraveMatch coral).
+// Generates the placeholder PWA icons in public/ (a white heart on the CraveMatch basil green).
 // Run with `pnpm icons`. Replace the PNGs with real artwork whenever you have it.
 import { writeFileSync } from "node:fs";
 import { deflateSync } from "node:zlib";
 
-const TOP = [255, 143, 117];
-const BOTTOM = [255, 95, 64];
+// Flat fill: TOP and BOTTOM are kept so a vertical gradient stays one edit away.
+const TOP = [31, 107, 69];
+const BOTTOM = [31, 107, 69];
 const SAMPLES = 4;
 
 const crcTable = Array.from({ length: 256 }, (_, n) => {

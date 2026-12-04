@@ -22,8 +22,7 @@ const RETURN_MS = 460;
 const SPRING_EASING = "cubic-bezier(0.18, 0.89, 0.32, 1.22)";
 const FLY_EASING = "cubic-bezier(0.25, 0.6, 0.35, 1)";
 const SAMPLE_WINDOW_MS = 90;
-const BACK_SCALE = 0.94;
-const BACK_OFFSET_Y = 14;
+const BACK_SCALE = 0.92;
 const REST: Point = { x: 0, y: 0 };
 
 const clamp = (value: number, min: number, max: number) => Math.min(max, Math.max(min, value));
@@ -208,8 +207,8 @@ export function useSwipeGesture({ onLike, onSkip, disabled = false }: SwipeGestu
   };
 
   const backCardStyle: CSSProperties = {
-    transform: `translate3d(0, ${(1 - lift) * BACK_OFFSET_Y}px, 0) scale(${BACK_SCALE + (1 - BACK_SCALE) * lift})`,
-    transformOrigin: "50% 100%",
+    transform: `scale(${BACK_SCALE + (1 - BACK_SCALE) * lift})`,
+    transformOrigin: "50% 50%",
     transition: transition ? `transform ${transition}` : "none",
   };
 

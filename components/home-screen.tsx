@@ -38,7 +38,7 @@ export function HomeScreen({ joinCode, error, isLoading, onJoinCodeChange, onCre
 
   return (
     <>
-      <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-4 pt-[calc(env(safe-area-inset-top)+20px)]">
+      <div className="flex min-h-0 flex-1 flex-col overflow-y-auto overscroll-contain px-4 pt-[calc(env(safe-area-inset-top)+20px)]">
         <h1 className="text-[34px] font-bold leading-[41px] tracking-[-0.01em]">CraveMatch</h1>
         <p className="mt-1 text-[17px] leading-[22px] text-label-secondary">
           Swipe dishes together. Eat the one you both like.
@@ -46,12 +46,12 @@ export function HomeScreen({ joinCode, error, isLoading, onJoinCodeChange, onCre
 
         <img
           alt={heroFood.name}
-          className="mt-5 aspect-[4/3] max-h-[34dvh] w-full rounded-[20px] bg-fill object-cover"
+          className="mt-5 min-h-[160px] w-full flex-1 rounded-[20px] bg-fill object-cover"
           draggable={false}
           src={heroFood.image}
         />
 
-        <section className="mt-7" aria-labelledby="join-heading">
+        <section className="mt-7 shrink-0" aria-labelledby="join-heading">
           <h2 className="text-[20px] font-semibold leading-[25px]" id="join-heading">
             Join a room
           </h2>
