@@ -13,3 +13,26 @@ createRoot(document.getElementById("root")!).render(
     <CraveMatchApp />
   </StrictMode>,
 );
+
+// Launch splash (index.html): keep it until ~700 ms after navigation so a fast load
+// does not flash it, then fade it out once the first frame of the app has painted.
+const SPLASH_MIN_MS = 700;
+
+function hideSplash() {
+  const splash = document.getElementById("splash");
+  if (!splash) {
+    return;
+  }
+
+  window.setTimeout(
+    () => {
+      splash.classList.add("is-leaving");
+      const remove = () => splash.remove();
+      splash.addEventListener("transitionend", remove, { once: true });
+      window.setTimeout(remove, 400); // reduced motion has no transition to wait for
+    },
+    Math.max(0, SPLASH_MIN_MS - performance.now()),
+  );
+}
+
+requestAnimationFrame(() => requestAnimationFrame(hideSplash));
