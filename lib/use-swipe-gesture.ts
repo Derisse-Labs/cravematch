@@ -21,6 +21,10 @@ const FLICK_MIN_DISTANCE = 24;
 const RETURN_MS = 460;
 const SPRING_EASING = "cubic-bezier(0.18, 0.89, 0.32, 1.22)";
 const FLY_EASING = "cubic-bezier(0.25, 0.6, 0.35, 1)";
+// A button press throws the card from rest: start gently so the motion reads, then accelerate away.
+const THROW_EASING = "cubic-bezier(0.3, 0.05, 0.7, 0.55)";
+const THROW_MS = 420;
+const THROW_LIFT = -56;
 const SAMPLE_WINDOW_MS = 90;
 const BACK_SCALE = 0.92;
 const REST: Point = { x: 0, y: 0 };
@@ -43,7 +47,7 @@ export function useSwipeGesture({ onLike, onSkip, disabled = false }: SwipeGestu
   const reducedMotion = usePrefersReducedMotion();
   const [offset, setOffset] = useState<Point>(REST);
   const [phase, setPhase] = useState<Phase>("idle");
-  const [flyMs, setFlyMs] = useState(260);
+  const [fly, setFly] = useState({ ms: 260, easing: FLY_EASING });
   // Bumped on every like/skip so the feedback overlay can replay its animation.
   const [feedback, setFeedback] = useState<{ direction: SwipeDirection; key: number } | null>(null);
 
@@ -64,7 +68,7 @@ export function useSwipeGesture({ onLike, onSkip, disabled = false }: SwipeGestu
   useEffect(() => () => window.clearTimeout(timerRef.current), []);
 
   const finishSwipe = useCallback(
-    (direction: SwipeDirection, velocity = 0) => {
+    (direction: SwipeDirection, velocity = 0, source: "gesture" | "button" = "gesture") => {
       if (disabled || phaseRef.current === "flying") {
         return;
       }
@@ -83,19 +87,28 @@ export function useSwipeGesture({ onLike, onSkip, disabled = false }: SwipeGestu
       const sign = direction === "right" ? 1 : -1;
       const from = offsetRef.current;
       const targetX = sign * Math.max(window.innerWidth, 430) * 1.25;
-      const slope = Math.abs(from.x) > 12 ? from.y / Math.abs(from.x) : 0;
-      const targetY = clamp(from.y + slope * Math.abs(targetX - from.x) * 0.6, -320, 320);
-      const speed = Math.max(Math.abs(velocity), 1.6);
-      const duration = clamp(Math.abs(targetX - from.x) / speed, 200, 340);
 
-      setFlyMs(duration);
-      update("flying", { x: targetX, y: targetY });
+      let target: Point;
+      let motion: { ms: number; easing: string };
+      if (source === "button") {
+        target = { x: targetX, y: THROW_LIFT };
+        motion = { ms: THROW_MS, easing: THROW_EASING };
+      } else {
+        // Keep the drag's direction of travel and its speed.
+        const slope = Math.abs(from.x) > 12 ? from.y / Math.abs(from.x) : 0;
+        target = { x: targetX, y: clamp(from.y + slope * Math.abs(targetX - from.x) * 0.6, -320, 320) };
+        const speed = Math.max(Math.abs(velocity), 1.6);
+        motion = { ms: clamp(Math.abs(targetX - from.x) / speed, 200, 340), easing: FLY_EASING };
+      }
+
+      setFly(motion);
+      update("flying", target);
 
       timerRef.current = window.setTimeout(() => {
         // Reset and advance in the same batch so the next card never renders off-screen.
         update("idle", REST);
         void callback();
-      }, duration);
+      }, motion.ms);
     },
     [disabled, onLike, onSkip, reducedMotion, update],
   );
@@ -198,7 +211,7 @@ export function useSwipeGesture({ onLike, onSkip, disabled = false }: SwipeGestu
   const lift = Math.abs(progress);
 
   const transition =
-    phase === "flying" ? `${flyMs}ms ${FLY_EASING}` : phase === "returning" ? `${RETURN_MS}ms ${SPRING_EASING}` : "";
+    phase === "flying" ? `${fly.ms}ms ${fly.easing}` : phase === "returning" ? `${RETURN_MS}ms ${SPRING_EASING}` : "";
 
   const cardStyle: CSSProperties = {
     transform: `translate3d(${offset.x}px, ${offset.y}px, 0) rotate(${clamp(offset.x / 22, -16, 16)}deg)`,
@@ -220,8 +233,8 @@ export function useSwipeGesture({ onLike, onSkip, disabled = false }: SwipeGestu
   const likeStampStyle: CSSProperties = { opacity: stampOpacity(progress), transition: stampTransition };
   const nopeStampStyle: CSSProperties = { opacity: stampOpacity(-progress), transition: stampTransition };
 
-  const triggerLike = useCallback(() => finishSwipe("right"), [finishSwipe]);
-  const triggerSkip = useCallback(() => finishSwipe("left"), [finishSwipe]);
+  const triggerLike = useCallback(() => finishSwipe("right", 0, "button"), [finishSwipe]);
+  const triggerSkip = useCallback(() => finishSwipe("left", 0, "button"), [finishSwipe]);
 
   return {
     feedback,
