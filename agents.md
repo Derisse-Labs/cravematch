@@ -11,6 +11,13 @@
 - Keep specs and code in agreement: update the spec status in the change that ships it.
 - If a request has no spec yet, write the spec first and ask for approval before coding.
 
+## After a merge to main (every agent, every time)
+- Once a pull request is merged to `main`, run `git checkout main && git pull`. The `post-merge` hook in `.githooks/` then deletes the local branches whose work is in `main` and removes their worktrees.
+- Merging on GitHub (or with `gh pr merge`) does not run local hooks: the pull above is what triggers the cleanup.
+- Check the hook is on: `git config core.hooksPath` must print `.githooks`. If it does not, run `git config core.hooksPath .githooks`, or run `.githooks/post-merge` by hand while on `main`.
+- The hook never deletes a branch with no commits of its own, an unmerged branch, or a worktree with uncommitted files: it prints what it kept. Report kept items to the user; do not force-delete them.
+- Remote branches are not touched.
+
 ## Hard Constraints
 - Vite + React + TypeScript PWA (`vite-plugin-pwa`), Tailwind v4. No Next.js, no server of our own.
 - Single page only. No route-based UI flow; the screen is chosen by `step` in `lib/use-room-session.ts`.
