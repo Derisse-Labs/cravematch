@@ -29,7 +29,7 @@ export function SwipeScreen({
   const topBar = (
     <TopBar
       onClose={onLeaveRoom}
-      subtitle={role ? `Player ${role}` : undefined}
+      subtitle={role === "A" ? "Host" : role === "B" ? "Guest" : undefined}
       title={<RoomPlate code={roomCode} srLabel />}
     />
   );
