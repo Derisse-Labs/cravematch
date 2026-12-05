@@ -1,0 +1,6893 @@
+[
+  {
+    "id": "pho_bo",
+    "name": "Phở Bò",
+    "price": "40k - 70k",
+    "candidates": [
+      {
+        "name": "phở phú gia",
+        "lat": 16.077537,
+        "lng": 108.221931,
+        "address": "Lý Tự Trọng, Đà Nẵng",
+        "addressSource": "osm-tags",
+        "fullStreetAddress": false,
+        "osmId": "node/4118223690",
+        "source": "osm",
+        "matchedBy": [
+          "name:phở phú gia"
+        ],
+        "tags": [
+          "local",
+          "casual"
+        ],
+        "distanceMeters": 1134,
+        "osmTagsUsed": {
+          "addr:street": "Lý Tự Trọng",
+          "amenity": "restaurant",
+          "cuisine": "breakfast",
+          "name": "phở phú gia"
+        }
+      },
+      {
+        "name": "Pho Bac Hai",
+        "lat": 16.066209,
+        "lng": 108.223822,
+        "address": "Đường Trần Quốc Toản, Phường Hải Châu, Đà Nẵng",
+        "addressSource": "nominatim",
+        "fullStreetAddress": false,
+        "osmId": "node/4279350990",
+        "source": "osm",
+        "matchedBy": [
+          "name:Pho Bac Hai"
+        ],
+        "tags": [
+          "local",
+          "casual"
+        ],
+        "distanceMeters": 349,
+        "osmTagsUsed": {
+          "amenity": "restaurant",
+          "name": "Pho Bac Hai"
+        }
+      },
+      {
+        "name": "Pho Bac 63",
+        "lat": 16.076221,
+        "lng": 108.215533,
+        "address": "Đường Đống Đa, Phường Hải Châu, Đà Nẵng",
+        "addressSource": "nominatim",
+        "fullStreetAddress": false,
+        "osmId": "node/4352241691",
+        "source": "osm",
+        "matchedBy": [
+          "name:Pho Bac 63"
+        ],
+        "tags": [
+          "local",
+          "casual"
+        ],
+        "distanceMeters": 1131,
+        "osmTagsUsed": {
+          "amenity": "restaurant",
+          "name": "Pho Bac 63"
+        }
+      },
+      {
+        "name": "quan pho hong",
+        "lat": 16.07755,
+        "lng": 108.221773,
+        "address": "19 Lý Tự Trọng, Đà Nẵng",
+        "addressSource": "osm-tags",
+        "fullStreetAddress": true,
+        "openingHours": "Mo-Su 05:30-20:00",
+        "osmId": "node/4378701501",
+        "source": "osm",
+        "matchedBy": [
+          "name:quan pho hong"
+        ],
+        "tags": [
+          "local",
+          "casual"
+        ],
+        "distanceMeters": 1133,
+        "osmTagsUsed": {
+          "addr:housenumber": "19",
+          "addr:street": "Lý Tự Trọng",
+          "amenity": "restaurant",
+          "cuisine": "noodle",
+          "name": "quan pho hong",
+          "name:vi": "quan pho hong",
+          "opening_hours": "Mo-Su 05:30-20:00"
+        }
+      },
+      {
+        "name": "Pho 75",
+        "lat": 16.067384,
+        "lng": 108.217808,
+        "address": "Đường Ngô Gia Tự, Phường Hải Châu, Đà Nẵng",
+        "addressSource": "nominatim",
+        "fullStreetAddress": false,
+        "osmId": "node/4541146990",
+        "source": "osm",
+        "matchedBy": [
+          "name:Pho 75"
+        ],
+        "tags": [
+          "local",
+          "casual"
+        ],
+        "distanceMeters": 320,
+        "osmTagsUsed": {
+          "amenity": "restaurant",
+          "name": "Pho 75",
+          "name:en": "Pho 75",
+          "name:vi": "Pho 75"
+        }
+      },
+      {
+        "name": "Phở 29",
+        "lat": 16.066153,
+        "lng": 108.22276,
+        "address": "Đường Trần Quốc Toản, Phường Hải Châu, Đà Nẵng",
+        "addressSource": "nominatim",
+        "fullStreetAddress": false,
+        "osmId": "node/5484776621",
+        "source": "osm",
+        "matchedBy": [
+          "name:Phở 29",
+          "name:Pho 29"
+        ],
+        "tags": [
+          "local",
+          "casual"
+        ],
+        "distanceMeters": 251,
+        "osmTagsUsed": {
+          "amenity": "restaurant",
+          "name": "Phở 29",
+          "name:en": "Pho 29"
+        }
+      },
+      {
+        "name": "Phở hà nội",
+        "lat": 16.058553,
+        "lng": 108.222748,
+        "address": "2 Tháng 9, Phường Hải Châu, Đà Nẵng",
+        "addressSource": "nominatim",
+        "fullStreetAddress": false,
+        "osmId": "node/5942228486",
+        "source": "osm",
+        "matchedBy": [
+          "name:Phở hà nội"
+        ],
+        "tags": [
+          "local",
+          "casual"
+        ],
+        "distanceMeters": 1006,
+        "osmTagsUsed": {
+          "amenity": "restaurant",
+          "name": "Phở hà nội"
+        }
+      },
+      {
+        "name": "Pho 139",
+        "lat": 16.042262,
+        "lng": 108.241287,
+        "address": "Đường Ngũ Hành Sơn, Phường Ngũ Hành Sơn, Đà Nẵng",
+        "addressSource": "nominatim",
+        "fullStreetAddress": false,
+        "osmId": "node/5947469388",
+        "source": "osm",
+        "matchedBy": [
+          "name:Pho 139"
+        ],
+        "tags": [
+          "quick",
+          "local",
+          "casual"
+        ],
+        "distanceMeters": 3550,
+        "osmTagsUsed": {
+          "amenity": "fast_food",
+          "cuisine": "vietnamese",
+          "name": "Pho 139"
+        }
+      },
+      {
+        "name": "Pho Bo",
+        "lat": 16.068687,
+        "lng": 108.224273,
+        "address": "Đường Hùng Vương, Phường Hải Châu, Đà Nẵng",
+        "addressSource": "nominatim",
+        "fullStreetAddress": false,
+        "osmId": "node/6343879185",
+        "source": "osm",
+        "matchedBy": [
+          "name:Pho Bo"
+        ],
+        "tags": [
+          "local",
+          "casual"
+        ],
+        "distanceMeters": 398,
+        "osmTagsUsed": {
+          "amenity": "cafe",
+          "name:en": "Pho Bo"
+        }
+      },
+      {
+        "name": "Pho 24-7",
+        "lat": 16.066056,
+        "lng": 108.223562,
+        "address": "Đường Trần Quốc Toản, Phường Hải Châu, Đà Nẵng",
+        "addressSource": "nominatim",
+        "fullStreetAddress": false,
+        "osmId": "node/6357549685",
+        "source": "osm",
+        "matchedBy": [
+          "name:Pho 24-7"
+        ],
+        "tags": [
+          "local",
+          "casual"
+        ],
+        "distanceMeters": 331,
+        "osmTagsUsed": {
+          "amenity": "cafe",
+          "name:en": "Pho 24-7"
+        }
+      },
+      {
+        "name": "quan pho tuan anh",
+        "lat": 16.052987,
+        "lng": 108.240982,
+        "address": "Đường An Thượng 23, Phường Ngũ Hành Sơn, Đà Nẵng",
+        "addressSource": "nominatim",
+        "fullStreetAddress": false,
+        "osmId": "node/6854811085",
+        "source": "osm",
+        "matchedBy": [
+          "name:quan pho tuan anh"
+        ],
+        "tags": [
+          "quick",
+          "local",
+          "casual"
+        ],
+        "distanceMeters": 2687,
+        "osmTagsUsed": {
+          "amenity": "fast_food",
+          "name": "quan pho tuan anh"
+        }
+      },
+      {
+        "name": "Pho Trang",
+        "lat": 16.06728,
+        "lng": 108.239792,
+        "address": "Đường Nguyễn Công Trứ, Phường An Hải, Đà Nẵng",
+        "addressSource": "nominatim",
+        "fullStreetAddress": false,
+        "openingHours": "Mo-Su 10:00-22:00",
+        "osmId": "node/6882096586",
+        "source": "osm",
+        "matchedBy": [
+          "name:Pho Trang"
+        ],
+        "tags": [
+          "local",
+          "casual"
+        ],
+        "distanceMeters": 2029,
+        "osmTagsUsed": {
+          "amenity": "restaurant",
+          "cuisine": "vietnamese",
+          "name": "Pho Trang",
+          "opening_hours": "Mo-Su 10:00-22:00"
+        }
+      },
+      {
+        "name": "Pho Bo",
+        "lat": 16.070817,
+        "lng": 108.22126,
+        "address": "Đường Nguyễn Chí Thanh, Phường Hải Châu, Đà Nẵng",
+        "addressSource": "nominatim",
+        "fullStreetAddress": false,
+        "osmId": "node/7089176543",
+        "source": "osm",
+        "matchedBy": [
+          "name:Pho Bo"
+        ],
+        "tags": [
+          "local",
+          "casual"
+        ],
+        "distanceMeters": 383,
+        "osmTagsUsed": {
+          "amenity": "restaurant",
+          "description": "they give good slices of meat",
+          "name": "Pho Bo"
+        }
+      },
+      {
+        "name": "Phở 29",
+        "lat": 16.068703,
+        "lng": 108.224673,
+        "address": "Đường Hùng Vương, Phường Hải Châu, Đà Nẵng",
+        "addressSource": "nominatim",
+        "fullStreetAddress": false,
+        "osmId": "node/7095259597",
+        "source": "osm",
+        "matchedBy": [
+          "name:Phở 29"
+        ],
+        "tags": [
+          "local",
+          "casual"
+        ],
+        "distanceMeters": 438,
+        "osmTagsUsed": {
+          "amenity": "restaurant",
+          "name": "Phở 29"
+        }
+      },
+      {
+        "name": "High quality Pho",
+        "lat": 16.060728,
+        "lng": 108.234393,
+        "address": "Đường Ngô Quyền, Đà Nẵng",
+        "addressSource": "osm-tags",
+        "fullStreetAddress": false,
+        "openingHours": "Mo-Su 05:30-12:30,16:30-00:30",
+        "osmId": "node/7284065585",
+        "source": "osm",
+        "matchedBy": [
+          "name:High quality Pho",
+          "name:Pho Viet"
+        ],
+        "tags": [
+          "local",
+          "casual"
+        ],
+        "distanceMeters": 1631,
+        "osmTagsUsed": {
+          "addr:street": "Đường Ngô Quyền",
+          "amenity": "restaurant",
+          "cuisine": "vietnamese",
+          "name": "High quality Pho",
+          "name:en": "Pho Viet",
+          "opening_hours": "Mo-Su 05:30-12:30,16:30-00:30"
+        }
+      },
+      {
+        "name": "Pho But Vegan Quan Chay",
+        "lat": 16.056678,
+        "lng": 108.241286,
+        "address": "74 Đường Thủ Khoa Huân, Phường An Hải, Đà Nẵng",
+        "addressSource": "nominatim",
+        "fullStreetAddress": true,
+        "osmId": "node/11361247920",
+        "source": "osm",
+        "matchedBy": [
+          "name:Pho But Vegan Quan Chay"
+        ],
+        "tags": [
+          "local",
+          "casual"
+        ],
+        "distanceMeters": 2493,
+        "osmTagsUsed": {
+          "addr:housenumber": "74",
+          "amenity": "restaurant",
+          "name:en": "Pho But Vegan Quan Chay"
+        }
+      },
+      {
+        "name": "Pho Ha Noi Hosana",
+        "lat": 16.066908,
+        "lng": 108.235555,
+        "address": "Đường Nguyễn Công Trứ, Phường An Hải, Đà Nẵng",
+        "addressSource": "nominatim",
+        "fullStreetAddress": false,
+        "osmId": "node/11556866469",
+        "source": "osm",
+        "matchedBy": [
+          "name:Pho Ha Noi Hosana"
+        ],
+        "tags": [
+          "local",
+          "casual"
+        ],
+        "distanceMeters": 1578,
+        "osmTagsUsed": {
+          "amenity": "cafe",
+          "name": "Pho Ha Noi Hosana"
+        }
+      },
+      {
+        "name": "Phở Long Hói",
+        "lat": 16.07349,
+        "lng": 108.242748,
+        "address": "122 Đường Hồ Nghinh, Đà Nẵng",
+        "addressSource": "osm-tags",
+        "fullStreetAddress": true,
+        "openingHours": "Mo-Su 06:00-23:00",
+        "osmId": "node/12114045301",
+        "source": "osm",
+        "matchedBy": [
+          "name:Phở Long Hói"
+        ],
+        "tags": [
+          "quick",
+          "local",
+          "casual",
+          "lively"
+        ],
+        "distanceMeters": 2441,
+        "osmTagsUsed": {
+          "addr:housenumber": "122",
+          "addr:postcode": "550000",
+          "addr:street": "Đường Hồ Nghinh",
+          "amenity": "fast_food",
+          "cuisine": "noodle;vietnamese",
+          "name": "Phở Long Hói",
+          "opening_hours": "Mo-Su 06:00-23:00",
+          "outdoor_seating": "yes"
+        }
+      },
+      {
+        "name": "Pho Thu",
+        "lat": 16.072604,
+        "lng": 108.208991,
+        "address": "Đường Trần Cao Vân, Phường Thanh Khê, Đà Nẵng",
+        "addressSource": "nominatim",
+        "fullStreetAddress": false,
+        "osmId": "node/12587465201",
+        "source": "osm",
+        "matchedBy": [
+          "name:Pho Thu"
+        ],
+        "tags": [
+          "quick",
+          "local",
+          "casual"
+        ],
+        "distanceMeters": 1388,
+        "osmTagsUsed": {
+          "amenity": "fast_food",
+          "name": "Pho Thu"
+        }
+      },
+      {
+        "name": "Pho Long Hoi",
+        "lat": 16.054114,
+        "lng": 108.239307,
+        "address": "Đường Châu Thị Vĩnh Tế, Phường Ngũ Hành Sơn, Đà Nẵng",
+        "addressSource": "nominatim",
+        "fullStreetAddress": false,
+        "osmId": "node/12622667701",
+        "source": "osm",
+        "matchedBy": [
+          "name:Pho Long Hoi"
+        ],
+        "tags": [
+          "local",
+          "casual"
+        ],
+        "distanceMeters": 2468,
+        "osmTagsUsed": {
+          "amenity": "restaurant",
+          "name": "Pho Long Hoi"
+        }
+      },
+      {
+        "name": "Pho hoa",
+        "lat": 16.054818,
+        "lng": 108.244705,
+        "address": "Đường Phan Liêm, Phường Ngũ Hành Sơn, Đà Nẵng",
+        "addressSource": "nominatim",
+        "fullStreetAddress": false,
+        "osmId": "node/12815918601",
+        "source": "osm",
+        "matchedBy": [
+          "name:Pho hoa"
+        ],
+        "tags": [
+          "local",
+          "casual"
+        ],
+        "distanceMeters": 2912,
+        "osmTagsUsed": {
+          "amenity": "restaurant",
+          "name": "Pho hoa"
+        }
+      },
+      {
+        "name": "Pho",
+        "lat": 16.037533,
+        "lng": 108.222588,
+        "address": "31 Đường Phan Đăng Lưu, Đà Nẵng",
+        "addressSource": "osm-tags",
+        "fullStreetAddress": true,
+        "osmId": "node/13075369202",
+        "source": "osm",
+        "matchedBy": [
+          "name:Pho"
+        ],
+        "tags": [
+          "local",
+          "casual"
+        ],
+        "distanceMeters": 3327,
+        "osmTagsUsed": {
+          "addr:housenumber": "31",
+          "addr:street": "Đường Phan Đăng Lưu",
+          "amenity": "restaurant",
+          "name": "Pho"
+        }
+      },
+      {
+        "name": "Pho 24",
+        "lat": 16.053341,
+        "lng": 108.202736,
+        "address": "Đường Lối vào Ga đến, Phường Hòa Cường, Đà Nẵng",
+        "addressSource": "nominatim",
+        "fullStreetAddress": false,
+        "osmId": "node/13300862300",
+        "source": "osm",
+        "matchedBy": [
+          "name:Pho 24"
+        ],
+        "tags": [
+          "quick",
+          "local",
+          "casual"
+        ],
+        "distanceMeters": 2484,
+        "osmTagsUsed": {
+          "amenity": "fast_food",
+          "cuisine": "regional;noodle",
+          "name": "Pho 24"
+        }
+      },
+      {
+        "name": "Coba Pho Bo",
+        "lat": 16.066892,
+        "lng": 108.224778,
+        "address": "Đường Bạch Đằng, Phường Hải Châu, Đà Nẵng",
+        "addressSource": "nominatim",
+        "fullStreetAddress": false,
+        "osmId": "node/13310182802",
+        "source": "osm",
+        "matchedBy": [
+          "name:Coba Pho Bo"
+        ],
+        "tags": [
+          "local",
+          "casual"
+        ],
+        "distanceMeters": 429,
+        "osmTagsUsed": {
+          "amenity": "restaurant",
+          "name": "Coba Pho Bo"
+        }
+      },
+      {
+        "name": "Pho Tin",
+        "lat": 16.069854,
+        "lng": 108.218355,
+        "address": "Đường Pasteur, Đà Nẵng",
+        "addressSource": "osm-tags",
+        "fullStreetAddress": false,
+        "osmId": "node/13382556901",
+        "source": "osm",
+        "matchedBy": [
+          "name:Pho Tin"
+        ],
+        "tags": [
+          "local",
+          "casual"
+        ],
+        "distanceMeters": 378,
+        "osmTagsUsed": {
+          "addr:street": "Đường Pasteur",
+          "amenity": "restaurant",
+          "cuisine": "vietnamese",
+          "name": "Pho Tin"
+        }
+      },
+      {
+        "name": "PHỞ HOUSE",
+        "lat": 16.034802,
+        "lng": 108.229723,
+        "address": "111 Đường Nại Nam 8, Đà Nẵng",
+        "addressSource": "osm-tags",
+        "fullStreetAddress": true,
+        "openingHours": "Mo-Su 10:00-22:00",
+        "osmId": "node/14069782201",
+        "source": "osm",
+        "matchedBy": [
+          "name:PHỞ HOUSE"
+        ],
+        "tags": [
+          "local",
+          "casual"
+        ],
+        "distanceMeters": 3748,
+        "osmTagsUsed": {
+          "addr:housenumber": "111",
+          "addr:street": "Đường Nại Nam 8",
+          "amenity": "restaurant",
+          "cuisine": "vietnamese",
+          "name": "PHỞ HOUSE",
+          "opening_hours": "Mo-Su 10:00-22:00"
+        }
+      },
+      {
+        "name": "Phở Bắc Hạnh",
+        "lat": 16.074917,
+        "lng": 108.23096,
+        "address": "Đường Ngô Quyền, Phường An Hải, Đà Nẵng",
+        "addressSource": "nominatim",
+        "fullStreetAddress": false,
+        "osmId": "node/14346479401",
+        "source": "osm",
+        "matchedBy": [
+          "name:Phở Bắc Hạnh"
+        ],
+        "tags": [
+          "local",
+          "casual"
+        ],
+        "distanceMeters": 1370,
+        "osmTagsUsed": {
+          "addr:floor": "G",
+          "amenity": "restaurant",
+          "cuisine": "regional;noodles",
+          "name": "Phở Bắc Hạnh"
+        }
+      },
+      {
+        "name": "Quán Chay Phở 30",
+        "lat": 16.065947,
+        "lng": 108.196431,
+        "address": "216 Đường Điện Biên Phủ, Đà Nẵng",
+        "addressSource": "osm-tags",
+        "fullStreetAddress": true,
+        "osmId": "way/694479626",
+        "source": "osm",
+        "matchedBy": [
+          "name:Quán Chay Phở 30"
+        ],
+        "tags": [
+          "local",
+          "casual"
+        ],
+        "distanceMeters": 2609,
+        "osmTagsUsed": {
+          "addr:housenumber": "216",
+          "addr:street": "Đường Điện Biên Phủ",
+          "amenity": "restaurant",
+          "name": "Quán Chay Phở 30"
+        }
+      },
+      {
+        "name": "Phở An",
+        "lat": 16.043844,
+        "lng": 108.247585,
+        "address": "360 Đường Võ Nguyên Giáp, Ngũ Hành Sơn, Đà Nẵng",
+        "addressSource": "osm-tags",
+        "fullStreetAddress": true,
+        "openingHours": "08:30-23:30",
+        "osmId": "way/1463167266",
+        "source": "osm",
+        "matchedBy": [
+          "name:Phở An"
+        ],
+        "tags": [
+          "local",
+          "casual",
+          "lively"
+        ],
+        "distanceMeters": 3880,
+        "osmTagsUsed": {
+          "addr:city": "Da Nang",
+          "addr:district": "Ngũ Hành Sơn",
+          "addr:housenumber": "360",
+          "addr:postcode": "550000",
+          "addr:street": "Đường Võ Nguyên Giáp",
+          "amenity": "restaurant",
+          "cuisine": "vietnamese",
+          "name": "Phở An",
+          "opening_hours": "08:30-23:30",
+          "outdoor_seating": "yes"
+        }
+      }
+    ]
+  },
+  {
+    "id": "mi_quang",
+    "name": "Mì Quảng",
+    "price": "30k - 60k",
+    "candidates": [
+      {
+        "name": "Quan Mi Quang",
+        "lat": 16.072279,
+        "lng": 108.21889,
+        "address": "Đường Hải Phòng, Phường Hải Châu, Đà Nẵng",
+        "addressSource": "nominatim",
+        "fullStreetAddress": false,
+        "osmId": "node/4352241994",
+        "source": "osm",
+        "matchedBy": [
+          "name:Quan Mi Quang"
+        ],
+        "tags": [
+          "local",
+          "casual"
+        ],
+        "distanceMeters": 580,
+        "osmTagsUsed": {
+          "amenity": "restaurant",
+          "name": "Quan Mi Quang"
+        }
+      },
+      {
+        "name": "Mi Quang 1A",
+        "lat": 16.072381,
+        "lng": 108.219128,
+        "address": "Hải Phòng, Đà Nẵng",
+        "addressSource": "osm-tags",
+        "fullStreetAddress": false,
+        "openingHours": "Mo-Su 06:00-21:00",
+        "osmId": "node/4430077491",
+        "source": "osm",
+        "matchedBy": [
+          "name:Mi Quang 1A"
+        ],
+        "tags": [
+          "local",
+          "casual"
+        ],
+        "distanceMeters": 582,
+        "osmTagsUsed": {
+          "addr:street": "Hải Phòng",
+          "amenity": "restaurant",
+          "cuisine": "vietnamese;noodles",
+          "name": "Mi Quang 1A",
+          "name:en": "Mi Quang 1A",
+          "name:vi": "Mi Quang 1A",
+          "opening_hours": "Mo-Su 06:00-21:00"
+        }
+      },
+      {
+        "name": "Mi Quang Ba Vi",
+        "lat": 16.062156,
+        "lng": 108.217684,
+        "address": "Đường Hoàng Diệu, Phường Hải Châu, Đà Nẵng",
+        "addressSource": "nominatim",
+        "fullStreetAddress": false,
+        "osmId": "node/4541140991",
+        "source": "osm",
+        "matchedBy": [
+          "name:Mi Quang Ba Vi"
+        ],
+        "tags": [
+          "local",
+          "casual"
+        ],
+        "distanceMeters": 671,
+        "osmTagsUsed": {
+          "amenity": "restaurant",
+          "name": "Mi Quang Ba Vi",
+          "name:en": "Ba Vi",
+          "name:vi": "Ba Vi"
+        }
+      },
+      {
+        "name": "Mì Quảng Ếch",
+        "lat": 16.061983,
+        "lng": 108.216348,
+        "address": "441 Đường Ông Ích Khiêm, Đà Nẵng",
+        "addressSource": "osm-tags",
+        "fullStreetAddress": true,
+        "openingHours": "Mo-Su 06:30-22:30",
+        "osmId": "node/5116302323",
+        "source": "osm",
+        "matchedBy": [
+          "name:Mì Quảng Ếch"
+        ],
+        "tags": [
+          "local",
+          "casual"
+        ],
+        "distanceMeters": 768,
+        "osmTagsUsed": {
+          "addr:housenumber": "441",
+          "addr:street": "Đường Ông Ích Khiêm",
+          "amenity": "restaurant",
+          "name": "Mì Quảng Ếch",
+          "name:vi": "Mì Quảng Ếch",
+          "opening_hours": "Mo-Su 06:30-22:30"
+        }
+      },
+      {
+        "name": "미꽝 24 7",
+        "lat": 16.06857,
+        "lng": 108.243204,
+        "address": "Đường Hồ Nghinh, Phường An Hải, Đà Nẵng",
+        "addressSource": "nominatim",
+        "fullStreetAddress": false,
+        "osmId": "node/5401407621",
+        "source": "osm",
+        "matchedBy": [
+          "name:My Quang 24 7"
+        ],
+        "tags": [
+          "local",
+          "casual"
+        ],
+        "distanceMeters": 2397,
+        "osmTagsUsed": {
+          "amenity": "restaurant",
+          "cuisine": "vietnamese",
+          "name": "미꽝 24 7",
+          "name:en": "My Quang 24 7"
+        }
+      },
+      {
+        "name": "Mì Quảng Giao Thủy",
+        "lat": 16.076213,
+        "lng": 108.219311,
+        "address": "16 Đường Ba Đình, Đà Nẵng",
+        "addressSource": "osm-tags",
+        "fullStreetAddress": true,
+        "openingHours": "Mo-Su 06:00-21:00",
+        "osmId": "node/5678663421",
+        "source": "osm",
+        "matchedBy": [
+          "name:Mì Quảng Giao Thủy"
+        ],
+        "tags": [
+          "local",
+          "casual"
+        ],
+        "distanceMeters": 993,
+        "osmTagsUsed": {
+          "addr:housenumber": "16",
+          "addr:street": "Đường Ba Đình",
+          "amenity": "restaurant",
+          "cuisine": "vietnamese;noodle",
+          "name": "Mì Quảng Giao Thủy",
+          "opening_hours": "Mo-Su 06:00-21:00"
+        }
+      },
+      {
+        "name": "Mi Quang Thi 251",
+        "lat": 16.058477,
+        "lng": 108.217198,
+        "address": "Đường Hoàng Diệu, Phường Hải Châu, Đà Nẵng",
+        "addressSource": "nominatim",
+        "fullStreetAddress": false,
+        "osmId": "node/5983039285",
+        "source": "osm",
+        "matchedBy": [
+          "name:Mi Quang Thi 251"
+        ],
+        "tags": [
+          "local",
+          "casual"
+        ],
+        "distanceMeters": 1064,
+        "osmTagsUsed": {
+          "amenity": "restaurant",
+          "name": "Mi Quang Thi 251"
+        }
+      },
+      {
+        "name": "Dai Loc 2 Banh Trang Thit Heo & Mi Quang 25-35k",
+        "lat": 16.059029,
+        "lng": 108.218346,
+        "address": "Đường Huỳnh Thúc Kháng, Phường Hải Châu, Đà Nẵng",
+        "addressSource": "nominatim",
+        "fullStreetAddress": false,
+        "osmId": "node/6153223592",
+        "source": "osm",
+        "matchedBy": [
+          "name:Dai Loc 2 Banh Trang Thit Heo & Mi Quang 25-35k"
+        ],
+        "tags": [
+          "local",
+          "casual"
+        ],
+        "distanceMeters": 967,
+        "osmTagsUsed": {
+          "amenity": "restaurant",
+          "name:en": "Dai Loc 2 Banh Trang Thit Heo & Mi Quang 25-35k"
+        }
+      },
+      {
+        "name": "My Quang Ba Mua",
+        "lat": 16.056524,
+        "lng": 108.208412,
+        "address": "Đường Nguyễn Tri Phương, Phường Thanh Khê, Đà Nẵng",
+        "addressSource": "nominatim",
+        "fullStreetAddress": false,
+        "osmId": "node/6466304585",
+        "source": "osm",
+        "matchedBy": [
+          "name:My Quang Ba Mua"
+        ],
+        "tags": [
+          "local",
+          "casual"
+        ],
+        "distanceMeters": 1793,
+        "osmTagsUsed": {
+          "amenity": "restaurant",
+          "name": "My Quang Ba Mua"
+        }
+      },
+      {
+        "name": "Mì Quảng Đại Lộc",
+        "lat": 16.031144,
+        "lng": 108.225275,
+        "address": "27 Đường Trương Chí Cương, Đà Nẵng",
+        "addressSource": "osm-tags",
+        "fullStreetAddress": true,
+        "osmId": "node/6518899995",
+        "source": "osm",
+        "matchedBy": [
+          "name:Mì Quảng Đại Lộc"
+        ],
+        "tags": [
+          "local",
+          "casual"
+        ],
+        "distanceMeters": 4060,
+        "osmTagsUsed": {
+          "addr:housenumber": "27",
+          "addr:street": "Đường Trương Chí Cương",
+          "amenity": "restaurant",
+          "name": "Mì Quảng Đại Lộc"
+        }
+      },
+      {
+        "name": "Bún Bò - Mì Quảng",
+        "lat": 16.031079,
+        "lng": 108.226644,
+        "address": "Đường Lê Anh Xuân, Phường Hòa Cường, Đà Nẵng",
+        "addressSource": "nominatim",
+        "fullStreetAddress": false,
+        "osmId": "node/6524320292",
+        "source": "osm",
+        "matchedBy": [
+          "name:Bún Bò - Mì Quảng"
+        ],
+        "tags": [
+          "local",
+          "casual"
+        ],
+        "distanceMeters": 4087,
+        "osmTagsUsed": {
+          "amenity": "restaurant",
+          "name": "Bún Bò - Mì Quảng"
+        }
+      },
+      {
+        "name": "Que Tui - My Quang Restaurant",
+        "lat": 16.053761,
+        "lng": 108.221397,
+        "address": "Đường Phan Thành Tài, Phường Hòa Cường, Đà Nẵng",
+        "addressSource": "nominatim",
+        "fullStreetAddress": false,
+        "osmId": "node/6929527085",
+        "source": "osm",
+        "matchedBy": [
+          "name:Que Tui - My Quang Restaurant"
+        ],
+        "tags": [
+          "local",
+          "casual"
+        ],
+        "distanceMeters": 1518,
+        "osmTagsUsed": {
+          "amenity": "restaurant",
+          "name:en": "Que Tui - My Quang Restaurant"
+        }
+      },
+      {
+        "name": "My Quang Bà Mua",
+        "lat": 16.055773,
+        "lng": 108.243659,
+        "address": "195/2 Đường Nguyễn Văn Thoại, Đà Nẵng",
+        "addressSource": "osm-tags",
+        "fullStreetAddress": true,
+        "osmId": "node/7210857787",
+        "source": "osm",
+        "matchedBy": [
+          "name:My Quang Bà Mua"
+        ],
+        "tags": [
+          "local",
+          "casual"
+        ],
+        "distanceMeters": 2764,
+        "osmTagsUsed": {
+          "addr:housenumber": "195/2",
+          "addr:street": "Đường Nguyễn Văn Thoại",
+          "amenity": "restaurant",
+          "cuisine": "vietnamese",
+          "name": "My Quang Bà Mua"
+        }
+      },
+      {
+        "name": "My Quang Restaurant",
+        "lat": 16.046661,
+        "lng": 108.221149,
+        "address": "Đường Núi Thành, Phường Hòa Cường, Đà Nẵng",
+        "addressSource": "nominatim",
+        "fullStreetAddress": false,
+        "osmId": "node/7511010285",
+        "source": "osm",
+        "matchedBy": [
+          "name:My Quang Restaurant"
+        ],
+        "tags": [
+          "local",
+          "casual"
+        ],
+        "distanceMeters": 2306,
+        "osmTagsUsed": {
+          "amenity": "restaurant",
+          "name:en": "My Quang Restaurant"
+        }
+      },
+      {
+        "name": "Ba Mai My Quang",
+        "lat": 16.078969,
+        "lng": 108.228932,
+        "address": "Đường Trần Hưng Đạo, Phường Sơn Trà, Đà Nẵng",
+        "addressSource": "nominatim",
+        "fullStreetAddress": false,
+        "osmId": "node/7574478089",
+        "source": "osm",
+        "matchedBy": [
+          "name:Ba Mai My Quang"
+        ],
+        "tags": [
+          "local",
+          "casual"
+        ],
+        "distanceMeters": 1552,
+        "osmTagsUsed": {
+          "amenity": "restaurant",
+          "name:en": "Ba Mai My Quang"
+        }
+      },
+      {
+        "name": "Mỳ Quảng Đà Nẵng Bà Mua",
+        "lat": 16.061268,
+        "lng": 108.221273,
+        "address": "44 Đường Lê Đình Dương, Đà Nẵng",
+        "addressSource": "osm-tags",
+        "fullStreetAddress": true,
+        "osmId": "node/10295259298",
+        "source": "osm",
+        "matchedBy": [
+          "name:Mỳ Quảng Đà Nẵng Bà Mua"
+        ],
+        "tags": [
+          "local",
+          "casual"
+        ],
+        "distanceMeters": 684,
+        "osmTagsUsed": {
+          "addr:housenumber": "44",
+          "addr:street": "Đường Lê Đình Dương",
+          "amenity": "restaurant",
+          "cuisine": "vietnamese",
+          "name": "Mỳ Quảng Đà Nẵng Bà Mua"
+        }
+      },
+      {
+        "name": "Mì Quảng Bà Mua",
+        "lat": 16.066221,
+        "lng": 108.243301,
+        "address": "Đường Hồ Nghinh, Phường An Hải, Đà Nẵng",
+        "addressSource": "nominatim",
+        "fullStreetAddress": false,
+        "osmId": "node/10600872413",
+        "source": "osm",
+        "matchedBy": [
+          "name:Mì Quảng Bà Mua"
+        ],
+        "tags": [
+          "local",
+          "casual"
+        ],
+        "distanceMeters": 2408,
+        "osmTagsUsed": {
+          "amenity": "restaurant",
+          "cuisine": "vietnamese",
+          "name": "Mì Quảng Bà Mua"
+        }
+      },
+      {
+        "name": "My Quang Ba Mua",
+        "lat": 16.065778,
+        "lng": 108.243291,
+        "address": "Đường Hồ Nghinh, Phường An Hải, Đà Nẵng",
+        "addressSource": "nominatim",
+        "fullStreetAddress": false,
+        "osmId": "node/10957072405",
+        "source": "osm",
+        "matchedBy": [
+          "name:My Quang Ba Mua"
+        ],
+        "tags": [
+          "local",
+          "casual"
+        ],
+        "distanceMeters": 2410,
+        "osmTagsUsed": {
+          "amenity": "restaurant",
+          "name": "My Quang Ba Mua"
+        }
+      },
+      {
+        "name": "Mỳ quảng Ông Cảnh",
+        "lat": 16.061489,
+        "lng": 108.243829,
+        "address": "298 Đường Hồ Nghinh, Đà Nẵng",
+        "addressSource": "osm-tags",
+        "fullStreetAddress": true,
+        "openingHours": "Mo-Su 06:30-22:00",
+        "osmId": "node/11906556370",
+        "source": "osm",
+        "matchedBy": [
+          "name:Mỳ quảng Ông Cảnh"
+        ],
+        "tags": [
+          "local",
+          "casual"
+        ],
+        "distanceMeters": 2547,
+        "osmTagsUsed": {
+          "addr:housenumber": "298",
+          "addr:street": "Đường Hồ Nghinh",
+          "amenity": "restaurant",
+          "cuisine": "local",
+          "name": "Mỳ quảng Ông Cảnh",
+          "name:en": "Canh noodle",
+          "opening_hours": "Mo-Su 06:30-22:00"
+        }
+      },
+      {
+        "name": "Mỳ Quảng Cô Sáu",
+        "lat": 16.066123,
+        "lng": 108.229693,
+        "address": "389 Đường Trần Hưng Đạo, Đà Nẵng",
+        "addressSource": "osm-tags",
+        "fullStreetAddress": true,
+        "openingHours": "06:00-22:30",
+        "osmId": "node/12337003901",
+        "source": "osm",
+        "matchedBy": [
+          "name:Mỳ Quảng Cô Sáu",
+          "name:Mỳ Quảng Sứa Hồng Vân"
+        ],
+        "tags": [
+          "local",
+          "casual",
+          "lively"
+        ],
+        "distanceMeters": 961,
+        "osmTagsUsed": {
+          "addr:housenumber": "389",
+          "addr:street": "Đường Trần Hưng Đạo",
+          "amenity": "restaurant",
+          "cuisine": "noodles;chicken;fish;seafood;vietnamese;local;noodles;regional;frog;rooster_testicles",
+          "name": "Mỳ Quảng Cô Sáu",
+          "name:vi": "Mỳ Quảng Sứa Hồng Vân",
+          "opening_hours": "06:00-22:30"
+        }
+      },
+      {
+        "name": "Mi Quảng Hồng Vân",
+        "lat": 16.064003,
+        "lng": 108.220583,
+        "address": "59 Đường Lê Hồng Phong, Đà Nẵng",
+        "addressSource": "osm-tags",
+        "fullStreetAddress": true,
+        "osmId": "node/12372824402",
+        "source": "osm",
+        "matchedBy": [
+          "name:Mi Quảng Hồng Vân"
+        ],
+        "tags": [
+          "local",
+          "casual"
+        ],
+        "distanceMeters": 378,
+        "osmTagsUsed": {
+          "addr:housenumber": "59",
+          "addr:street": "Đường Lê Hồng Phong",
+          "amenity": "restaurant",
+          "cuisine": "vietnamese",
+          "name": "Mi Quảng Hồng Vân"
+        }
+      },
+      {
+        "name": "My quang Bun bo",
+        "lat": 16.038971,
+        "lng": 108.221871,
+        "address": "384 Đường Núi Thành, Đà Nẵng",
+        "addressSource": "osm-tags",
+        "fullStreetAddress": true,
+        "osmId": "node/13074118701",
+        "source": "osm",
+        "matchedBy": [
+          "name:My quang Bun bo"
+        ],
+        "tags": [
+          "local",
+          "casual"
+        ],
+        "distanceMeters": 3163,
+        "osmTagsUsed": {
+          "addr:housenumber": "384",
+          "addr:street": "Đường Núi Thành",
+          "amenity": "restaurant",
+          "name": "My quang Bun bo"
+        }
+      }
+    ]
+  },
+  {
+    "id": "bun_bo_hue",
+    "name": "Bún Bò Huế",
+    "price": "40k - 70k",
+    "candidates": [
+      {
+        "name": "Bún Bò Bà Diệu",
+        "lat": 16.058561,
+        "lng": 108.210864,
+        "address": "17 Trần Tống, Đà Nẵng",
+        "addressSource": "osm-tags",
+        "fullStreetAddress": true,
+        "openingHours": "Mo-Su 13:00+",
+        "osmId": "node/6147088185",
+        "source": "osm",
+        "matchedBy": [
+          "name:Bún Bò Bà Diệu",
+          "name:Bun Bo Ba Dieu"
+        ],
+        "tags": [
+          "local",
+          "casual"
+        ],
+        "distanceMeters": 1447,
+        "osmTagsUsed": {
+          "addr:housenumber": "17",
+          "addr:street": "Trần Tống",
+          "amenity": "restaurant",
+          "cuisine": "vietnamese;beef_noodle",
+          "name": "Bún Bò Bà Diệu",
+          "name:en": "Bun Bo Ba Dieu",
+          "opening_hours": "Mo-Su 13:00+"
+        }
+      },
+      {
+        "name": "Bún Bò - Mì Quảng",
+        "lat": 16.031079,
+        "lng": 108.226644,
+        "address": "Đường Lê Anh Xuân, Phường Hòa Cường, Đà Nẵng",
+        "addressSource": "nominatim",
+        "fullStreetAddress": false,
+        "osmId": "node/6524320292",
+        "source": "osm",
+        "matchedBy": [
+          "name:Bún Bò - Mì Quảng"
+        ],
+        "tags": [
+          "local",
+          "casual"
+        ],
+        "distanceMeters": 4087,
+        "osmTagsUsed": {
+          "amenity": "restaurant",
+          "name": "Bún Bò - Mì Quảng"
+        }
+      },
+      {
+        "name": "Bún bò Chum",
+        "lat": 16.051573,
+        "lng": 108.240129,
+        "address": "78 Đường Châu Thị Vĩnh Tế, Đà Nẵng",
+        "addressSource": "osm-tags",
+        "fullStreetAddress": true,
+        "osmId": "node/10837001505",
+        "source": "osm",
+        "matchedBy": [
+          "name:Bún bò Chum"
+        ],
+        "tags": [
+          "local",
+          "casual"
+        ],
+        "distanceMeters": 2714,
+        "osmTagsUsed": {
+          "addr:housenumber": "78",
+          "addr:street": "Đường Châu Thị Vĩnh Tế",
+          "amenity": "restaurant",
+          "cuisine": "noodles;vietnamese",
+          "name": "Bún bò Chum"
+        }
+      },
+      {
+        "name": "Bún Bò, Bò Kho, Mỳ, Cháo Bò, Ốp La, Bánh My",
+        "lat": 16.05625,
+        "lng": 108.245177,
+        "address": "Kiệt 227 Đường Nguyễn Văn Thoại, Phường An Hải, Đà Nẵng",
+        "addressSource": "nominatim",
+        "fullStreetAddress": false,
+        "osmId": "node/11668818569",
+        "source": "osm",
+        "matchedBy": [
+          "name:Bún Bò, Bò Kho, Mỳ, Cháo Bò, Ốp La, Bánh My"
+        ],
+        "tags": [
+          "local",
+          "casual"
+        ],
+        "distanceMeters": 2885,
+        "osmTagsUsed": {
+          "amenity": "restaurant",
+          "name": "Bún Bò, Bò Kho, Mỳ, Cháo Bò, Ốp La, Bánh My",
+          "name:en": "Local Food"
+        }
+      },
+      {
+        "name": "Bún Bò Bà Rơi",
+        "lat": 16.053718,
+        "lng": 108.221468,
+        "address": "Đường Phan Thành Tài, Phường Hòa Cường, Đà Nẵng",
+        "addressSource": "nominatim",
+        "fullStreetAddress": false,
+        "osmId": "node/12372816702",
+        "source": "osm",
+        "matchedBy": [
+          "name:Bún Bò Bà Rơi"
+        ],
+        "tags": [
+          "local",
+          "casual"
+        ],
+        "distanceMeters": 1523,
+        "osmTagsUsed": {
+          "amenity": "restaurant",
+          "cuisine": "noodles;vietnamese",
+          "name": "Bún Bò Bà Rơi"
+        }
+      },
+      {
+        "name": "My quang Bun bo",
+        "lat": 16.038971,
+        "lng": 108.221871,
+        "address": "384 Đường Núi Thành, Đà Nẵng",
+        "addressSource": "osm-tags",
+        "fullStreetAddress": true,
+        "osmId": "node/13074118701",
+        "source": "osm",
+        "matchedBy": [
+          "name:My quang Bun bo"
+        ],
+        "tags": [
+          "local",
+          "casual"
+        ],
+        "distanceMeters": 3163,
+        "osmTagsUsed": {
+          "addr:housenumber": "384",
+          "addr:street": "Đường Núi Thành",
+          "amenity": "restaurant",
+          "name": "My quang Bun bo"
+        }
+      },
+      {
+        "name": "Bún bò hué Na",
+        "lat": 16.05371,
+        "lng": 108.244533,
+        "address": "63 Đường Lê Quang Đạo, Đà Nẵng",
+        "addressSource": "osm-tags",
+        "fullStreetAddress": true,
+        "osmId": "node/14128486201",
+        "source": "osm",
+        "matchedBy": [
+          "name:Bún bò hué Na"
+        ],
+        "tags": [
+          "quick",
+          "local",
+          "casual"
+        ],
+        "distanceMeters": 2958,
+        "osmTagsUsed": {
+          "addr:housenumber": "63",
+          "addr:postcode": "550000",
+          "addr:street": "Đường Lê Quang Đạo",
+          "amenity": "fast_food",
+          "cuisine": "vietnamese",
+          "name": "Bún bò hué Na"
+        }
+      }
+    ]
+  },
+  {
+    "id": "banh_xeo",
+    "name": "Bánh Xèo",
+    "price": "20k - 50k",
+    "candidates": [
+      {
+        "name": "Ba Duong Banh Xeo",
+        "lat": 16.065226,
+        "lng": 108.219434,
+        "address": "Đường Hoàng Diệu, Phường Hải Châu, Đà Nẵng",
+        "addressSource": "nominatim",
+        "fullStreetAddress": false,
+        "osmId": "node/4541141193",
+        "source": "osm",
+        "matchedBy": [
+          "name:Ba Duong Banh Xeo"
+        ],
+        "tags": [
+          "local",
+          "casual"
+        ],
+        "distanceMeters": 282,
+        "osmTagsUsed": {
+          "amenity": "restaurant",
+          "name": "Ba Duong Banh Xeo",
+          "name:en": "Ba Duong",
+          "name:vi": "Ba Duong"
+        }
+      },
+      {
+        "name": "Bánh xèo, Bún thịt nướng k25/16",
+        "lat": 16.066108,
+        "lng": 108.223102,
+        "address": "Đường Trần Quốc Toản, Phường Hải Châu, Đà Nẵng",
+        "addressSource": "nominatim",
+        "fullStreetAddress": false,
+        "osmId": "node/5977538086",
+        "source": "osm",
+        "matchedBy": [
+          "name:Bánh xèo, Bún thịt nướng k25/16"
+        ],
+        "tags": [
+          "local",
+          "casual"
+        ],
+        "distanceMeters": 285,
+        "osmTagsUsed": {
+          "amenity": "restaurant",
+          "name": "Bánh xèo, Bún thịt nướng k25/16"
+        }
+      },
+      {
+        "name": "Banh xeo Co Ba",
+        "lat": 16.054539,
+        "lng": 108.219759,
+        "address": "Đường Trưng Nữ Vương, Phường Hòa Cường, Đà Nẵng",
+        "addressSource": "nominatim",
+        "fullStreetAddress": false,
+        "osmId": "node/6469566385",
+        "source": "osm",
+        "matchedBy": [
+          "name:Banh xeo Co Ba"
+        ],
+        "tags": [
+          "local",
+          "casual"
+        ],
+        "distanceMeters": 1434,
+        "osmTagsUsed": {
+          "amenity": "restaurant",
+          "name": "Banh xeo Co Ba"
+        }
+      },
+      {
+        "name": "Banh Xeo CUOI Restaurant ( Branch 6)-Vietnamese Restaurants DaNang",
+        "lat": 16.071877,
+        "lng": 108.234699,
+        "address": "Đường Phạm Văn Đồng, Đà Nẵng",
+        "addressSource": "osm-tags",
+        "fullStreetAddress": false,
+        "osmId": "node/14335746602",
+        "source": "osm",
+        "matchedBy": [
+          "name:Banh Xeo CUOI Restaurant ( Branch 6)-Vietnamese Restaurants DaNang"
+        ],
+        "tags": [
+          "local",
+          "casual"
+        ],
+        "distanceMeters": 1566,
+        "osmTagsUsed": {
+          "addr:street": "Đường Phạm Văn Đồng",
+          "amenity": "restaurant",
+          "name": "Banh Xeo CUOI Restaurant ( Branch 6)-Vietnamese Restaurants DaNang"
+        }
+      }
+    ]
+  },
+  {
+    "id": "hai_san",
+    "name": "Hải Sản",
+    "price": "100k - 300k",
+    "candidates": [
+      {
+        "name": "Nhà hàng hải sản Bé Anh",
+        "lat": 16.069232,
+        "lng": 108.242991,
+        "address": "Lô 14-15 Hồ Nghinh, Phước Mỹ, Sơn Trà, Đà Nẵng, 베트남, Đà Nẵng",
+        "addressSource": "osm-tags",
+        "fullStreetAddress": false,
+        "openingHours": "Mo-Su 09:00-23:00",
+        "osmId": "node/5485483822",
+        "source": "osm",
+        "matchedBy": [
+          "name:Nhà hàng hải sản Bé Anh",
+          "cuisine:seafood"
+        ],
+        "tags": [
+          "local",
+          "lively"
+        ],
+        "distanceMeters": 2380,
+        "osmTagsUsed": {
+          "addr:street": "Lô 14-15 Hồ Nghinh, Phước Mỹ, Sơn Trà, Đà Nẵng, 베트남",
+          "amenity": "restaurant",
+          "cuisine": "seafood",
+          "name": "Nhà hàng hải sản Bé Anh",
+          "name:en": "Bé Anh",
+          "opening_hours": "Mo-Su 09:00-23:00"
+        }
+      },
+      {
+        "name": "Hải Sản Đà Nẵng Bé Biển",
+        "lat": 16.068624,
+        "lng": 108.244962,
+        "address": "202 Võ Nguyên Giáp, Phường An Hải, Đà Nẵng",
+        "addressSource": "osm-tags",
+        "fullStreetAddress": true,
+        "openingHours": "Mo-Su 09:00-02:00",
+        "osmId": "node/5485496021",
+        "source": "osm",
+        "matchedBy": [
+          "name:Hải Sản Đà Nẵng Bé Biển",
+          "name:Bé Biển Seafood Da Nang",
+          "cuisine:seafood"
+        ],
+        "tags": [
+          "local",
+          "lively"
+        ],
+        "distanceMeters": 2585,
+        "osmTagsUsed": {
+          "addr:city": "Đà Nẵng",
+          "addr:housenumber": "202",
+          "addr:street": "Võ Nguyên Giáp",
+          "addr:subdistrict": "Phường An Hải",
+          "amenity": "restaurant",
+          "cuisine": "seafood;vietnamese",
+          "name": "Hải Sản Đà Nẵng Bé Biển",
+          "name:en": "Bé Biển Seafood Da Nang",
+          "name:vi": "Hải Sản Đà Nẵng Bé Biển",
+          "opening_hours": "Mo-Su 09:00-02:00"
+        }
+      },
+      {
+        "name": "NEM Restaurant",
+        "lat": 16.067512,
+        "lng": 108.244956,
+        "address": "216 Võ Nguyên Giáp, Sơn Trà, Đà Nẵng",
+        "addressSource": "osm-tags",
+        "fullStreetAddress": true,
+        "openingHours": "Mo-Su 05:30-22:00",
+        "osmId": "node/5541654970",
+        "source": "osm",
+        "matchedBy": [
+          "cuisine:seafood"
+        ],
+        "tags": [
+          "quick",
+          "local",
+          "lively"
+        ],
+        "distanceMeters": 2581,
+        "osmTagsUsed": {
+          "addr:city": "Đà Nẵng",
+          "addr:district": "Sơn Trà",
+          "addr:housenumber": "216",
+          "addr:postcode": "550000",
+          "addr:province": "Đà Nẵng",
+          "addr:street": "Võ Nguyên Giáp",
+          "addr:subdistrict": "Phước Mỹ",
+          "amenity": "restaurant",
+          "cuisine": "seafood;vietnamese;dessert;wine;asian",
+          "name": "NEM Restaurant",
+          "name:vi": "Nhà hàng NEM",
+          "opening_hours": "Mo-Su 05:30-22:00",
+          "takeaway": "yes"
+        }
+      },
+      {
+        "name": "Hai San Thanh Hien 2",
+        "lat": 16.059878,
+        "lng": 108.246209,
+        "address": "Võ Nguyên Giáp, Đà Nẵng",
+        "addressSource": "osm-tags",
+        "fullStreetAddress": false,
+        "osmId": "node/5552095626",
+        "source": "osm",
+        "matchedBy": [
+          "name:Hai San Thanh Hien 2"
+        ],
+        "tags": [
+          "local",
+          "lively"
+        ],
+        "distanceMeters": 2841,
+        "osmTagsUsed": {
+          "addr:street": "Võ Nguyên Giáp",
+          "amenity": "restaurant",
+          "cuisine": "vietnamese;seafood",
+          "name:en": "Hai San Thanh Hien 2"
+        }
+      },
+      {
+        "name": "Hải sản Năm Đảnh",
+        "lat": 16.104423,
+        "lng": 108.253598,
+        "address": "K139/H59/38 Trần Quang Khải, Đà Nẵng",
+        "addressSource": "osm-tags",
+        "fullStreetAddress": true,
+        "osmId": "node/6151186386",
+        "source": "osm",
+        "matchedBy": [
+          "name:Hải sản Năm Đảnh"
+        ],
+        "tags": [
+          "local",
+          "lively"
+        ],
+        "distanceMeters": 5406,
+        "osmTagsUsed": {
+          "addr:housenumber": "K139/H59/38",
+          "addr:street": "Trần Quang Khải",
+          "amenity": "restaurant",
+          "name": "Hải sản Năm Đảnh"
+        }
+      },
+      {
+        "name": "Local SeaFood Market&Restaurant",
+        "lat": 16.101474,
+        "lng": 108.258207,
+        "address": "Đường Hoàng Sa, Phường Sơn Trà, Đà Nẵng",
+        "addressSource": "nominatim",
+        "fullStreetAddress": false,
+        "osmId": "node/6303318585",
+        "source": "osm",
+        "matchedBy": [
+          "name:Local SeaFood Market&Restaurant",
+          "cuisine:seafood"
+        ],
+        "tags": [
+          "local",
+          "lively"
+        ],
+        "distanceMeters": 5507,
+        "osmTagsUsed": {
+          "amenity": "restaurant",
+          "cuisine": "seafood",
+          "name": "Local SeaFood Market&Restaurant"
+        }
+      },
+      {
+        "name": "Quan Phuoc Thai - Hai san tuoi song tu chon",
+        "lat": 16.080244,
+        "lng": 108.243365,
+        "address": "Đường Ngô Quang Huy, Phường An Hải, Đà Nẵng",
+        "addressSource": "nominatim",
+        "fullStreetAddress": false,
+        "osmId": "node/6370513486",
+        "source": "osm",
+        "matchedBy": [
+          "name:Quan Phuoc Thai - Hai san tuoi song tu chon",
+          "cuisine:seafood"
+        ],
+        "tags": [
+          "local",
+          "lively"
+        ],
+        "distanceMeters": 2802,
+        "osmTagsUsed": {
+          "amenity": "restaurant",
+          "cuisine": "seafood",
+          "name": "Quan Phuoc Thai - Hai san tuoi song tu chon"
+        }
+      },
+      {
+        "name": "Mộc Quán",
+        "lat": 16.063946,
+        "lng": 108.241487,
+        "address": "26 Đường Tô Hiến Thành, Đà Nẵng",
+        "addressSource": "osm-tags",
+        "fullStreetAddress": true,
+        "osmId": "node/7064981285",
+        "source": "osm",
+        "matchedBy": [
+          "name:Mộc Seafood",
+          "cuisine:seafood"
+        ],
+        "tags": [
+          "local",
+          "lively"
+        ],
+        "distanceMeters": 2244,
+        "osmTagsUsed": {
+          "addr:housenumber": "26",
+          "addr:street": "Đường Tô Hiến Thành",
+          "amenity": "restaurant",
+          "cuisine": "seafood",
+          "name": "Mộc Quán",
+          "name:en": "Mộc Seafood"
+        }
+      },
+      {
+        "name": "Cây Sung",
+        "lat": 16.073127,
+        "lng": 108.244747,
+        "address": "Đường Võ Nguyên Giáp, Phường An Hải, Đà Nẵng",
+        "addressSource": "nominatim",
+        "fullStreetAddress": false,
+        "osmId": "node/7088117187",
+        "source": "osm",
+        "matchedBy": [
+          "cuisine:fish"
+        ],
+        "tags": [
+          "lively"
+        ],
+        "distanceMeters": 2637,
+        "osmTagsUsed": {
+          "amenity": "restaurant",
+          "cuisine": "fish",
+          "name": "Cây Sung"
+        }
+      },
+      {
+        "name": "Nam Danh",
+        "lat": 16.102266,
+        "lng": 108.253449,
+        "address": "139/59/38 10 Tran Quang Khai, Tho Quang, Đà Nẵng",
+        "addressSource": "osm-tags",
+        "fullStreetAddress": false,
+        "osmId": "node/7141021585",
+        "source": "osm",
+        "matchedBy": [
+          "name:Nam Danh - AMAZING CHEAP SEAFOOD",
+          "cuisine:seafood"
+        ],
+        "tags": [
+          "local",
+          "lively"
+        ],
+        "distanceMeters": 5215,
+        "osmTagsUsed": {
+          "addr:street": "139/59/38 10 Tran Quang Khai, Tho Quang",
+          "amenity": "restaurant",
+          "cuisine": "seafood;vietnamese",
+          "name": "Nam Danh",
+          "name:en": "Nam Danh - AMAZING CHEAP SEAFOOD",
+          "name:vi": "Nam Danh - AMAZING CHEAP SEAFOOD"
+        }
+      },
+      {
+        "name": "NĂM RẢNH HẢI SẢN",
+        "lat": 16.065873,
+        "lng": 108.229712,
+        "address": "Đường Trần Hưng Đạo, Phường An Hải, Đà Nẵng",
+        "addressSource": "nominatim",
+        "fullStreetAddress": false,
+        "osmId": "node/10137315103",
+        "source": "osm",
+        "matchedBy": [
+          "name:NĂM RẢNH HẢI SẢN"
+        ],
+        "tags": [
+          "local",
+          "lively"
+        ],
+        "distanceMeters": 967,
+        "osmTagsUsed": {
+          "amenity": "restaurant",
+          "cuisine": "hải_sản;seafood",
+          "diet:seafood": "yes",
+          "name": "NĂM RẢNH HẢI SẢN"
+        }
+      },
+      {
+        "name": "Cua Bien",
+        "lat": 16.07864,
+        "lng": 108.245682,
+        "address": "112 Đường Võ Nguyên Giáp, Đà Nẵng",
+        "addressSource": "osm-tags",
+        "fullStreetAddress": true,
+        "osmId": "node/10314394510",
+        "source": "osm",
+        "matchedBy": [
+          "cuisine:seafood"
+        ],
+        "tags": [
+          "lively"
+        ],
+        "distanceMeters": 2938,
+        "osmTagsUsed": {
+          "addr:housenumber": "112",
+          "addr:street": "Đường Võ Nguyên Giáp",
+          "amenity": "restaurant",
+          "cuisine": "seafood",
+          "name": "Cua Bien"
+        }
+      },
+      {
+        "name": "ONE MORE CRAFT BEER",
+        "lat": 16.075246,
+        "lng": 108.221753,
+        "address": "Đường Quang Trung, Phường Hải Châu, Đà Nẵng",
+        "addressSource": "nominatim",
+        "fullStreetAddress": false,
+        "osmId": "node/12147949702",
+        "source": "osm",
+        "matchedBy": [
+          "cuisine:fish"
+        ],
+        "tags": [
+          "lively"
+        ],
+        "distanceMeters": 878,
+        "osmTagsUsed": {
+          "amenity": "restaurant",
+          "cuisine": "fish;seafood",
+          "name": "ONE MORE CRAFT BEER"
+        }
+      },
+      {
+        "name": "Lang Ghe Bien",
+        "lat": 16.052389,
+        "lng": 108.24793,
+        "address": "Đường Đỗ Bá, Phường Ngũ Hành Sơn, Đà Nẵng",
+        "addressSource": "nominatim",
+        "fullStreetAddress": false,
+        "osmId": "node/12168408866",
+        "source": "osm",
+        "matchedBy": [
+          "cuisine:seafood"
+        ],
+        "tags": [
+          "lively"
+        ],
+        "distanceMeters": 3345,
+        "osmTagsUsed": {
+          "amenity": "restaurant",
+          "cuisine": "seafood",
+          "name": "Lang Ghe Bien"
+        }
+      },
+      {
+        "name": "Da Thanh Quan",
+        "lat": 16.05546,
+        "lng": 108.244016,
+        "address": "Đường Lê Quang Đạo, Phường Ngũ Hành Sơn, Đà Nẵng",
+        "addressSource": "nominatim",
+        "fullStreetAddress": false,
+        "osmId": "node/12169278140",
+        "source": "osm",
+        "matchedBy": [
+          "cuisine:seafood"
+        ],
+        "tags": [
+          "lively"
+        ],
+        "distanceMeters": 2814,
+        "osmTagsUsed": {
+          "amenity": "restaurant",
+          "cuisine": "seafood",
+          "name": "Da Thanh Quan"
+        }
+      },
+      {
+        "name": "Otxanh Ocean",
+        "lat": 16.066719,
+        "lng": 108.246009,
+        "address": "Đường Võ Nguyên Giáp, Phường An Hải, Đà Nẵng",
+        "addressSource": "nominatim",
+        "fullStreetAddress": false,
+        "osmId": "node/12170223348",
+        "source": "osm",
+        "matchedBy": [
+          "cuisine:seafood"
+        ],
+        "tags": [
+          "lively"
+        ],
+        "distanceMeters": 2695,
+        "osmTagsUsed": {
+          "amenity": "restaurant",
+          "cuisine": "seafood",
+          "name": "Otxanh Ocean",
+          "outdoor_seating": "yes"
+        }
+      },
+      {
+        "name": "4U Restaurant",
+        "lat": 16.067086,
+        "lng": 108.246,
+        "address": "Đường Võ Nguyên Giáp, Phường An Hải, Đà Nẵng",
+        "addressSource": "nominatim",
+        "fullStreetAddress": false,
+        "osmId": "node/12170223349",
+        "source": "osm",
+        "matchedBy": [
+          "cuisine:seafood"
+        ],
+        "tags": [
+          "lively"
+        ],
+        "distanceMeters": 2693,
+        "osmTagsUsed": {
+          "amenity": "restaurant",
+          "cuisine": "seafood",
+          "name": "4U Restaurant",
+          "outdoor_seating": "yes"
+        }
+      },
+      {
+        "name": "For You Steakhouse and Seafood",
+        "lat": 16.067361,
+        "lng": 108.245993,
+        "address": "Đường Võ Nguyên Giáp, Phường An Hải, Đà Nẵng",
+        "addressSource": "nominatim",
+        "fullStreetAddress": false,
+        "osmId": "node/12170223350",
+        "source": "osm",
+        "matchedBy": [
+          "name:For You Steakhouse and Seafood"
+        ],
+        "tags": [
+          "local",
+          "lively"
+        ],
+        "distanceMeters": 2692,
+        "osmTagsUsed": {
+          "amenity": "restaurant",
+          "cuisine": "steak_house",
+          "name": "For You Steakhouse and Seafood",
+          "outdoor_seating": "yes"
+        }
+      },
+      {
+        "name": "Joki",
+        "lat": 16.065039,
+        "lng": 108.239846,
+        "address": "Đường Chính Hữu, Phường An Hải, Đà Nẵng",
+        "addressSource": "nominatim",
+        "fullStreetAddress": false,
+        "osmId": "node/12174018927",
+        "source": "osm",
+        "matchedBy": [
+          "cuisine:seafood"
+        ],
+        "tags": [
+          "lively"
+        ],
+        "distanceMeters": 2052,
+        "osmTagsUsed": {
+          "amenity": "restaurant",
+          "cuisine": "seafood",
+          "name": "Joki"
+        }
+      },
+      {
+        "name": "Bún Chả Cá Bà Hoa",
+        "lat": 16.063928,
+        "lng": 108.221496,
+        "address": "Đường Lê Hồng Phong, Phường Hải Châu, Đà Nẵng",
+        "addressSource": "nominatim",
+        "fullStreetAddress": false,
+        "openingHours": "06:00-21:00",
+        "osmId": "node/12372824403",
+        "source": "osm",
+        "matchedBy": [
+          "cuisine:fish"
+        ],
+        "tags": [
+          "local",
+          "lively"
+        ],
+        "distanceMeters": 393,
+        "osmTagsUsed": {
+          "amenity": "restaurant",
+          "cuisine": "fish;noodles;vietnamese",
+          "name": "Bún Chả Cá Bà Hoa",
+          "name:vi": "Bún Chả Cá Bà Hoa",
+          "opening_hours": "06:00-21:00"
+        }
+      },
+      {
+        "name": "Lang Ca",
+        "lat": 16.056503,
+        "lng": 108.2465,
+        "address": "Đường Nguyễn Văn Thoại, Phường Ngũ Hành Sơn, Đà Nẵng",
+        "addressSource": "nominatim",
+        "fullStreetAddress": false,
+        "osmId": "node/12830575019",
+        "source": "osm",
+        "matchedBy": [
+          "cuisine:seafood"
+        ],
+        "tags": [
+          "lively"
+        ],
+        "distanceMeters": 3002,
+        "osmTagsUsed": {
+          "amenity": "restaurant",
+          "cuisine": "seafood",
+          "name": "Lang Ca"
+        }
+      },
+      {
+        "name": "Cua Do",
+        "lat": 16.057614,
+        "lng": 108.246714,
+        "address": "Đường Khách sạn Mỹ Khê II, Phường An Hải, Đà Nẵng",
+        "addressSource": "nominatim",
+        "fullStreetAddress": false,
+        "osmId": "node/12830575023",
+        "source": "osm",
+        "matchedBy": [
+          "cuisine:seafood"
+        ],
+        "tags": [
+          "lively"
+        ],
+        "distanceMeters": 2975,
+        "osmTagsUsed": {
+          "amenity": "restaurant",
+          "cuisine": "seafood",
+          "name": "Cua Do"
+        }
+      },
+      {
+        "name": "Zozo Seafood",
+        "lat": 16.05712,
+        "lng": 108.245176,
+        "address": "Đường Trần Bạch Đằng, Phường An Hải, Đà Nẵng",
+        "addressSource": "nominatim",
+        "fullStreetAddress": false,
+        "osmId": "node/12833350533",
+        "source": "osm",
+        "matchedBy": [
+          "name:Zozo Seafood"
+        ],
+        "tags": [
+          "local",
+          "lively"
+        ],
+        "distanceMeters": 2844,
+        "osmTagsUsed": {
+          "amenity": "restaurant",
+          "cuisine": "sea;vietnamese;seafood",
+          "name": "Zozo Seafood"
+        }
+      },
+      {
+        "name": "Them Hai San",
+        "lat": 16.057006,
+        "lng": 108.245402,
+        "address": "Đường Trần Bạch Đằng, Phường An Hải, Đà Nẵng",
+        "addressSource": "nominatim",
+        "fullStreetAddress": false,
+        "osmId": "node/12833350534",
+        "source": "osm",
+        "matchedBy": [
+          "name:Them Hai San"
+        ],
+        "tags": [
+          "local",
+          "lively"
+        ],
+        "distanceMeters": 2872,
+        "osmTagsUsed": {
+          "amenity": "restaurant",
+          "name": "Them Hai San"
+        }
+      },
+      {
+        "name": "Hải Sản Ốc 68",
+        "lat": 16.051627,
+        "lng": 108.246335,
+        "address": "Đường Đỗ Bá, Phường Ngũ Hành Sơn, Đà Nẵng",
+        "addressSource": "nominatim",
+        "fullStreetAddress": false,
+        "osmId": "node/12833350535",
+        "source": "osm",
+        "matchedBy": [
+          "name:Hải Sản Ốc 68",
+          "cuisine:seafood"
+        ],
+        "tags": [
+          "local",
+          "lively"
+        ],
+        "distanceMeters": 3244,
+        "osmTagsUsed": {
+          "amenity": "restaurant",
+          "cuisine": "seafood",
+          "name": "Hải Sản Ốc 68"
+        }
+      },
+      {
+        "name": "Long Beach Seafood",
+        "lat": 16.038791,
+        "lng": 108.244803,
+        "address": "Đường Hồ Xuân Hương, Phường Ngũ Hành Sơn, Đà Nẵng",
+        "addressSource": "nominatim",
+        "fullStreetAddress": false,
+        "osmId": "node/12857894314",
+        "source": "osm",
+        "matchedBy": [
+          "name:Long Beach Seafood"
+        ],
+        "tags": [
+          "local",
+          "lively"
+        ],
+        "distanceMeters": 4086,
+        "osmTagsUsed": {
+          "amenity": "restaurant",
+          "cuisine": "vietnamese;seafood",
+          "name": "Long Beach Seafood"
+        }
+      },
+      {
+        "name": "My Hanh Seafood",
+        "lat": 16.065317,
+        "lng": 108.246041,
+        "address": "Đường Võ Nguyên Giáp, Phường An Hải, Đà Nẵng",
+        "addressSource": "nominatim",
+        "fullStreetAddress": false,
+        "osmId": "node/12857894331",
+        "source": "osm",
+        "matchedBy": [
+          "name:My Hanh Seafood"
+        ],
+        "tags": [
+          "local",
+          "lively"
+        ],
+        "distanceMeters": 2707,
+        "osmTagsUsed": {
+          "amenity": "restaurant",
+          "cuisine": "vietnamese;seafood",
+          "name": "My Hanh Seafood",
+          "outdoor_seating": "yes"
+        }
+      },
+      {
+        "name": "Kim Seafood",
+        "lat": 16.062197,
+        "lng": 108.231364,
+        "address": "Đường Lý Nam Đế, Phường An Hải, Đà Nẵng",
+        "addressSource": "nominatim",
+        "fullStreetAddress": false,
+        "osmId": "node/13290069643",
+        "source": "osm",
+        "matchedBy": [
+          "name:Kim Seafood",
+          "cuisine:seafood"
+        ],
+        "tags": [
+          "local",
+          "lively"
+        ],
+        "distanceMeters": 1268,
+        "osmTagsUsed": {
+          "amenity": "restaurant",
+          "cuisine": "seafood",
+          "name": "Kim Seafood"
+        }
+      },
+      {
+        "name": "Seafood King",
+        "lat": 16.086559,
+        "lng": 108.248277,
+        "address": "Đường Võ Nguyên Giáp, Phường Sơn Trà, Đà Nẵng",
+        "addressSource": "nominatim",
+        "fullStreetAddress": false,
+        "osmId": "node/13420733801",
+        "source": "osm",
+        "matchedBy": [
+          "name:Seafood King",
+          "cuisine:seafood"
+        ],
+        "tags": [
+          "local",
+          "lively"
+        ],
+        "distanceMeters": 3627,
+        "osmTagsUsed": {
+          "amenity": "restaurant",
+          "cuisine": "seafood",
+          "name": "Seafood King"
+        }
+      },
+      {
+        "name": "Haizo",
+        "lat": 16.087428,
+        "lng": 108.247638,
+        "address": "Đường Lê Bôi, Phường Sơn Trà, Đà Nẵng",
+        "addressSource": "nominatim",
+        "fullStreetAddress": false,
+        "osmId": "node/13420734501",
+        "source": "osm",
+        "matchedBy": [
+          "cuisine:seafood"
+        ],
+        "tags": [
+          "lively"
+        ],
+        "distanceMeters": 3631,
+        "osmTagsUsed": {
+          "amenity": "restaurant",
+          "cuisine": "seafood",
+          "name": "Haizo"
+        }
+      },
+      {
+        "name": "AN THOI SEAFOOD",
+        "lat": 16.051344,
+        "lng": 108.248047,
+        "address": "Đường Lã Xuân Oai, Phường Ngũ Hành Sơn, Đà Nẵng",
+        "addressSource": "nominatim",
+        "fullStreetAddress": false,
+        "osmId": "node/14028555101",
+        "source": "osm",
+        "matchedBy": [
+          "name:AN THOI SEAFOOD",
+          "cuisine:seafood"
+        ],
+        "tags": [
+          "local",
+          "lively"
+        ],
+        "distanceMeters": 3415,
+        "osmTagsUsed": {
+          "amenity": "restaurant",
+          "cuisine": "seafood",
+          "name": "AN THOI SEAFOOD"
+        }
+      },
+      {
+        "name": "BLACK PEARL World Foods",
+        "lat": 16.048868,
+        "lng": 108.243658,
+        "address": "Đường Hoàng Kế Viêm, Phường Ngũ Hành Sơn, Đà Nẵng",
+        "addressSource": "nominatim",
+        "fullStreetAddress": false,
+        "osmId": "node/14039014101",
+        "source": "osm",
+        "matchedBy": [
+          "cuisine:seafood"
+        ],
+        "tags": [
+          "lively"
+        ],
+        "distanceMeters": 3196,
+        "osmTagsUsed": {
+          "amenity": "restaurant",
+          "cuisine": "seafood",
+          "name": "BLACK PEARL World Foods"
+        }
+      },
+      {
+        "name": "Buffet Hải Sản Đà Nẵng Mr Mộc",
+        "lat": 16.082405,
+        "lng": 108.247383,
+        "address": "78 võ nguyên giáp, Sơn Trà, Phường Sơn Trà, Đà Nẵng",
+        "addressSource": "osm-tags",
+        "fullStreetAddress": false,
+        "openingHours": "Mo-Su 08:00-22:00",
+        "osmId": "way/1050234335",
+        "source": "osm",
+        "matchedBy": [
+          "name:Buffet Hải Sản Đà Nẵng Mr Mộc"
+        ],
+        "tags": [
+          "local",
+          "lively"
+        ],
+        "distanceMeters": 3294,
+        "osmTagsUsed": {
+          "addr:city": "Phường Sơn Trà",
+          "addr:district": "Sơn Trà",
+          "addr:postcode": "550000",
+          "addr:province": "Đà Nẵng",
+          "addr:street": "78 võ nguyên giáp",
+          "addr:subdistrict": "Man Thai",
+          "amenity": "restaurant",
+          "cuisine": "buffet",
+          "name": "Buffet Hải Sản Đà Nẵng Mr Mộc",
+          "opening_hours": "Mo-Su 08:00-22:00"
+        }
+      },
+      {
+        "name": "Jumbo Crab",
+        "lat": 16.051682,
+        "lng": 108.244917,
+        "address": "Đường Lê Quang Đạo, Phường Ngũ Hành Sơn, Đà Nẵng",
+        "addressSource": "nominatim",
+        "fullStreetAddress": false,
+        "osmId": "way/1181331923",
+        "source": "osm",
+        "matchedBy": [
+          "cuisine:seafood"
+        ],
+        "tags": [
+          "lively"
+        ],
+        "distanceMeters": 3114,
+        "osmTagsUsed": {
+          "amenity": "restaurant",
+          "cuisine": "seafood",
+          "name": "Jumbo Crab"
+        }
+      },
+      {
+        "name": "Nha Hang Hai San",
+        "lat": 16.057249,
+        "lng": 108.246647,
+        "address": "Đường Võ Nguyên Giáp, Phường An Hải, Đà Nẵng",
+        "addressSource": "nominatim",
+        "fullStreetAddress": false,
+        "osmId": "way/1314405281",
+        "source": "osm",
+        "matchedBy": [
+          "name:Nha Hang Hai San",
+          "cuisine:seafood"
+        ],
+        "tags": [
+          "local",
+          "lively"
+        ],
+        "distanceMeters": 2984,
+        "osmTagsUsed": {
+          "amenity": "restaurant",
+          "cuisine": "seafood",
+          "name": "Nha Hang Hai San"
+        }
+      },
+      {
+        "name": "Nhà hàng Làng Cá",
+        "lat": 16.056589,
+        "lng": 108.246744,
+        "address": "Đường Nguyễn Văn Thoại, Phường Ngũ Hành Sơn, Đà Nẵng",
+        "addressSource": "nominatim",
+        "fullStreetAddress": false,
+        "osmId": "way/1314405290",
+        "source": "osm",
+        "matchedBy": [
+          "cuisine:fish"
+        ],
+        "tags": [
+          "lively"
+        ],
+        "distanceMeters": 3022,
+        "osmTagsUsed": {
+          "amenity": "restaurant",
+          "cuisine": "fish",
+          "name": "Nhà hàng Làng Cá"
+        }
+      },
+      {
+        "name": "Dao Ngoe",
+        "lat": 16.056253,
+        "lng": 108.245467,
+        "address": "Đường Trần Bạch Đằng, Phường An Hải, Đà Nẵng",
+        "addressSource": "nominatim",
+        "fullStreetAddress": false,
+        "osmId": "way/1314765335",
+        "source": "osm",
+        "matchedBy": [
+          "cuisine:seafood"
+        ],
+        "tags": [
+          "lively"
+        ],
+        "distanceMeters": 2913,
+        "osmTagsUsed": {
+          "amenity": "restaurant",
+          "cuisine": "seafood",
+          "name": "Dao Ngoe"
+        }
+      },
+      {
+        "name": "Chill Chill Đảo Xanh",
+        "lat": 16.0487,
+        "lng": 108.224295,
+        "address": "Lô 1 cầu Đảo Xanh, Hải Châu, Đà Nẵng",
+        "addressSource": "osm-tags",
+        "fullStreetAddress": true,
+        "osmId": "way/1326470317",
+        "source": "osm",
+        "matchedBy": [
+          "cuisine:seafood"
+        ],
+        "tags": [
+          "lively"
+        ],
+        "distanceMeters": 2113,
+        "osmTagsUsed": {
+          "addr:city": "Đà Nẵng",
+          "addr:district": "Hải Châu",
+          "addr:housenumber": "Lô 1",
+          "addr:postcode": "550000",
+          "addr:street": "cầu Đảo Xanh",
+          "addr:subdistrict": "Hoà Cường Bắc",
+          "amenity": "restaurant",
+          "cuisine": "seafood;hotpot;grill",
+          "name": "Chill Chill Đảo Xanh"
+        }
+      },
+      {
+        "name": "Phat My Hanh",
+        "lat": 16.062974,
+        "lng": 108.243204,
+        "address": "Đường Hồ Nghinh, Phường An Hải, Đà Nẵng",
+        "addressSource": "nominatim",
+        "fullStreetAddress": false,
+        "osmId": "way/1386928390",
+        "source": "osm",
+        "matchedBy": [
+          "cuisine:fish"
+        ],
+        "tags": [
+          "lively"
+        ],
+        "distanceMeters": 2444,
+        "osmTagsUsed": {
+          "amenity": "restaurant",
+          "cuisine": "fish;seafood",
+          "name": "Phat My Hanh"
+        }
+      },
+      {
+        "name": "Lang Chai SeaFood",
+        "lat": 16.063584,
+        "lng": 108.24258,
+        "address": "Võ Văn Kiệt, Phường An Hải, Đà Nẵng",
+        "addressSource": "nominatim",
+        "fullStreetAddress": false,
+        "osmId": "way/1386932716",
+        "source": "osm",
+        "matchedBy": [
+          "name:Lang Chai SeaFood",
+          "cuisine:seafood"
+        ],
+        "tags": [
+          "local",
+          "lively"
+        ],
+        "distanceMeters": 2366,
+        "osmTagsUsed": {
+          "amenity": "restaurant",
+          "cuisine": "seafood",
+          "name": "Lang Chai SeaFood"
+        }
+      }
+    ]
+  },
+  {
+    "id": "banh_mi",
+    "name": "Bánh Mì",
+    "price": "15k - 35k",
+    "candidates": [
+      {
+        "name": "Bánh mì",
+        "lat": 16.071711,
+        "lng": 108.239801,
+        "address": "Lê Minh Trung, Đà Nẵng",
+        "addressSource": "osm-tags",
+        "fullStreetAddress": false,
+        "osmId": "node/4656790491",
+        "source": "osm",
+        "matchedBy": [
+          "name:Bánh mì"
+        ],
+        "tags": [
+          "quick",
+          "local",
+          "casual"
+        ],
+        "distanceMeters": 2086,
+        "osmTagsUsed": {
+          "addr:street": "Lê Minh Trung",
+          "amenity": "fast_food",
+          "name": "Bánh mì",
+          "name:en": "Street Food Cafe",
+          "name:vi": "Bánh mì"
+        }
+      },
+      {
+        "name": "Banh Mi",
+        "lat": 16.071528,
+        "lng": 108.212456,
+        "address": "Đường Hải Phòng, Phường Thanh Khê, Đà Nẵng",
+        "addressSource": "nominatim",
+        "fullStreetAddress": false,
+        "osmId": "node/5461718921",
+        "source": "osm",
+        "matchedBy": [
+          "name:Banh Mi"
+        ],
+        "tags": [
+          "quick",
+          "local",
+          "casual"
+        ],
+        "distanceMeters": 1003,
+        "osmTagsUsed": {
+          "amenity": "fast_food",
+          "name": "Banh Mi"
+        }
+      },
+      {
+        "name": "Bánh mì chấm Pate",
+        "lat": 16.056899,
+        "lng": 108.218088,
+        "address": "26 Chu Văn An, Đà Nẵng",
+        "addressSource": "osm-tags",
+        "fullStreetAddress": true,
+        "openingHours": "Mo-Su 06:00-10:00",
+        "osmId": "node/6152597685",
+        "source": "osm",
+        "matchedBy": [
+          "name:Bánh mì chấm Pate"
+        ],
+        "tags": [
+          "local",
+          "casual"
+        ],
+        "distanceMeters": 1203,
+        "osmTagsUsed": {
+          "addr:housenumber": "26",
+          "addr:street": "Chu Văn An",
+          "amenity": "restaurant",
+          "cuisine": "breakfast",
+          "name": "Bánh mì chấm Pate",
+          "opening_hours": "Mo-Su 06:00-10:00"
+        }
+      },
+      {
+        "name": "Good Banh My",
+        "lat": 16.021941,
+        "lng": 108.213737,
+        "address": "Đường Trần Huấn, Phường Cẩm Lệ, Đà Nẵng",
+        "addressSource": "nominatim",
+        "fullStreetAddress": false,
+        "osmId": "node/6209227285",
+        "source": "osm",
+        "matchedBy": [
+          "name:Good Banh My"
+        ],
+        "tags": [
+          "quick",
+          "local",
+          "casual"
+        ],
+        "distanceMeters": 5111,
+        "osmTagsUsed": {
+          "amenity": "fast_food",
+          "name": "Good Banh My",
+          "name:en": "Good Bahn Mi"
+        }
+      },
+      {
+        "name": "Mr. Banh Mi",
+        "lat": 16.066151,
+        "lng": 108.222816,
+        "address": "37 Trần Quốc Toản, Đà Nẵng",
+        "addressSource": "osm-tags",
+        "fullStreetAddress": true,
+        "osmId": "node/6681015018",
+        "source": "osm",
+        "matchedBy": [
+          "name:Mr. Banh Mi"
+        ],
+        "tags": [
+          "local",
+          "casual"
+        ],
+        "distanceMeters": 256,
+        "osmTagsUsed": {
+          "addr:housenumber": "37",
+          "addr:street": "Trần Quốc Toản",
+          "amenity": "restaurant",
+          "cuisine": "sandwich",
+          "name": "Mr. Banh Mi"
+        }
+      },
+      {
+        "name": "Bánh Mì Bamidon",
+        "lat": 16.066143,
+        "lng": 108.222931,
+        "address": "Đường Trần Quốc Toản, Phường Hải Châu, Đà Nẵng",
+        "addressSource": "nominatim",
+        "fullStreetAddress": false,
+        "osmId": "node/7076693601",
+        "source": "osm",
+        "matchedBy": [
+          "name:Bánh Mì Bamidon"
+        ],
+        "tags": [
+          "quick",
+          "local",
+          "casual"
+        ],
+        "distanceMeters": 267,
+        "osmTagsUsed": {
+          "amenity": "fast_food",
+          "name": "Bánh Mì Bamidon"
+        }
+      },
+      {
+        "name": "I Love Bánh Mì",
+        "lat": 16.069073,
+        "lng": 108.223865,
+        "address": "112 Đường Trần Phú, Phường Hải Châu, Đà Nẵng",
+        "addressSource": "nominatim",
+        "fullStreetAddress": true,
+        "osmId": "node/7103226688",
+        "source": "osm",
+        "matchedBy": [
+          "name:I Love Bánh Mì"
+        ],
+        "tags": [
+          "local",
+          "casual"
+        ],
+        "distanceMeters": 377,
+        "osmTagsUsed": {
+          "amenity": "restaurant",
+          "cuisine": "vietnamese",
+          "name": "I Love Bánh Mì"
+        }
+      },
+      {
+        "name": "Côba Bánh Mỳ",
+        "lat": 16.068974,
+        "lng": 108.22406,
+        "address": "Trần Phú, Phường Hải Châu, Đà Nẵng",
+        "addressSource": "nominatim",
+        "fullStreetAddress": false,
+        "osmId": "node/7105401501",
+        "source": "osm",
+        "matchedBy": [
+          "name:Côba Bánh Mỳ"
+        ],
+        "tags": [
+          "local",
+          "casual"
+        ],
+        "distanceMeters": 390,
+        "osmTagsUsed": {
+          "amenity": "restaurant",
+          "cuisine": "vietnamese",
+          "name": "Côba Bánh Mỳ"
+        }
+      },
+      {
+        "name": "bánh mì cô Thông",
+        "lat": 16.065912,
+        "lng": 108.201759,
+        "address": "Đường Điện Biên Phủ, Phường Thanh Khê, Đà Nẵng",
+        "addressSource": "nominatim",
+        "fullStreetAddress": false,
+        "osmId": "node/7417168685",
+        "source": "osm",
+        "matchedBy": [
+          "name:bánh mì cô Thông"
+        ],
+        "tags": [
+          "local",
+          "casual"
+        ],
+        "distanceMeters": 2041,
+        "osmTagsUsed": {
+          "amenity": "restaurant",
+          "name": "bánh mì cô Thông"
+        }
+      },
+      {
+        "name": "NHÀ VIỆT Bánh Mì & Coffee",
+        "lat": 16.06541,
+        "lng": 108.244871,
+        "address": "Đường Hà Chương, Phường An Hải, Đà Nẵng",
+        "addressSource": "nominatim",
+        "fullStreetAddress": false,
+        "osmId": "node/10855442410",
+        "source": "osm",
+        "matchedBy": [
+          "name:NHÀ VIỆT Bánh Mì & Coffee"
+        ],
+        "tags": [
+          "local",
+          "casual"
+        ],
+        "distanceMeters": 2582,
+        "osmTagsUsed": {
+          "amenity": "restaurant",
+          "name": "NHÀ VIỆT Bánh Mì & Coffee"
+        }
+      },
+      {
+        "name": "Ùmm",
+        "lat": 16.049568,
+        "lng": 108.245779,
+        "address": "Đường Lê Quang Đạo, Phường Ngũ Hành Sơn, Đà Nẵng",
+        "addressSource": "nominatim",
+        "fullStreetAddress": false,
+        "openingHours": "Mo-Su 07:00-22:00",
+        "osmId": "node/11602260469",
+        "source": "osm",
+        "matchedBy": [
+          "name:Banh mi & cafe"
+        ],
+        "tags": [
+          "local",
+          "casual"
+        ],
+        "distanceMeters": 3325,
+        "osmTagsUsed": {
+          "amenity": "cafe",
+          "name": "Ùmm",
+          "name:en": "Banh mi & cafe",
+          "opening_hours": "Mo-Su 07:00-22:00"
+        }
+      },
+      {
+        "name": "Bún Bò, Bò Kho, Mỳ, Cháo Bò, Ốp La, Bánh My",
+        "lat": 16.05625,
+        "lng": 108.245177,
+        "address": "Kiệt 227 Đường Nguyễn Văn Thoại, Phường An Hải, Đà Nẵng",
+        "addressSource": "nominatim",
+        "fullStreetAddress": false,
+        "osmId": "node/11668818569",
+        "source": "osm",
+        "matchedBy": [
+          "name:Bún Bò, Bò Kho, Mỳ, Cháo Bò, Ốp La, Bánh My"
+        ],
+        "tags": [
+          "local",
+          "casual"
+        ],
+        "distanceMeters": 2885,
+        "osmTagsUsed": {
+          "amenity": "restaurant",
+          "name": "Bún Bò, Bò Kho, Mỳ, Cháo Bò, Ốp La, Bánh My",
+          "name:en": "Local Food"
+        }
+      },
+      {
+        "name": "Bánh mì Chang Chang",
+        "lat": 16.077426,
+        "lng": 108.211994,
+        "address": "56b Ông Ích Khiêm, Đà Nẵng",
+        "addressSource": "osm-tags",
+        "fullStreetAddress": true,
+        "osmId": "node/12609103130",
+        "source": "osm",
+        "matchedBy": [
+          "name:Bánh mì Chang Chang"
+        ],
+        "tags": [
+          "local",
+          "casual"
+        ],
+        "distanceMeters": 1459,
+        "osmTagsUsed": {
+          "addr:housenumber": "56b",
+          "addr:street": "Ông Ích Khiêm",
+          "amenity": "restaurant",
+          "cuisine": "sandwich;rice",
+          "name": "Bánh mì Chang Chang"
+        }
+      },
+      {
+        "name": "Banh Mi",
+        "lat": 16.049905,
+        "lng": 108.240534,
+        "address": "Đường Châu Thị Vĩnh Tế, Phường Ngũ Hành Sơn, Đà Nẵng",
+        "addressSource": "nominatim",
+        "fullStreetAddress": false,
+        "osmId": "node/12839791079",
+        "source": "osm",
+        "matchedBy": [
+          "name:Banh Mi"
+        ],
+        "tags": [
+          "local",
+          "casual"
+        ],
+        "distanceMeters": 2869,
+        "osmTagsUsed": {
+          "amenity": "cafe",
+          "name": "Banh Mi"
+        }
+      },
+      {
+        "name": "Banh Mi Co Na",
+        "lat": 16.079568,
+        "lng": 108.243287,
+        "address": "Đường Hồ Nghinh, Phường An Hải, Đà Nẵng",
+        "addressSource": "nominatim",
+        "fullStreetAddress": false,
+        "osmId": "node/13420734701",
+        "source": "osm",
+        "matchedBy": [
+          "name:Banh Mi Co Na"
+        ],
+        "tags": [
+          "quick",
+          "local",
+          "casual"
+        ],
+        "distanceMeters": 2757,
+        "osmTagsUsed": {
+          "amenity": "fast_food",
+          "cuisine": "sandwich",
+          "name": "Banh Mi Co Na"
+        }
+      },
+      {
+        "name": "Banh My Kim (banh mi)",
+        "lat": 16.068869,
+        "lng": 108.224609,
+        "address": "Đường Hùng Vương, Phường Hải Châu, Đà Nẵng",
+        "addressSource": "nominatim",
+        "fullStreetAddress": false,
+        "osmId": "node/13442524001",
+        "source": "osm",
+        "matchedBy": [
+          "name:Banh My Kim (banh mi)"
+        ],
+        "tags": [
+          "quick",
+          "local",
+          "casual"
+        ],
+        "distanceMeters": 439,
+        "osmTagsUsed": {
+          "amenity": "fast_food",
+          "name": "Banh My Kim (banh mi)"
+        }
+      },
+      {
+        "name": "Banh Mi Pho Cias",
+        "lat": 16.053428,
+        "lng": 108.202382,
+        "address": "Đường Lối vào Ga đến, Phường Hòa Cường, Đà Nẵng",
+        "addressSource": "nominatim",
+        "fullStreetAddress": false,
+        "osmId": "node/13542877616",
+        "source": "osm",
+        "matchedBy": [
+          "name:Banh Mi Pho Cias"
+        ],
+        "tags": [
+          "quick",
+          "local",
+          "casual"
+        ],
+        "distanceMeters": 2507,
+        "osmTagsUsed": {
+          "amenity": "fast_food",
+          "cuisine": "vietnamese",
+          "name": "Banh Mi Pho Cias"
+        }
+      },
+      {
+        "name": "TripleCoffee - Bánh Mỳ TôNy",
+        "lat": 16.06698,
+        "lng": 108.240418,
+        "address": "70 Đường Phạm Tu, Đà Nẵng",
+        "addressSource": "osm-tags",
+        "fullStreetAddress": true,
+        "openingHours": "Mo-Su 06:30-21:00",
+        "osmId": "node/13715453001",
+        "source": "osm",
+        "matchedBy": [
+          "name:TripleCoffee - Bánh Mỳ TôNy"
+        ],
+        "tags": [
+          "local",
+          "casual",
+          "lively"
+        ],
+        "distanceMeters": 2097,
+        "osmTagsUsed": {
+          "addr:housenumber": "70",
+          "addr:postcode": "550000",
+          "addr:street": "Đường Phạm Tu",
+          "amenity": "cafe",
+          "cuisine": "asian;bubble_tea;coffee_shop;vietnamese",
+          "name": "TripleCoffee - Bánh Mỳ TôNy",
+          "opening_hours": "Mo-Su 06:30-21:00",
+          "outdoor_seating": "yes"
+        }
+      },
+      {
+        "name": "Bánh Mì BÀ RY I Madam Ry",
+        "lat": 16.05711,
+        "lng": 108.221548,
+        "address": "36 Đường Đào Tấn, Đà Nẵng",
+        "addressSource": "osm-tags",
+        "fullStreetAddress": true,
+        "openingHours": "Mo-Su 06:30-23:45",
+        "osmId": "node/14203033401",
+        "source": "osm",
+        "matchedBy": [
+          "name:Bánh Mì BÀ RY I Madam Ry"
+        ],
+        "tags": [
+          "local",
+          "casual",
+          "lively"
+        ],
+        "distanceMeters": 1147,
+        "osmTagsUsed": {
+          "addr:housenumber": "36",
+          "addr:postcode": "550000",
+          "addr:street": "Đường Đào Tấn",
+          "amenity": "cafe",
+          "cuisine": "bubble_tea;coffee_shop;sandwich;vietnamese",
+          "name": "Bánh Mì BÀ RY I Madam Ry",
+          "name:vi": "Bánh Mì BÀ RY I Madam Ry",
+          "opening_hours": "Mo-Su 06:30-23:45",
+          "outdoor_seating": "yes"
+        }
+      }
+    ]
+  },
+  {
+    "id": "com_ga",
+    "name": "Cơm Gà",
+    "price": "35k - 60k",
+    "candidates": [
+      {
+        "name": "Quan Com Ga A.HAI",
+        "lat": 16.065328,
+        "lng": 108.220315,
+        "address": "Đường Thái Phiên, Phường Hải Châu, Đà Nẵng",
+        "addressSource": "nominatim",
+        "fullStreetAddress": false,
+        "osmId": "node/4436185493",
+        "source": "osm",
+        "matchedBy": [
+          "name:Quan Com Ga A.HAI"
+        ],
+        "tags": [
+          "local",
+          "casual"
+        ],
+        "distanceMeters": 236,
+        "osmTagsUsed": {
+          "amenity": "restaurant",
+          "cuisine": "vietnamese",
+          "name:en": "Quan Com Ga A.HAI"
+        }
+      },
+      {
+        "name": "com ga",
+        "lat": 16.065328,
+        "lng": 108.22001,
+        "address": "Đường Phan Châu Trinh, Phường Hải Châu, Đà Nẵng",
+        "addressSource": "nominatim",
+        "fullStreetAddress": false,
+        "osmId": "node/5947469391",
+        "source": "osm",
+        "matchedBy": [
+          "name:com ga"
+        ],
+        "tags": [
+          "local",
+          "casual"
+        ],
+        "distanceMeters": 245,
+        "osmTagsUsed": {
+          "amenity": "restaurant",
+          "name": "com ga"
+        }
+      },
+      {
+        "name": "Com Ga Quay Thanh Nhan",
+        "lat": 16.085753,
+        "lng": 108.219355,
+        "address": "Đường 3 Tháng 2, Phường Hải Châu, Đà Nẵng",
+        "addressSource": "nominatim",
+        "fullStreetAddress": false,
+        "osmId": "node/7095169382",
+        "source": "osm",
+        "matchedBy": [
+          "name:Com Ga Quay Thanh Nhan"
+        ],
+        "tags": [
+          "local",
+          "casual"
+        ],
+        "distanceMeters": 2047,
+        "osmTagsUsed": {
+          "amenity": "restaurant",
+          "name": "Com Ga Quay Thanh Nhan"
+        }
+      },
+      {
+        "name": "Cơm gà Hồng Ngọc",
+        "lat": 16.069636,
+        "lng": 108.221183,
+        "address": "Đường Nguyễn Chí Thanh, Phường Hải Châu, Đà Nẵng",
+        "addressSource": "nominatim",
+        "fullStreetAddress": false,
+        "osmId": "node/7417163291",
+        "source": "osm",
+        "matchedBy": [
+          "name:Cơm gà Hồng Ngọc",
+          "name:Com Ga Hong Ngoc"
+        ],
+        "tags": [
+          "local",
+          "casual"
+        ],
+        "distanceMeters": 252,
+        "osmTagsUsed": {
+          "amenity": "restaurant",
+          "name": "Cơm gà Hồng Ngọc",
+          "name:en": "Com Ga Hong Ngoc"
+        }
+      },
+      {
+        "name": "Cơm gà Trần Tống",
+        "lat": 16.056424,
+        "lng": 108.208914,
+        "address": "107 Đường Phạm Văn Nghị, Đà Nẵng",
+        "addressSource": "osm-tags",
+        "fullStreetAddress": true,
+        "openingHours": "Mo-Su 09:30-21:00",
+        "osmId": "node/11715206469",
+        "source": "osm",
+        "matchedBy": [
+          "name:Cơm gà Trần Tống"
+        ],
+        "tags": [
+          "local",
+          "casual"
+        ],
+        "distanceMeters": 1761,
+        "osmTagsUsed": {
+          "addr:housenumber": "107",
+          "addr:postcode": "550000",
+          "addr:street": "Đường Phạm Văn Nghị",
+          "amenity": "restaurant",
+          "cuisine": "chicken;vietnamese",
+          "name": "Cơm gà Trần Tống",
+          "opening_hours": "Mo-Su 09:30-21:00"
+        }
+      },
+      {
+        "name": "Cơm Gà Hội An",
+        "lat": 16.07086,
+        "lng": 108.209043,
+        "address": "285 Đường Hải Phòng, Đà Nẵng",
+        "addressSource": "osm-tags",
+        "fullStreetAddress": true,
+        "osmId": "node/11890753369",
+        "source": "osm",
+        "matchedBy": [
+          "name:Cơm Gà Hội An"
+        ],
+        "tags": [
+          "local",
+          "casual"
+        ],
+        "distanceMeters": 1314,
+        "osmTagsUsed": {
+          "addr:housenumber": "285",
+          "addr:street": "Đường Hải Phòng",
+          "amenity": "restaurant",
+          "cuisine": "vietnamese",
+          "name": "Cơm Gà Hội An"
+        }
+      },
+      {
+        "name": "Cơm Gà Gia Vĩnh - Lê Thanh Nghị",
+        "lat": 16.054473,
+        "lng": 108.240528,
+        "address": "Đường Nguyễn Văn Thoại, Phường An Hải, Đà Nẵng",
+        "addressSource": "nominatim",
+        "fullStreetAddress": false,
+        "osmId": "node/12401459401",
+        "source": "osm",
+        "matchedBy": [
+          "name:Cơm Gà Gia Vĩnh - Lê Thanh Nghị"
+        ],
+        "tags": [
+          "local",
+          "casual"
+        ],
+        "distanceMeters": 2551,
+        "osmTagsUsed": {
+          "amenity": "restaurant",
+          "name": "Cơm Gà Gia Vĩnh - Lê Thanh Nghị"
+        }
+      },
+      {
+        "name": "Cơm gà Duyên",
+        "lat": 16.047028,
+        "lng": 108.24159,
+        "address": "Đường Châu Thị Vĩnh Tế, Đà Nẵng",
+        "addressSource": "osm-tags",
+        "fullStreetAddress": false,
+        "osmId": "node/13097955401",
+        "source": "osm",
+        "matchedBy": [
+          "name:Cơm gà Duyên"
+        ],
+        "tags": [
+          "local",
+          "casual"
+        ],
+        "distanceMeters": 3173,
+        "osmTagsUsed": {
+          "addr:street": "Đường Châu Thị Vĩnh Tế",
+          "amenity": "restaurant",
+          "cuisine": "asian;oriental;regional;vietnamese",
+          "name": "Cơm gà Duyên"
+        }
+      },
+      {
+        "name": "Wow Cơm Gà",
+        "lat": 16.065148,
+        "lng": 108.23056,
+        "address": "Cao Bá Quát, Phường An Hải, Đà Nẵng",
+        "addressSource": "nominatim",
+        "fullStreetAddress": false,
+        "osmId": "node/13286644419",
+        "source": "osm",
+        "matchedBy": [
+          "name:Wow Cơm Gà"
+        ],
+        "tags": [
+          "quick",
+          "local",
+          "casual"
+        ],
+        "distanceMeters": 1073,
+        "osmTagsUsed": {
+          "amenity": "fast_food",
+          "cuisine": "regional",
+          "name": "Wow Cơm Gà"
+        }
+      },
+      {
+        "name": "Com Ga A Phuc",
+        "lat": 16.086865,
+        "lng": 108.243429,
+        "address": "45 Đường Trần Duy Chiến, Đà Nẵng",
+        "addressSource": "osm-tags",
+        "fullStreetAddress": true,
+        "osmId": "node/13525536984",
+        "source": "osm",
+        "matchedBy": [
+          "name:Com Ga A Phuc"
+        ],
+        "tags": [
+          "local",
+          "casual"
+        ],
+        "distanceMeters": 3245,
+        "osmTagsUsed": {
+          "addr:housenumber": "45",
+          "addr:street": "Đường Trần Duy Chiến",
+          "amenity": "cafe",
+          "cuisine": "vietnamese",
+          "name": "Com Ga A Phuc"
+        }
+      },
+      {
+        "name": "Com ga mam toi Khanh",
+        "lat": 16.034503,
+        "lng": 108.220665,
+        "address": "43 Đường Tố Hữu, Đà Nẵng",
+        "addressSource": "osm-tags",
+        "fullStreetAddress": true,
+        "osmId": "node/14165243401",
+        "source": "osm",
+        "matchedBy": [
+          "name:Com ga mam toi Khanh"
+        ],
+        "tags": [
+          "local",
+          "casual"
+        ],
+        "distanceMeters": 3658,
+        "osmTagsUsed": {
+          "addr:housenumber": "43",
+          "addr:street": "Đường Tố Hữu",
+          "amenity": "restaurant",
+          "name": "Com ga mam toi Khanh"
+        }
+      }
+    ]
+  },
+  {
+    "id": "bun_cha_ca",
+    "name": "Bún Chả Cá",
+    "price": "25k - 50k",
+    "candidates": [
+      {
+        "name": "Bún chả cá Thủy",
+        "lat": 16.07058,
+        "lng": 108.207266,
+        "address": "236 Hải Phòng, Thanh Khê, Đà Nẵng",
+        "addressSource": "osm-tags",
+        "fullStreetAddress": true,
+        "osmId": "node/4080898314",
+        "source": "osm",
+        "matchedBy": [
+          "name:Bún chả cá Thủy"
+        ],
+        "tags": [
+          "local",
+          "casual"
+        ],
+        "distanceMeters": 1489,
+        "osmTagsUsed": {
+          "addr:city": "Đà Nẵng",
+          "addr:district": "Thanh Khê",
+          "addr:housenumber": "236",
+          "addr:street": "Hải Phòng",
+          "addr:subdistrict": "Tân Chính",
+          "amenity": "restaurant",
+          "name": "Bún chả cá Thủy"
+        }
+      },
+      {
+        "name": "Quán An Bún Chả Cá",
+        "lat": 16.074596,
+        "lng": 108.220624,
+        "address": "109 Nguyễn Chí Thanh, Đà Nẵng",
+        "addressSource": "osm-tags",
+        "fullStreetAddress": true,
+        "osmId": "node/4948013624",
+        "source": "osm",
+        "matchedBy": [
+          "name:Quán An Bún Chả Cá"
+        ],
+        "tags": [
+          "local",
+          "casual"
+        ],
+        "distanceMeters": 800,
+        "osmTagsUsed": {
+          "addr:housenumber": "109",
+          "addr:street": "Nguyễn Chí Thanh",
+          "amenity": "restaurant",
+          "cuisine": "vietnamese",
+          "name": "Quán An Bún Chả Cá",
+          "name:vi": "Quán An Bún Chả Cá"
+        }
+      },
+      {
+        "name": "Bún chả cá 109",
+        "lat": 16.074389,
+        "lng": 108.220796,
+        "address": "Đường Nguyễn Chí Thanh, Phường Hải Châu, Đà Nẵng",
+        "addressSource": "nominatim",
+        "fullStreetAddress": false,
+        "osmId": "node/5484764821",
+        "source": "osm",
+        "matchedBy": [
+          "name:Bún chả cá 109"
+        ],
+        "tags": [
+          "local",
+          "casual"
+        ],
+        "distanceMeters": 777,
+        "osmTagsUsed": {
+          "amenity": "restaurant",
+          "cuisine": "vietnamese",
+          "name": "Bún chả cá 109",
+          "name:en": "109 fish ball noodles"
+        }
+      },
+      {
+        "name": "Bún chả cá Hờn",
+        "lat": 16.074083,
+        "lng": 108.221241,
+        "address": "3 Kiệt 113 Nguyễn Chí Thanh, Đà Nẵng",
+        "addressSource": "osm-tags",
+        "fullStreetAddress": true,
+        "osmId": "node/12350543701",
+        "source": "osm",
+        "matchedBy": [
+          "name:Bún chả cá Hờn"
+        ],
+        "tags": [
+          "local",
+          "casual"
+        ],
+        "distanceMeters": 745,
+        "osmTagsUsed": {
+          "addr:housenumber": "3",
+          "addr:street": "Kiệt 113 Nguyễn Chí Thanh",
+          "amenity": "restaurant",
+          "cuisine": "vietnamese;noodle",
+          "name": "Bún chả cá Hờn"
+        }
+      },
+      {
+        "name": "Ba An Bun Cha ca",
+        "lat": 16.066576,
+        "lng": 108.211556,
+        "address": "294 Đường Hùng Vương, Đà Nẵng",
+        "addressSource": "osm-tags",
+        "fullStreetAddress": true,
+        "osmId": "node/7062084785",
+        "source": "osm",
+        "matchedBy": [
+          "name:Ba An Bun Cha ca"
+        ],
+        "tags": [
+          "local",
+          "casual"
+        ],
+        "distanceMeters": 992,
+        "osmTagsUsed": {
+          "addr:housenumber": "294",
+          "addr:street": "Đường Hùng Vương",
+          "amenity": "restaurant",
+          "cuisine": "ramen",
+          "name:en": "Ba An Bun Cha ca"
+        }
+      },
+      {
+        "name": "Ba Lu Bun Cha ca",
+        "lat": 16.066662,
+        "lng": 108.211143,
+        "address": "319 Đường Hùng Vương, Đà Nẵng",
+        "addressSource": "osm-tags",
+        "fullStreetAddress": true,
+        "osmId": "node/7062084885",
+        "source": "osm",
+        "matchedBy": [
+          "name:Ba Lu Bun Cha ca"
+        ],
+        "tags": [
+          "local",
+          "casual"
+        ],
+        "distanceMeters": 1035,
+        "osmTagsUsed": {
+          "addr:housenumber": "319",
+          "addr:street": "Đường Hùng Vương",
+          "amenity": "restaurant",
+          "cuisine": "ramen",
+          "name:en": "Ba Lu Bun Cha ca"
+        }
+      },
+      {
+        "name": "Bún Chả Cá Bà Hoa",
+        "lat": 16.063928,
+        "lng": 108.221496,
+        "address": "Đường Lê Hồng Phong, Phường Hải Châu, Đà Nẵng",
+        "addressSource": "nominatim",
+        "fullStreetAddress": false,
+        "openingHours": "06:00-21:00",
+        "osmId": "node/12372824403",
+        "source": "osm",
+        "matchedBy": [
+          "name:Bún Chả Cá Bà Hoa"
+        ],
+        "tags": [
+          "local",
+          "casual",
+          "lively"
+        ],
+        "distanceMeters": 393,
+        "osmTagsUsed": {
+          "amenity": "restaurant",
+          "cuisine": "fish;noodles;vietnamese",
+          "name": "Bún Chả Cá Bà Hoa",
+          "name:vi": "Bún Chả Cá Bà Hoa",
+          "opening_hours": "06:00-21:00"
+        }
+      },
+      {
+        "name": "Bun cha ca 17k",
+        "lat": 16.037369,
+        "lng": 108.22179,
+        "address": "45 Đường Phan Đăng Lưu, Đà Nẵng",
+        "addressSource": "osm-tags",
+        "fullStreetAddress": true,
+        "osmId": "node/13118797501",
+        "source": "osm",
+        "matchedBy": [
+          "name:Bun cha ca 17k"
+        ],
+        "tags": [
+          "local",
+          "casual"
+        ],
+        "distanceMeters": 3341,
+        "osmTagsUsed": {
+          "addr:housenumber": "45",
+          "addr:street": "Đường Phan Đăng Lưu",
+          "amenity": "restaurant",
+          "name": "Bun cha ca 17k"
+        }
+      }
+    ]
+  },
+  {
+    "id": "banh_canh",
+    "name": "Bánh Canh",
+    "price": "25k - 45k",
+    "candidates": [
+      {
+        "name": "Banh Canh Thu",
+        "lat": 16.073048,
+        "lng": 108.220801,
+        "address": "Đường Nguyễn Chí Thanh, Phường Hải Châu, Đà Nẵng",
+        "addressSource": "nominatim",
+        "fullStreetAddress": false,
+        "osmId": "node/6146979985",
+        "source": "osm",
+        "matchedBy": [
+          "name:Banh Canh Thu"
+        ],
+        "tags": [
+          "local",
+          "casual"
+        ],
+        "distanceMeters": 628,
+        "osmTagsUsed": {
+          "amenity": "restaurant",
+          "name:en": "Banh Canh Thu"
+        }
+      },
+      {
+        "name": "Banh Canh Nga",
+        "lat": 16.07317,
+        "lng": 108.22079,
+        "address": "Đường Nguyễn Chí Thanh, Phường Hải Châu, Đà Nẵng",
+        "addressSource": "nominatim",
+        "fullStreetAddress": false,
+        "osmId": "node/6146985085",
+        "source": "osm",
+        "matchedBy": [
+          "name:Banh Canh Nga"
+        ],
+        "tags": [
+          "local",
+          "casual"
+        ],
+        "distanceMeters": 642,
+        "osmTagsUsed": {
+          "amenity": "restaurant",
+          "name:en": "Banh Canh Nga"
+        }
+      },
+      {
+        "name": "Banh Canh Van",
+        "lat": 16.060026,
+        "lng": 108.218396,
+        "address": "Đường Huỳnh Thúc Kháng, Phường Hải Châu, Đà Nẵng",
+        "addressSource": "nominatim",
+        "fullStreetAddress": false,
+        "osmId": "node/6147083886",
+        "source": "osm",
+        "matchedBy": [
+          "name:Banh Canh Van"
+        ],
+        "tags": [
+          "local",
+          "casual"
+        ],
+        "distanceMeters": 859,
+        "osmTagsUsed": {
+          "amenity": "restaurant",
+          "name:en": "Banh Canh Van"
+        }
+      },
+      {
+        "name": "Bánh canh Cá Nướng Tư Lên",
+        "lat": 16.085844,
+        "lng": 108.219154,
+        "address": "Đường 3 Tháng 2, Phường Hải Châu, Đà Nẵng",
+        "addressSource": "nominatim",
+        "fullStreetAddress": false,
+        "osmId": "node/7095169378",
+        "source": "osm",
+        "matchedBy": [
+          "name:Bánh canh Cá Nướng Tư Lên"
+        ],
+        "tags": [
+          "local",
+          "casual"
+        ],
+        "distanceMeters": 2058,
+        "osmTagsUsed": {
+          "amenity": "restaurant",
+          "name": "Bánh canh Cá Nướng Tư Lên"
+        }
+      },
+      {
+        "name": "Lady selling Banh Canh Ga for 20,000 Dong",
+        "lat": 16.066053,
+        "lng": 108.209085,
+        "address": "Kiệt 47 Lý Thái Tổ, Phường Thanh Khê, Đà Nẵng",
+        "addressSource": "nominatim",
+        "fullStreetAddress": false,
+        "osmId": "node/7244106587",
+        "source": "osm",
+        "matchedBy": [
+          "name:Lady selling Banh Canh Ga for 20,000 Dong"
+        ],
+        "tags": [
+          "local",
+          "casual"
+        ],
+        "distanceMeters": 1261,
+        "osmTagsUsed": {
+          "amenity": "restaurant",
+          "name": "Lady selling Banh Canh Ga for 20,000 Dong"
+        }
+      },
+      {
+        "name": "Banh Canh Restaurant",
+        "lat": 16.105841,
+        "lng": 108.253909,
+        "address": "Đường Lê Đức Thọ, Phường Sơn Trà, Đà Nẵng",
+        "addressSource": "nominatim",
+        "fullStreetAddress": false,
+        "osmId": "node/7632660285",
+        "source": "osm",
+        "matchedBy": [
+          "name:Banh Canh Restaurant"
+        ],
+        "tags": [
+          "local",
+          "casual"
+        ],
+        "distanceMeters": 5548,
+        "osmTagsUsed": {
+          "amenity": "restaurant",
+          "name:en": "Banh Canh Restaurant"
+        }
+      },
+      {
+        "name": "Bánh Canh Ruộng",
+        "lat": 16.058733,
+        "lng": 108.231751,
+        "address": "Đường Hà Thị Thân, Phường An Hải, Đà Nẵng",
+        "addressSource": "nominatim",
+        "fullStreetAddress": false,
+        "osmId": "node/10111550317",
+        "source": "osm",
+        "matchedBy": [
+          "name:Bánh Canh Ruộng"
+        ],
+        "tags": [
+          "local",
+          "casual"
+        ],
+        "distanceMeters": 1516,
+        "osmTagsUsed": {
+          "amenity": "restaurant",
+          "name": "Bánh Canh Ruộng"
+        }
+      },
+      {
+        "name": "Bánh canh cá nục Nhi-cơ sở 4",
+        "lat": 16.058859,
+        "lng": 108.240182,
+        "address": "83 Đường Đặng Vũ Hỷ, Đà Nẵng",
+        "addressSource": "osm-tags",
+        "fullStreetAddress": true,
+        "openingHours": "Mo-Su 06:00-21:00",
+        "osmId": "node/12174005655",
+        "source": "osm",
+        "matchedBy": [
+          "name:Bánh canh cá nục Nhi-cơ sở 4"
+        ],
+        "tags": [
+          "quick",
+          "local",
+          "casual"
+        ],
+        "distanceMeters": 2278,
+        "osmTagsUsed": {
+          "addr:housenumber": "83",
+          "addr:postcode": "550000",
+          "addr:street": "Đường Đặng Vũ Hỷ",
+          "amenity": "fast_food",
+          "cuisine": "vietnamese",
+          "name": "Bánh canh cá nục Nhi-cơ sở 4",
+          "opening_hours": "Mo-Su 06:00-21:00",
+          "outdoor_seating": "no"
+        }
+      },
+      {
+        "name": "Banh Canh Ca Loc Be Hue",
+        "lat": 16.049616,
+        "lng": 108.240661,
+        "address": "128 Đường Châu Thị Vĩnh Tế, Đà Nẵng",
+        "addressSource": "osm-tags",
+        "fullStreetAddress": true,
+        "openingHours": "Mo-Su 08:00-22:00",
+        "osmId": "node/13022818102",
+        "source": "osm",
+        "matchedBy": [
+          "name:Banh Canh Ca Loc Be Hue"
+        ],
+        "tags": [
+          "local",
+          "casual"
+        ],
+        "distanceMeters": 2901,
+        "osmTagsUsed": {
+          "addr:housenumber": "128",
+          "addr:street": "Đường Châu Thị Vĩnh Tế",
+          "amenity": "restaurant",
+          "name": "Banh Canh Ca Loc Be Hue",
+          "opening_hours": "Mo-Su 08:00-22:00"
+        }
+      },
+      {
+        "name": "Banh canh ca loc hue be",
+        "lat": 16.036669,
+        "lng": 108.222335,
+        "address": "459 Đường Núi Thành, Đà Nẵng",
+        "addressSource": "osm-tags",
+        "fullStreetAddress": true,
+        "openingHours": "Mo-Su 08:00-12:00, 16:00-21:00",
+        "osmId": "node/13852133401",
+        "source": "osm",
+        "matchedBy": [
+          "name:Banh canh ca loc hue be"
+        ],
+        "tags": [
+          "local",
+          "casual"
+        ],
+        "distanceMeters": 3421,
+        "osmTagsUsed": {
+          "addr:housenumber": "459",
+          "addr:street": "Đường Núi Thành",
+          "amenity": "restaurant",
+          "name": "Banh canh ca loc hue be",
+          "opening_hours": "Mo-Su 08:00-12:00, 16:00-21:00"
+        }
+      },
+      {
+        "name": "Banh canh",
+        "lat": 16.006079,
+        "lng": 108.194339,
+        "address": "Trần Ngọc Sương, Phường Cẩm Lệ, Đà Nẵng",
+        "addressSource": "nominatim",
+        "fullStreetAddress": false,
+        "osmId": "node/13901304801",
+        "source": "osm",
+        "matchedBy": [
+          "name:Banh canh"
+        ],
+        "tags": [
+          "local",
+          "casual"
+        ],
+        "distanceMeters": 7382,
+        "osmTagsUsed": {
+          "amenity": "restaurant",
+          "name": "Banh canh"
+        }
+      }
+    ]
+  },
+  {
+    "id": "bun_mam",
+    "name": "Bún Mắm",
+    "price": "25k - 45k",
+    "candidates": [
+      {
+        "name": "Bún mắm Bà Thuyên",
+        "lat": 16.067356,
+        "lng": 108.207435,
+        "address": "Đường Lê Duẩn, Phường Thanh Khê, Đà Nẵng",
+        "addressSource": "nominatim",
+        "fullStreetAddress": false,
+        "osmId": "node/4675884490",
+        "source": "osm",
+        "matchedBy": [
+          "name:Bún mắm Bà Thuyên"
+        ],
+        "tags": [
+          "quick",
+          "local",
+          "casual"
+        ],
+        "distanceMeters": 1428,
+        "osmTagsUsed": {
+          "amenity": "fast_food",
+          "name:en": "Bún mắm Bà Thuyên"
+        }
+      },
+      {
+        "name": "Bún Mắm Vân",
+        "lat": 16.066702,
+        "lng": 108.216871,
+        "address": "K23/14 Trần Kế Xương, Đà Nẵng",
+        "addressSource": "osm-tags",
+        "fullStreetAddress": true,
+        "openingHours": "Mo-Su 06:00-23:00",
+        "osmId": "node/6152685685",
+        "source": "osm",
+        "matchedBy": [
+          "name:Bún Mắm Vân"
+        ],
+        "tags": [
+          "local",
+          "casual"
+        ],
+        "distanceMeters": 427,
+        "osmTagsUsed": {
+          "addr:housenumber": "K23/14",
+          "addr:street": "Trần Kế Xương",
+          "amenity": "restaurant",
+          "name": "Bún Mắm Vân",
+          "opening_hours": "Mo-Su 06:00-23:00"
+        }
+      },
+      {
+        "name": "Quan Tam Bun Mam Thit Quay 20k",
+        "lat": 16.066916,
+        "lng": 108.217132,
+        "address": "Đường Trần Kế Xương, Phường Hải Châu, Đà Nẵng",
+        "addressSource": "nominatim",
+        "fullStreetAddress": false,
+        "osmId": "node/6146805185",
+        "source": "osm",
+        "matchedBy": [
+          "name:Quan Tam Bun Mam Thit Quay 20k"
+        ],
+        "tags": [
+          "local",
+          "casual"
+        ],
+        "distanceMeters": 396,
+        "osmTagsUsed": {
+          "amenity": "restaurant",
+          "name:en": "Quan Tam Bun Mam Thit Quay 20k"
+        }
+      },
+      {
+        "name": "Bun Mam Co Loc",
+        "lat": 16.067552,
+        "lng": 108.220169,
+        "address": "Kiệt 48 Phan Châu Trinh, Phường Hải Châu, Đà Nẵng",
+        "addressSource": "nominatim",
+        "fullStreetAddress": false,
+        "osmId": "node/6146805186",
+        "source": "osm",
+        "matchedBy": [
+          "name:Bun Mam Co Loc"
+        ],
+        "tags": [
+          "local",
+          "casual"
+        ],
+        "distanceMeters": 70,
+        "osmTagsUsed": {
+          "amenity": "restaurant",
+          "name:en": "Bun Mam Co Loc"
+        }
+      },
+      {
+        "name": "Bun Mam Ba Dong",
+        "lat": 16.057446,
+        "lng": 108.218187,
+        "address": "Đường Huỳnh Thúc Kháng, Phường Hải Châu, Đà Nẵng",
+        "addressSource": "nominatim",
+        "fullStreetAddress": false,
+        "osmId": "node/6147117085",
+        "source": "osm",
+        "matchedBy": [
+          "name:Bun Mam Ba Dong"
+        ],
+        "tags": [
+          "local",
+          "casual"
+        ],
+        "distanceMeters": 1142,
+        "osmTagsUsed": {
+          "amenity": "restaurant",
+          "name:en": "Bun Mam Ba Dong"
+        }
+      }
+    ]
+  },
+  {
+    "id": "banh_trang_cuon",
+    "name": "Bánh Tráng Cuốn Thịt Heo",
+    "price": "80k - 150k",
+    "candidates": [
+      {
+        "name": "Quán Mậu - Bánh tráng thịt heo",
+        "lat": 16.024852,
+        "lng": 108.210057,
+        "address": "35 Đỗ Thúc Tịnh, Đà Nẵng",
+        "addressSource": "osm-tags",
+        "fullStreetAddress": true,
+        "osmId": "node/6152679485",
+        "source": "osm",
+        "matchedBy": [
+          "name:Quán Mậu - Bánh tráng thịt heo"
+        ],
+        "tags": [
+          "local"
+        ],
+        "distanceMeters": 4868,
+        "osmTagsUsed": {
+          "addr:housenumber": "35",
+          "addr:street": "Đỗ Thúc Tịnh",
+          "amenity": "restaurant",
+          "name": "Quán Mậu - Bánh tráng thịt heo"
+        }
+      },
+      {
+        "name": "Dai Loc 2 Banh Trang Thit Heo & Mi Quang 25-35k",
+        "lat": 16.059029,
+        "lng": 108.218346,
+        "address": "Đường Huỳnh Thúc Kháng, Phường Hải Châu, Đà Nẵng",
+        "addressSource": "nominatim",
+        "fullStreetAddress": false,
+        "osmId": "node/6153223592",
+        "source": "osm",
+        "matchedBy": [
+          "name:Dai Loc 2 Banh Trang Thit Heo & Mi Quang 25-35k"
+        ],
+        "tags": [
+          "local"
+        ],
+        "distanceMeters": 967,
+        "osmTagsUsed": {
+          "amenity": "restaurant",
+          "name:en": "Dai Loc 2 Banh Trang Thit Heo & Mi Quang 25-35k"
+        }
+      },
+      {
+        "name": "Bánh Tráng Thịt Heo Restaurant",
+        "lat": 16.071118,
+        "lng": 108.242986,
+        "address": "Đường Nguyễn Hữu Thông, Đà Nẵng",
+        "addressSource": "osm-tags",
+        "fullStreetAddress": false,
+        "openingHours": "Mo-Su 08:00-22:00",
+        "osmId": "node/11375352169",
+        "source": "osm",
+        "matchedBy": [
+          "name:Bánh Tráng Thịt Heo Restaurant"
+        ],
+        "tags": [
+          "local"
+        ],
+        "distanceMeters": 2406,
+        "osmTagsUsed": {
+          "addr:street": "Đường Nguyễn Hữu Thông",
+          "amenity": "restaurant",
+          "cuisine": "asian",
+          "name:en": "Bánh Tráng Thịt Heo Restaurant",
+          "opening_hours": "Mo-Su 08:00-22:00"
+        }
+      }
+    ]
+  },
+  {
+    "id": "com_tam",
+    "name": "Cơm Tấm",
+    "price": "30k - 60k",
+    "candidates": [
+      {
+        "name": "Com Tam Tram",
+        "lat": 16.077395,
+        "lng": 108.216388,
+        "address": "Đường Đống Đa, Phường Hải Châu, Đà Nẵng",
+        "addressSource": "nominatim",
+        "fullStreetAddress": false,
+        "osmId": "node/7082258884",
+        "source": "osm",
+        "matchedBy": [
+          "name:Com Tam Tram"
+        ],
+        "tags": [
+          "local",
+          "casual"
+        ],
+        "distanceMeters": 1207,
+        "osmTagsUsed": {
+          "amenity": "restaurant",
+          "cuisine": "vietnamese",
+          "name": "Com Tam Tram"
+        }
+      },
+      {
+        "name": "Cơm tấm Út Vân",
+        "lat": 16.055668,
+        "lng": 108.244738,
+        "address": "Đường Nguyễn Văn Thoại, Phường Ngũ Hành Sơn, Đà Nẵng",
+        "addressSource": "nominatim",
+        "fullStreetAddress": false,
+        "osmId": "node/12165835662",
+        "source": "osm",
+        "matchedBy": [
+          "name:Cơm tấm Út Vân"
+        ],
+        "tags": [
+          "local",
+          "casual"
+        ],
+        "distanceMeters": 2871,
+        "osmTagsUsed": {
+          "amenity": "restaurant",
+          "name": "Cơm tấm Út Vân"
+        }
+      },
+      {
+        "name": "Cơm tấm Bà Lang",
+        "lat": 16.065167,
+        "lng": 108.222323,
+        "address": "120 Đường Yên Bái, Đà Nẵng",
+        "addressSource": "osm-tags",
+        "fullStreetAddress": true,
+        "osmId": "node/12600764839",
+        "source": "osm",
+        "matchedBy": [
+          "name:Cơm tấm Bà Lang"
+        ],
+        "tags": [
+          "local",
+          "casual"
+        ],
+        "distanceMeters": 297,
+        "osmTagsUsed": {
+          "addr:housenumber": "120",
+          "addr:street": "Đường Yên Bái",
+          "amenity": "restaurant",
+          "cuisine": "vietnamese",
+          "name": "Cơm tấm Bà Lang"
+        }
+      },
+      {
+        "name": "Thien Com Tam Sai Gon",
+        "lat": 16.058055,
+        "lng": 108.172401,
+        "address": "2 Đường Nam Trân, Đà Nẵng",
+        "addressSource": "osm-tags",
+        "fullStreetAddress": true,
+        "osmId": "node/14186980401",
+        "source": "osm",
+        "matchedBy": [
+          "name:Thien Com Tam Sai Gon"
+        ],
+        "tags": [
+          "local",
+          "casual"
+        ],
+        "distanceMeters": 5275,
+        "osmTagsUsed": {
+          "addr:housenumber": "2",
+          "addr:street": "Đường Nam Trân",
+          "amenity": "restaurant",
+          "name": "Thien Com Tam Sai Gon"
+        }
+      },
+      {
+        "name": "Com tam mien tay",
+        "lat": 16.036469,
+        "lng": 108.211815,
+        "address": "216 Đường Phan Đăng Lưu, Đà Nẵng",
+        "addressSource": "osm-tags",
+        "fullStreetAddress": true,
+        "openingHours": "Mo-Su 10:00-14:00, 17:00-20:00",
+        "osmId": "node/14332757101",
+        "source": "osm",
+        "matchedBy": [
+          "name:Com tam mien tay"
+        ],
+        "tags": [
+          "local",
+          "casual"
+        ],
+        "distanceMeters": 3571,
+        "osmTagsUsed": {
+          "addr:housenumber": "216",
+          "addr:street": "Đường Phan Đăng Lưu",
+          "amenity": "restaurant",
+          "name": "Com tam mien tay",
+          "opening_hours": "Mo-Su 10:00-14:00, 17:00-20:00"
+        }
+      }
+    ]
+  },
+  {
+    "id": "bun_cha",
+    "name": "Bún Chả",
+    "price": "35k - 60k",
+    "candidates": [
+      {
+        "name": "Bun cha",
+        "lat": 16.008244,
+        "lng": 108.258323,
+        "address": "Đường Lê Văn Hiến, Phường Ngũ Hành Sơn, Đà Nẵng",
+        "addressSource": "nominatim",
+        "fullStreetAddress": false,
+        "osmId": "node/4451141191",
+        "source": "osm",
+        "matchedBy": [
+          "name:Bun cha"
+        ],
+        "tags": [
+          "local",
+          "casual"
+        ],
+        "distanceMeters": 7704,
+        "osmTagsUsed": {
+          "amenity": "restaurant",
+          "name:en": "Bun cha"
+        }
+      },
+      {
+        "name": "Bún Chả Huệ Chi",
+        "lat": 16.08485,
+        "lng": 108.229662,
+        "address": "Số 6 Đường Hoàng Quốc Việt, Đà Nẵng",
+        "addressSource": "osm-tags",
+        "fullStreetAddress": true,
+        "openingHours": "24/7",
+        "osmId": "node/5123239421",
+        "source": "osm",
+        "matchedBy": [
+          "name:Bún Chả Huệ Chi",
+          "name:Hue Chi Bun Cha"
+        ],
+        "tags": [
+          "local",
+          "casual"
+        ],
+        "distanceMeters": 2159,
+        "osmTagsUsed": {
+          "addr:housenumber": "Số 6",
+          "addr:street": "Đường Hoàng Quốc Việt",
+          "amenity": "restaurant",
+          "cuisine": "vietnamese",
+          "name": "Bún Chả Huệ Chi",
+          "name:en": "Hue Chi Bun Cha",
+          "name:vi": "BúnChảHuệChi",
+          "opening_hours": "24/7"
+        }
+      },
+      {
+        "name": "Bún Chả Hà Nội",
+        "lat": 16.074628,
+        "lng": 108.218807,
+        "address": "Đường Quang Trung, Phường Hải Châu, Đà Nẵng",
+        "addressSource": "nominatim",
+        "fullStreetAddress": false,
+        "osmId": "node/5898266285",
+        "source": "osm",
+        "matchedBy": [
+          "name:Bún Chả Hà Nội",
+          "name:Bun Cha Hanoi"
+        ],
+        "tags": [
+          "local",
+          "casual"
+        ],
+        "distanceMeters": 831,
+        "osmTagsUsed": {
+          "amenity": "restaurant",
+          "name": "Bún Chả Hà Nội",
+          "name:en": "Bun Cha Hanoi"
+        }
+      },
+      {
+        "name": "Bun cha va beo 120",
+        "lat": 16.06141,
+        "lng": 108.210777,
+        "address": "Đường Hàm Nghi, Phường Thanh Khê, Đà Nẵng",
+        "addressSource": "nominatim",
+        "fullStreetAddress": false,
+        "osmId": "node/5993039994",
+        "source": "osm",
+        "matchedBy": [
+          "name:Bun cha va beo 120"
+        ],
+        "tags": [
+          "local",
+          "casual"
+        ],
+        "distanceMeters": 1261,
+        "osmTagsUsed": {
+          "amenity": "restaurant",
+          "name": "Bun cha va beo 120"
+        }
+      },
+      {
+        "name": "Quán Mai - Bún chả Obama",
+        "lat": 16.048246,
+        "lng": 108.245549,
+        "address": "40 Đường An Thượng 5, Đà Nẵng",
+        "addressSource": "osm-tags",
+        "fullStreetAddress": true,
+        "osmId": "node/10819049905",
+        "source": "osm",
+        "matchedBy": [
+          "name:Quán Mai - Bún chả Obama"
+        ],
+        "tags": [
+          "local",
+          "casual"
+        ],
+        "distanceMeters": 3396,
+        "osmTagsUsed": {
+          "addr:housenumber": "40",
+          "addr:street": "Đường An Thượng 5",
+          "amenity": "restaurant",
+          "cuisine": "vietnamese",
+          "name": "Quán Mai - Bún chả Obama"
+        }
+      },
+      {
+        "name": "Trường Thọ Ha Noi KeBab Rice Noodlse®",
+        "lat": 16.081806,
+        "lng": 108.247242,
+        "address": "01 Đường Trần Đức Thông, Sơn Trà, Đà Nẵng",
+        "addressSource": "osm-tags",
+        "fullStreetAddress": true,
+        "openingHours": "Mo-Su 09:00-19:00",
+        "osmId": "node/13230561977",
+        "source": "osm",
+        "matchedBy": [
+          "name:Bún Chả Trường Thọ®"
+        ],
+        "tags": [
+          "quick",
+          "local",
+          "casual",
+          "lively"
+        ],
+        "distanceMeters": 3248,
+        "osmTagsUsed": {
+          "addr:district": "Sơn Trà",
+          "addr:housenumber": "01",
+          "addr:postcode": "550000",
+          "addr:province": "Đà Nẵng",
+          "addr:street": "Đường Trần Đức Thông",
+          "addr:subdistrict": "Man Thai",
+          "amenity": "fast_food",
+          "cuisine": "kebab;coffee_shop;vietnamese;rice_nood",
+          "diet:meat": "yes",
+          "diet:non-vegetarian": "yes",
+          "diet:pork": "yes",
+          "name": "Trường Thọ Ha Noi KeBab Rice Noodlse®",
+          "name:vi": "Bún Chả Trường Thọ®",
+          "opening_hours": "Mo-Su 09:00-19:00",
+          "outdoor_seating": "yes",
+          "takeaway": "yes"
+        }
+      },
+      {
+        "name": "Quán Bún chả Hà Nội Thanh Nga",
+        "lat": 16.027961,
+        "lng": 108.244085,
+        "address": "60 Đường Nguyễn Hữu Hào, Đà Nẵng",
+        "addressSource": "osm-tags",
+        "fullStreetAddress": true,
+        "osmId": "node/13738874785",
+        "source": "osm",
+        "matchedBy": [
+          "name:Quán Bún chả Hà Nội Thanh Nga"
+        ],
+        "tags": [
+          "local",
+          "casual"
+        ],
+        "distanceMeters": 5042,
+        "osmTagsUsed": {
+          "addr:housenumber": "60",
+          "addr:street": "Đường Nguyễn Hữu Hào",
+          "amenity": "restaurant",
+          "name": "Quán Bún chả Hà Nội Thanh Nga"
+        }
+      }
+    ]
+  },
+  {
+    "id": "lau",
+    "name": "Lẩu",
+    "price": "150k - 400k",
+    "candidates": [
+      {
+        "name": "LAU & NUONG HA NOI",
+        "lat": 16.066338,
+        "lng": 108.220797,
+        "address": "Đường Trần Quốc Toản, Phường Hải Châu, Đà Nẵng",
+        "addressSource": "nominatim",
+        "fullStreetAddress": false,
+        "osmId": "node/4279367889",
+        "source": "osm",
+        "matchedBy": [
+          "name:LAU & NUONG HA NOI"
+        ],
+        "tags": [
+          "local"
+        ],
+        "distanceMeters": 118,
+        "osmTagsUsed": {
+          "amenity": "restaurant",
+          "name": "LAU & NUONG HA NOI"
+        }
+      },
+      {
+        "name": "Lau & Nuong",
+        "lat": 16.06606,
+        "lng": 108.223402,
+        "address": "Đường Trần Quốc Toản, Phường Hải Châu, Đà Nẵng",
+        "addressSource": "nominatim",
+        "fullStreetAddress": false,
+        "osmId": "node/4729384190",
+        "source": "osm",
+        "matchedBy": [
+          "name:Lau & Nuong"
+        ],
+        "tags": [
+          "local"
+        ],
+        "distanceMeters": 315,
+        "osmTagsUsed": {
+          "amenity": "restaurant",
+          "cuisine": "vietnamese",
+          "name:en": "Lau & Nuong"
+        }
+      },
+      {
+        "name": "Mama Hotpot",
+        "lat": 16.063147,
+        "lng": 108.241949,
+        "address": "19A Đường Võ Văn Kiệt, Đà Nẵng",
+        "addressSource": "osm-tags",
+        "fullStreetAddress": true,
+        "osmId": "node/5696687927",
+        "source": "osm",
+        "matchedBy": [
+          "name:Mama Hotpot"
+        ],
+        "tags": [
+          "local"
+        ],
+        "distanceMeters": 2309,
+        "osmTagsUsed": {
+          "addr:housenumber": "19A",
+          "addr:street": "Đường Võ Văn Kiệt",
+          "amenity": "restaurant",
+          "cuisine": "vietnamese",
+          "name": "Mama Hotpot",
+          "name:vi": "Ẩm Thực Xèo"
+        }
+      },
+      {
+        "name": "Nhóp Nhép Lẩu Nướng",
+        "lat": 16.072254,
+        "lng": 108.217867,
+        "address": "45 Đường Hải Phòng, Hải Châu, Đà Nẵng",
+        "addressSource": "osm-tags",
+        "fullStreetAddress": true,
+        "openingHours": "Mo-Su 16:30-23:30",
+        "osmId": "node/7020359049",
+        "source": "osm",
+        "matchedBy": [
+          "name:Nhóp Nhép Lẩu Nướng"
+        ],
+        "tags": [
+          "local"
+        ],
+        "distanceMeters": 624,
+        "osmTagsUsed": {
+          "addr:city": "Đà Nẵng",
+          "addr:district": "Hải Châu",
+          "addr:housenumber": "45",
+          "addr:postcode": "550000",
+          "addr:street": "Đường Hải Phòng",
+          "addr:subdistrict": "Thạch Thang",
+          "amenity": "restaurant",
+          "cuisine": "asian",
+          "name": "Nhóp Nhép Lẩu Nướng",
+          "opening_hours": "Mo-Su 16:30-23:30"
+        }
+      },
+      {
+        "name": "Lẩu Thái",
+        "lat": 16.05103,
+        "lng": 108.240328,
+        "address": "Đường Châu Thị Vĩnh Tế, Đà Nẵng",
+        "addressSource": "osm-tags",
+        "fullStreetAddress": false,
+        "openingHours": "Mo-Su 17:00-23:00",
+        "osmId": "node/10775883305",
+        "source": "osm",
+        "matchedBy": [
+          "name:Lẩu Thái"
+        ],
+        "tags": [
+          "local"
+        ],
+        "distanceMeters": 2769,
+        "osmTagsUsed": {
+          "addr:street": "Đường Châu Thị Vĩnh Tế",
+          "amenity": "restaurant",
+          "cuisine": "barbecue;vietnamese",
+          "name": "Lẩu Thái",
+          "opening_hours": "Mo-Su 17:00-23:00"
+        }
+      }
+    ]
+  },
+  {
+    "id": "oc",
+    "name": "Ốc",
+    "price": "80k - 200k",
+    "candidates": [
+      {
+        "name": "Snails",
+        "lat": 16.069799,
+        "lng": 108.209625,
+        "address": "Đường Hoàng Hoa Thám, Phường Thanh Khê, Đà Nẵng",
+        "addressSource": "nominatim",
+        "fullStreetAddress": false,
+        "osmId": "node/6081698589",
+        "source": "osm",
+        "matchedBy": [
+          "name:Snails"
+        ],
+        "tags": [
+          "local"
+        ],
+        "distanceMeters": 1224,
+        "osmTagsUsed": {
+          "amenity": "restaurant",
+          "name:en": "Snails"
+        }
+      },
+      {
+        "name": "Ốc bươu trộn Cô Hà",
+        "lat": 16.067338,
+        "lng": 108.213984,
+        "address": "348-352 Ông Ích Khiêm, Đà Nẵng",
+        "addressSource": "osm-tags",
+        "fullStreetAddress": true,
+        "openingHours": "Mo-Su 16:00-22:00",
+        "osmId": "node/6152603585",
+        "source": "osm",
+        "matchedBy": [
+          "name:Ốc bươu trộn Cô Hà"
+        ],
+        "tags": [
+          "local"
+        ],
+        "distanceMeters": 728,
+        "osmTagsUsed": {
+          "addr:housenumber": "348-352",
+          "addr:street": "Ông Ích Khiêm",
+          "amenity": "restaurant",
+          "name": "Ốc bươu trộn Cô Hà",
+          "opening_hours": "Mo-Su 16:00-22:00"
+        }
+      },
+      {
+        "name": "Hải Sản Ốc 68",
+        "lat": 16.051627,
+        "lng": 108.246335,
+        "address": "Đường Đỗ Bá, Phường Ngũ Hành Sơn, Đà Nẵng",
+        "addressSource": "nominatim",
+        "fullStreetAddress": false,
+        "osmId": "node/12833350535",
+        "source": "osm",
+        "matchedBy": [
+          "name:Hải Sản Ốc 68"
+        ],
+        "tags": [
+          "local",
+          "lively"
+        ],
+        "distanceMeters": 3244,
+        "osmTagsUsed": {
+          "amenity": "restaurant",
+          "cuisine": "seafood",
+          "name": "Hải Sản Ốc 68"
+        }
+      },
+      {
+        "name": "ỐC HÀN - ĐÀ NẴNG",
+        "lat": 16.071528,
+        "lng": 108.224437,
+        "address": "1B Đường Lê Duẩn, Hải Châu, Đà Nẵng",
+        "addressSource": "osm-tags",
+        "fullStreetAddress": true,
+        "openingHours": "16:30-23:00",
+        "osmId": "way/754677601",
+        "source": "osm",
+        "matchedBy": [
+          "name:ỐC HÀN - ĐÀ NẴNG"
+        ],
+        "tags": [
+          "local",
+          "lively"
+        ],
+        "distanceMeters": 601,
+        "osmTagsUsed": {
+          "addr:city": "Đà Nẵng",
+          "addr:district": "Hải Châu",
+          "addr:housenumber": "1B",
+          "addr:postcode": "551180",
+          "addr:street": "Đường Lê Duẩn",
+          "addr:subdistrict": "Phường Hải Châu 1",
+          "amenity": "restaurant",
+          "cuisine": "vietnamese;seafood",
+          "diet:local": "yes",
+          "name": "ỐC HÀN - ĐÀ NẴNG",
+          "opening_hours": "16:30-23:00"
+        }
+      }
+    ]
+  },
+  {
+    "id": "che",
+    "name": "Chè",
+    "price": "15k - 30k",
+    "candidates": [
+      {
+        "name": "Food court and chè",
+        "lat": 16.068289,
+        "lng": 108.214434,
+        "address": "290 Đường Hùng Vương, Phường Hải Châu, Đà Nẵng",
+        "addressSource": "nominatim",
+        "fullStreetAddress": true,
+        "osmId": "node/6146805188",
+        "source": "osm",
+        "matchedBy": [
+          "name:Food court and chè"
+        ],
+        "tags": [
+          "local",
+          "casual"
+        ],
+        "distanceMeters": 687,
+        "osmTagsUsed": {
+          "amenity": "restaurant",
+          "name:en": "Food court and chè"
+        }
+      },
+      {
+        "name": "Chè Thái Liên",
+        "lat": 16.06061,
+        "lng": 108.21715,
+        "address": "189 Đường Hoàng Diệu, Đà Nẵng",
+        "addressSource": "osm-tags",
+        "fullStreetAddress": true,
+        "osmId": "node/6151185387",
+        "source": "osm",
+        "matchedBy": [
+          "name:Chè Thái Liên"
+        ],
+        "tags": [
+          "local",
+          "casual"
+        ],
+        "distanceMeters": 850,
+        "osmTagsUsed": {
+          "addr:housenumber": "189",
+          "addr:street": "Đường Hoàng Diệu",
+          "amenity": "restaurant",
+          "name": "Chè Thái Liên"
+        }
+      },
+      {
+        "name": "Chè Xuân Trang",
+        "lat": 16.071271,
+        "lng": 108.220509,
+        "address": "31 Lê Duẩn, Đà Nẵng",
+        "addressSource": "osm-tags",
+        "fullStreetAddress": true,
+        "osmId": "node/6151202685",
+        "source": "osm",
+        "matchedBy": [
+          "name:Chè Xuân Trang"
+        ],
+        "tags": [
+          "local",
+          "casual"
+        ],
+        "distanceMeters": 432,
+        "osmTagsUsed": {
+          "addr:housenumber": "31",
+          "addr:street": "Lê Duẩn",
+          "amenity": "restaurant",
+          "name": "Chè Xuân Trang"
+        }
+      },
+      {
+        "name": "Chè Tâm Ý",
+        "lat": 16.066066,
+        "lng": 108.220117,
+        "address": "Đường Phan Châu Trinh, Phường Hải Châu, Đà Nẵng",
+        "addressSource": "nominatim",
+        "fullStreetAddress": false,
+        "osmId": "node/6357894213",
+        "source": "osm",
+        "matchedBy": [
+          "name:Chè Tâm Ý"
+        ],
+        "tags": [
+          "local",
+          "casual"
+        ],
+        "distanceMeters": 165,
+        "osmTagsUsed": {
+          "amenity": "restaurant",
+          "name": "Chè Tâm Ý"
+        }
+      },
+      {
+        "name": "Chè",
+        "lat": 16.067445,
+        "lng": 108.220433,
+        "address": "Đường Phạm Hồng Thái, Phường Hải Châu, Đà Nẵng",
+        "addressSource": "nominatim",
+        "fullStreetAddress": false,
+        "osmId": "node/6815512286",
+        "source": "osm",
+        "matchedBy": [
+          "name:Chè"
+        ],
+        "tags": [
+          "local",
+          "casual"
+        ],
+        "distanceMeters": 40,
+        "osmTagsUsed": {
+          "amenity": "restaurant",
+          "name:en": "Chè"
+        }
+      },
+      {
+        "name": "Chè Lien",
+        "lat": 16.054965,
+        "lng": 108.222297,
+        "address": "Đường 2 Tháng 9, Phường Hòa Cường, Đà Nẵng",
+        "addressSource": "nominatim",
+        "fullStreetAddress": false,
+        "osmId": "node/7600124088",
+        "source": "osm",
+        "matchedBy": [
+          "name:Chè Lien"
+        ],
+        "tags": [
+          "local",
+          "casual"
+        ],
+        "distanceMeters": 1392,
+        "osmTagsUsed": {
+          "amenity": "cafe",
+          "name:en": "Chè Lien"
+        }
+      },
+      {
+        "name": "Sinh Tố Chè Thái A.Bé",
+        "lat": 16.065214,
+        "lng": 108.220196,
+        "address": "101 Thái Phiên, Đà Nẵng",
+        "addressSource": "osm-tags",
+        "fullStreetAddress": true,
+        "osmId": "node/12603960658",
+        "source": "osm",
+        "matchedBy": [
+          "name:Sinh Tố Chè Thái A.Bé"
+        ],
+        "tags": [
+          "local",
+          "casual"
+        ],
+        "distanceMeters": 251,
+        "osmTagsUsed": {
+          "addr:housenumber": "101",
+          "addr:street": "Thái Phiên",
+          "amenity": "restaurant",
+          "cuisine": "juice;dessert",
+          "name": "Sinh Tố Chè Thái A.Bé"
+        }
+      }
+    ]
+  },
+  {
+    "id": "bo_ne",
+    "name": "Bò Né",
+    "price": "40k - 70k",
+    "candidates": [
+      {
+        "name": "Bò Né Quôc Minh",
+        "lat": 16.070516,
+        "lng": 108.22202,
+        "address": "28 Đường Phan Đình Phùng, Đà Nẵng",
+        "addressSource": "osm-tags",
+        "fullStreetAddress": true,
+        "osmId": "node/4755650721",
+        "source": "osm",
+        "matchedBy": [
+          "name:Bò Né Quôc Minh"
+        ],
+        "tags": [
+          "local",
+          "casual"
+        ],
+        "distanceMeters": 370,
+        "osmTagsUsed": {
+          "addr:housenumber": "28",
+          "addr:street": "Đường Phan Đình Phùng",
+          "amenity": "restaurant",
+          "cuisine": "vietnamese;steak",
+          "diet:vegetarian": "no",
+          "name": "Bò Né Quôc Minh"
+        }
+      },
+      {
+        "name": "Bò né",
+        "lat": 16.070122,
+        "lng": 108.22289,
+        "address": "Đường Yên Bái, Phường Hải Châu, Đà Nẵng",
+        "addressSource": "nominatim",
+        "fullStreetAddress": false,
+        "osmId": "node/5942230789",
+        "source": "osm",
+        "matchedBy": [
+          "name:Bò né"
+        ],
+        "tags": [
+          "local",
+          "casual"
+        ],
+        "distanceMeters": 376,
+        "osmTagsUsed": {
+          "amenity": "restaurant",
+          "name": "Bò né"
+        }
+      },
+      {
+        "name": "Bò Né 3 Ngon",
+        "lat": 16.054583,
+        "lng": 108.236696,
+        "address": "Đường Ngô Quyền, Phường An Hải, Đà Nẵng",
+        "addressSource": "nominatim",
+        "fullStreetAddress": false,
+        "osmId": "node/7298660639",
+        "source": "osm",
+        "matchedBy": [
+          "name:Bò Né 3 Ngon"
+        ],
+        "tags": [
+          "local",
+          "casual"
+        ],
+        "distanceMeters": 2217,
+        "osmTagsUsed": {
+          "amenity": "restaurant",
+          "name": "Bò Né 3 Ngon"
+        }
+      },
+      {
+        "name": "Quan Ngon Bo Ne",
+        "lat": 16.074205,
+        "lng": 108.214437,
+        "address": "Đường Đống Đa, Phường Hải Châu, Đà Nẵng",
+        "addressSource": "nominatim",
+        "fullStreetAddress": false,
+        "osmId": "node/9391370817",
+        "source": "osm",
+        "matchedBy": [
+          "name:Quan Ngon Bo Ne"
+        ],
+        "tags": [
+          "local",
+          "casual"
+        ],
+        "distanceMeters": 1017,
+        "osmTagsUsed": {
+          "amenity": "cafe",
+          "name": "Quan Ngon Bo Ne"
+        }
+      },
+      {
+        "name": "Bo Ne",
+        "lat": 16.068585,
+        "lng": 108.229419,
+        "address": "Đường Nguyễn Công Trứ, Phường An Hải, Đà Nẵng",
+        "addressSource": "nominatim",
+        "fullStreetAddress": false,
+        "osmId": "node/12592577201",
+        "source": "osm",
+        "matchedBy": [
+          "name:Bo Ne"
+        ],
+        "tags": [
+          "local",
+          "casual"
+        ],
+        "distanceMeters": 930,
+        "osmTagsUsed": {
+          "amenity": "cafe",
+          "name": "Bo Ne"
+        }
+      },
+      {
+        "name": "Bo Ne 3 Ngon",
+        "lat": 16.039861,
+        "lng": 108.247799,
+        "address": "15 Đường Trần Văn Thành, Ngũ Hành Sơn, Đà Nẵng",
+        "addressSource": "osm-tags",
+        "fullStreetAddress": true,
+        "openingHours": "Mo-Su 06:00-11:00",
+        "osmId": "node/13040636501",
+        "source": "osm",
+        "matchedBy": [
+          "name:Bo Ne 3 Ngon"
+        ],
+        "tags": [
+          "local",
+          "casual"
+        ],
+        "distanceMeters": 4207,
+        "osmTagsUsed": {
+          "addr:city": "Da Nang",
+          "addr:district": "Ngũ Hành Sơn",
+          "addr:housenumber": "15",
+          "addr:street": "Đường Trần Văn Thành",
+          "amenity": "restaurant",
+          "cuisine": "vietnamese",
+          "name": "Bo Ne 3 Ngon",
+          "opening_hours": "Mo-Su 06:00-11:00"
+        }
+      }
+    ]
+  },
+  {
+    "id": "banh_cuon",
+    "name": "Bánh Cuốn",
+    "price": "25k - 45k",
+    "candidates": [
+      {
+        "name": "Bánh cuốn",
+        "lat": 16.056045,
+        "lng": 108.240529,
+        "address": "Đường Nguyễn Duy Hiệu, Phường An Hải, Đà Nẵng",
+        "addressSource": "nominatim",
+        "fullStreetAddress": false,
+        "osmId": "node/11361296208",
+        "source": "osm",
+        "matchedBy": [
+          "name:Bánh cuốn"
+        ],
+        "tags": [
+          "local",
+          "casual"
+        ],
+        "distanceMeters": 2457,
+        "osmTagsUsed": {
+          "amenity": "restaurant",
+          "name": "Bánh cuốn"
+        }
+      },
+      {
+        "name": "Bánh cuốn Kim Cúc",
+        "lat": 16.066156,
+        "lng": 108.220928,
+        "address": "Đường Nguyễn Chí Thanh, Phường Hải Châu, Đà Nẵng",
+        "addressSource": "nominatim",
+        "fullStreetAddress": false,
+        "osmId": "node/12612220044",
+        "source": "osm",
+        "matchedBy": [
+          "name:Bánh cuốn Kim Cúc"
+        ],
+        "tags": [
+          "local",
+          "casual"
+        ],
+        "distanceMeters": 139,
+        "osmTagsUsed": {
+          "amenity": "restaurant",
+          "cuisine": "vietnamese",
+          "name": "Bánh cuốn Kim Cúc"
+        }
+      }
+    ]
+  },
+  {
+    "id": "hu_tieu",
+    "name": "Hủ Tiếu",
+    "price": "30k - 50k",
+    "candidates": [
+      {
+        "name": "Hu Tieu",
+        "lat": 16.050929,
+        "lng": 108.240337,
+        "address": "Đường Châu Thị Vĩnh Tế, Phường Ngũ Hành Sơn, Đà Nẵng",
+        "addressSource": "nominatim",
+        "fullStreetAddress": false,
+        "osmId": "node/10111472817",
+        "source": "osm",
+        "matchedBy": [
+          "name:Hu Tieu"
+        ],
+        "tags": [
+          "local",
+          "casual"
+        ],
+        "distanceMeters": 2777,
+        "osmTagsUsed": {
+          "amenity": "restaurant",
+          "name": "Hu Tieu"
+        }
+      },
+      {
+        "name": "Hủ Tiếu Mực",
+        "lat": 16.063872,
+        "lng": 108.222278,
+        "address": "Kiệt 15 Lê Hồng Phong, Phường Hải Châu, Đà Nẵng",
+        "addressSource": "nominatim",
+        "fullStreetAddress": false,
+        "osmId": "node/12418996101",
+        "source": "osm",
+        "matchedBy": [
+          "name:Hủ Tiếu Mực"
+        ],
+        "tags": [
+          "local",
+          "casual"
+        ],
+        "distanceMeters": 423,
+        "osmTagsUsed": {
+          "amenity": "restaurant",
+          "cuisine": "vietnamese",
+          "name": "Hủ Tiếu Mực"
+        }
+      },
+      {
+        "name": "Hủ Tiếu Kỳ Kỳ",
+        "lat": 16.062755,
+        "lng": 108.222419,
+        "address": "Đường Hoàng Văn Thụ, Phường Hải Châu, Đà Nẵng",
+        "addressSource": "nominatim",
+        "fullStreetAddress": false,
+        "osmId": "node/12422104201",
+        "source": "osm",
+        "matchedBy": [
+          "name:Hủ Tiếu Kỳ Kỳ"
+        ],
+        "tags": [
+          "local",
+          "casual"
+        ],
+        "distanceMeters": 545,
+        "osmTagsUsed": {
+          "amenity": "restaurant",
+          "name": "Hủ Tiếu Kỳ Kỳ"
+        }
+      },
+      {
+        "name": "Hu tieu",
+        "lat": 16.00037,
+        "lng": 108.1846,
+        "address": "Đường Số 3, Phường Cẩm Lệ, Đà Nẵng",
+        "addressSource": "nominatim",
+        "fullStreetAddress": false,
+        "osmId": "node/13901304302",
+        "source": "osm",
+        "matchedBy": [
+          "name:Hu tieu"
+        ],
+        "tags": [
+          "local",
+          "casual"
+        ],
+        "distanceMeters": 8398,
+        "osmTagsUsed": {
+          "amenity": "restaurant",
+          "name": "Hu tieu"
+        }
+      },
+      {
+        "name": "Hủ Tiếu A Tâm",
+        "lat": 16.056196,
+        "lng": 108.240497,
+        "address": "73 Đường Nguyễn Duy Hiệu, Đà Nẵng",
+        "addressSource": "osm-tags",
+        "fullStreetAddress": true,
+        "openingHours": "Mo-Su 16:00-01:00",
+        "osmId": "node/14373676601",
+        "source": "osm",
+        "matchedBy": [
+          "name:Hủ Tiếu A Tâm"
+        ],
+        "tags": [
+          "local",
+          "casual",
+          "lively"
+        ],
+        "distanceMeters": 2446,
+        "osmTagsUsed": {
+          "addr:housenumber": "73",
+          "addr:postcode": "550000",
+          "addr:street": "Đường Nguyễn Duy Hiệu",
+          "amenity": "restaurant",
+          "cuisine": "noodle;vietnamese",
+          "name": "Hủ Tiếu A Tâm",
+          "name:vi": "Hủ Tiếu A Tâm",
+          "opening_hours": "Mo-Su 16:00-01:00",
+          "outdoor_seating": "yes"
+        }
+      }
+    ]
+  },
+  {
+    "id": "chao",
+    "name": "Cháo",
+    "price": "20k - 40k",
+    "candidates": [
+      {
+        "name": "Cháo ếch Singapore NG",
+        "lat": 16.057545,
+        "lng": 108.218152,
+        "address": "137 Đường Huỳnh Thúc Kháng, Quận Hải Châu, Đà Nẵng",
+        "addressSource": "osm-tags",
+        "fullStreetAddress": true,
+        "openingHours": "24/7",
+        "osmId": "node/8552881467",
+        "source": "osm",
+        "matchedBy": [
+          "name:Cháo ếch Singapore NG"
+        ],
+        "tags": [
+          "quick",
+          "local",
+          "casual"
+        ],
+        "distanceMeters": 1132,
+        "osmTagsUsed": {
+          "addr:city": "Thành phố Đà Nẵng",
+          "addr:district": "Quận Hải Châu",
+          "addr:housenumber": "137",
+          "addr:postcode": "550000",
+          "addr:province": "Đà Nẵng",
+          "addr:street": "Đường Huỳnh Thúc Kháng",
+          "addr:subdistrict": "Bình Hiên",
+          "amenity": "fast_food",
+          "cuisine": "asian",
+          "name": "Cháo ếch Singapore NG",
+          "opening_hours": "24/7"
+        }
+      },
+      {
+        "name": "Bún Bò, Bò Kho, Mỳ, Cháo Bò, Ốp La, Bánh My",
+        "lat": 16.05625,
+        "lng": 108.245177,
+        "address": "Kiệt 227 Đường Nguyễn Văn Thoại, Phường An Hải, Đà Nẵng",
+        "addressSource": "nominatim",
+        "fullStreetAddress": false,
+        "osmId": "node/11668818569",
+        "source": "osm",
+        "matchedBy": [
+          "name:Bún Bò, Bò Kho, Mỳ, Cháo Bò, Ốp La, Bánh My"
+        ],
+        "tags": [
+          "local",
+          "casual"
+        ],
+        "distanceMeters": 2885,
+        "osmTagsUsed": {
+          "amenity": "restaurant",
+          "name": "Bún Bò, Bò Kho, Mỳ, Cháo Bò, Ốp La, Bánh My",
+          "name:en": "Local Food"
+        }
+      },
+      {
+        "name": "Quán ăn Cháo - Xôi A Tiều",
+        "lat": 16.076048,
+        "lng": 108.218195,
+        "address": "37 Đường Ba Đình, Hải Châu, Đà Nẵng",
+        "addressSource": "osm-tags",
+        "fullStreetAddress": true,
+        "osmId": "node/12314059213",
+        "source": "osm",
+        "matchedBy": [
+          "name:Quán ăn Cháo - Xôi A Tiều"
+        ],
+        "tags": [
+          "local",
+          "casual"
+        ],
+        "distanceMeters": 1001,
+        "osmTagsUsed": {
+          "addr:city": "Đà Nẵng",
+          "addr:district": "Hải Châu",
+          "addr:housenumber": "37",
+          "addr:postcode": "551300",
+          "addr:province": "Đà Nẵng",
+          "addr:street": "Đường Ba Đình",
+          "addr:subdistrict": "Thạch Thang",
+          "amenity": "restaurant",
+          "cuisine": "regional;vietnamese",
+          "diet:meat": "yes",
+          "name": "Quán ăn Cháo - Xôi A Tiều"
+        }
+      },
+      {
+        "name": "Quán cháo vịt cô chủ nhỏ",
+        "lat": 16.04617,
+        "lng": 108.245475,
+        "address": "Đường Phan Tứ, Phường Ngũ Hành Sơn, Đà Nẵng",
+        "addressSource": "nominatim",
+        "fullStreetAddress": false,
+        "osmId": "node/12372805702",
+        "source": "osm",
+        "matchedBy": [
+          "name:Quán cháo vịt cô chủ nhỏ"
+        ],
+        "tags": [
+          "quick",
+          "local",
+          "casual"
+        ],
+        "distanceMeters": 3539,
+        "osmTagsUsed": {
+          "amenity": "fast_food",
+          "cuisine": "chicken;deli;local;regional;vietnamese",
+          "name": "Quán cháo vịt cô chủ nhỏ"
+        }
+      },
+      {
+        "name": "Frog porridge Moppi do",
+        "lat": 16.065207,
+        "lng": 108.220115,
+        "address": "Đường Thái Phiên, Phường Hải Châu, Đà Nẵng",
+        "addressSource": "nominatim",
+        "fullStreetAddress": false,
+        "openingHours": "Mo-Su 12:00-22:00",
+        "osmId": "node/12615820501",
+        "source": "osm",
+        "matchedBy": [
+          "name:Frog porridge Moppi do"
+        ],
+        "tags": [
+          "local",
+          "casual"
+        ],
+        "distanceMeters": 255,
+        "osmTagsUsed": {
+          "amenity": "restaurant",
+          "cuisine": "local;regional;vietnamese",
+          "name": "Frog porridge Moppi do",
+          "opening_hours": "Mo-Su 12:00-22:00"
+        }
+      }
+    ]
+  },
+  {
+    "id": "bun_rieu",
+    "name": "Bún Riêu",
+    "price": "30k - 50k",
+    "candidates": [
+      {
+        "name": "Bun Dau and Bun Rieu Restaurant",
+        "lat": 16.062979,
+        "lng": 108.184453,
+        "address": "Đường Huỳnh Ngọc Huệ, Phường Thanh Khê, Đà Nẵng",
+        "addressSource": "nominatim",
+        "fullStreetAddress": false,
+        "osmId": "node/7511010385",
+        "source": "osm",
+        "matchedBy": [
+          "name:Bun Dau and Bun Rieu Restaurant"
+        ],
+        "tags": [
+          "local",
+          "casual"
+        ],
+        "distanceMeters": 3915,
+        "osmTagsUsed": {
+          "amenity": "restaurant",
+          "name:en": "Bun Dau and Bun Rieu Restaurant"
+        }
+      }
+    ]
+  },
+  {
+    "id": "goi_cuon",
+    "name": "Gỏi Cuốn",
+    "price": "30k - 60k",
+    "candidates": []
+  },
+  {
+    "id": "mon_chay",
+    "name": "Món Chay",
+    "price": "25k - 50k",
+    "candidates": [
+      {
+        "name": "Nhà Hàng Chay & Cà Phê Thúp An",
+        "lat": 16.073852,
+        "lng": 108.203251,
+        "address": "Đường Tôn Thất Đạm, Phường Thanh Khê, Đà Nẵng",
+        "addressSource": "nominatim",
+        "fullStreetAddress": false,
+        "osmId": "node/729406420",
+        "source": "osm",
+        "matchedBy": [
+          "name:Nhà Hàng Chay & Cà Phê Thúp An"
+        ],
+        "tags": [
+          "local",
+          "casual"
+        ],
+        "distanceMeters": 2008,
+        "osmTagsUsed": {
+          "amenity": "restaurant",
+          "name": "Nhà Hàng Chay & Cà Phê Thúp An"
+        }
+      },
+      {
+        "name": "Nhà hàng chay",
+        "lat": 16.070734,
+        "lng": 108.21509,
+        "address": "Kiệt 144 Hải Phòng, Phường Hải Châu, Đà Nẵng",
+        "addressSource": "nominatim",
+        "fullStreetAddress": false,
+        "osmId": "node/3850502770",
+        "source": "osm",
+        "matchedBy": [
+          "name:Nhà hàng chay"
+        ],
+        "tags": [
+          "local",
+          "casual"
+        ],
+        "distanceMeters": 714,
+        "osmTagsUsed": {
+          "amenity": "restaurant",
+          "diet:vegetarian": "yes",
+          "name": "Nhà hàng chay"
+        }
+      },
+      {
+        "name": "Quán Chay Vegetarian Restaurant Ngọc Chi",
+        "lat": 16.065051,
+        "lng": 108.22271,
+        "address": "32 Thái Phiên, Đà Nẵng",
+        "addressSource": "osm-tags",
+        "fullStreetAddress": true,
+        "openingHours": "Mo-Su 06:00-22:00",
+        "osmId": "node/4522677590",
+        "source": "osm",
+        "matchedBy": [
+          "name:Quán Chay Vegetarian Restaurant Ngọc Chi",
+          "name:Quang chay vegetarians ngoc chi"
+        ],
+        "tags": [
+          "local",
+          "casual"
+        ],
+        "distanceMeters": 331,
+        "osmTagsUsed": {
+          "addr:housenumber": "32",
+          "addr:street": "Thái Phiên",
+          "amenity": "restaurant",
+          "cuisine": "local;diner;regional;vietnamese",
+          "description": "vegetarian restaurant",
+          "diet:vegan": "yes",
+          "diet:vegetarian": "only",
+          "name": "Quán Chay Vegetarian Restaurant Ngọc Chi",
+          "name:en": "Quang chay vegetarians ngoc chi",
+          "opening_hours": "Mo-Su 06:00-22:00"
+        }
+      },
+      {
+        "name": "Quán Chay XUÂN",
+        "lat": 16.071646,
+        "lng": 108.186169,
+        "address": "631 Đường Trần Cao Vân, Đà Nẵng",
+        "addressSource": "osm-tags",
+        "fullStreetAddress": true,
+        "osmId": "node/4900701521",
+        "source": "osm",
+        "matchedBy": [
+          "name:Quán Chay XUÂN"
+        ],
+        "tags": [
+          "local",
+          "casual"
+        ],
+        "distanceMeters": 3730,
+        "osmTagsUsed": {
+          "addr:housenumber": "631",
+          "addr:postcode": "550000",
+          "addr:street": "Đường Trần Cao Vân",
+          "amenity": "restaurant",
+          "diet:vegetarian": "yes",
+          "name": "Quán Chay XUÂN"
+        }
+      },
+      {
+        "name": "Bahn My Chay",
+        "lat": 16.058613,
+        "lng": 108.211238,
+        "address": "Đường Lê Đình Lý, Phường Thanh Khê, Đà Nẵng",
+        "addressSource": "nominatim",
+        "fullStreetAddress": false,
+        "osmId": "node/5083724023",
+        "source": "osm",
+        "matchedBy": [
+          "name:Bahn My Chay"
+        ],
+        "tags": [
+          "quick",
+          "local",
+          "casual"
+        ],
+        "distanceMeters": 1414,
+        "osmTagsUsed": {
+          "amenity": "fast_food",
+          "name": "Bahn My Chay",
+          "name:en": "Vegetarian Bahn My",
+          "name:vi": "Bahn My Chay"
+        }
+      },
+      {
+        "name": "Chay 99 vegetarian",
+        "lat": 16.067906,
+        "lng": 108.210084,
+        "address": "Đường Hoàng Hoa Thám, Phường Thanh Khê, Đà Nẵng",
+        "addressSource": "nominatim",
+        "fullStreetAddress": false,
+        "osmId": "node/5336675921",
+        "source": "osm",
+        "matchedBy": [
+          "name:Chay 99 vegetarian"
+        ],
+        "tags": [
+          "local",
+          "casual"
+        ],
+        "distanceMeters": 1146,
+        "osmTagsUsed": {
+          "amenity": "restaurant",
+          "diet:vegetarian": "only",
+          "name": "Chay 99 vegetarian"
+        }
+      },
+      {
+        "name": "Am Thuc Chay Da Nang",
+        "lat": 16.065144,
+        "lng": 108.221835,
+        "address": "Đường Thái Phiên, Phường Hải Châu, Đà Nẵng",
+        "addressSource": "nominatim",
+        "fullStreetAddress": false,
+        "openingHours": "Mo-Su 06:00-21:00",
+        "osmId": "node/5397903222",
+        "source": "osm",
+        "matchedBy": [
+          "name:Am Thuc Chay Da Nang"
+        ],
+        "tags": [
+          "local",
+          "casual"
+        ],
+        "distanceMeters": 274,
+        "osmTagsUsed": {
+          "amenity": "restaurant",
+          "diet:vegan": "yes",
+          "name": "Am Thuc Chay Da Nang",
+          "opening_hours": "Mo-Su 06:00-21:00"
+        }
+      },
+      {
+        "name": "Minh Quang",
+        "lat": 16.051286,
+        "lng": 108.237722,
+        "address": "Ngũ Hành Sơn, Phường Ngũ Hành Sơn, Đà Nẵng",
+        "addressSource": "nominatim",
+        "fullStreetAddress": false,
+        "openingHours": "Mo-Su 06:00-20:00",
+        "osmId": "node/5487860421",
+        "source": "osm",
+        "matchedBy": [
+          "name:Quán Chay Minh Quang 8000 đ"
+        ],
+        "tags": [
+          "local",
+          "casual"
+        ],
+        "distanceMeters": 2546,
+        "osmTagsUsed": {
+          "amenity": "restaurant",
+          "name": "Minh Quang",
+          "name:en": "Vegetarian Vietnamese Restaurant",
+          "name:vi": "Quán Chay Minh Quang 8000 đ",
+          "opening_hours": "Mo-Su 06:00-20:00"
+        }
+      },
+      {
+        "name": "Đà Nẵng cơm chay",
+        "lat": 16.078461,
+        "lng": 108.219203,
+        "address": "87/16 Nguyễn Du, Đà Nẵng",
+        "addressSource": "osm-tags",
+        "fullStreetAddress": true,
+        "osmId": "node/5582157521",
+        "source": "osm",
+        "matchedBy": [
+          "name:Đà Nẵng cơm chay",
+          "name:Da Nang Com Chay"
+        ],
+        "tags": [
+          "local",
+          "casual"
+        ],
+        "distanceMeters": 1242,
+        "osmTagsUsed": {
+          "addr:housenumber": "87/16",
+          "addr:street": "Nguyễn Du",
+          "amenity": "restaurant",
+          "cuisine": "vietnamese",
+          "diet:vegetarian": "yes",
+          "name": "Đà Nẵng cơm chay",
+          "name:en": "Da Nang Com Chay"
+        }
+      },
+      {
+        "name": "Qquán Chay Ďiêu Hoa",
+        "lat": 16.078459,
+        "lng": 108.219094,
+        "address": "87/4 Nguyễn Du, Đà Nẵng",
+        "addressSource": "osm-tags",
+        "fullStreetAddress": true,
+        "osmId": "node/5791814653",
+        "source": "osm",
+        "matchedBy": [
+          "name:Qquán Chay Ďiêu Hoa"
+        ],
+        "tags": [
+          "local",
+          "casual"
+        ],
+        "distanceMeters": 1243,
+        "osmTagsUsed": {
+          "addr:housenumber": "87/4",
+          "addr:street": "Nguyễn Du",
+          "amenity": "restaurant",
+          "cuisine": "vietnamese",
+          "diet:vegan": "yes",
+          "name": "Qquán Chay Ďiêu Hoa"
+        }
+      },
+      {
+        "name": "Nhà hàng Chay",
+        "lat": 16.062956,
+        "lng": 108.219501,
+        "address": "87 Đường Hoàng Văn Thụ, Đà Nẵng",
+        "addressSource": "osm-tags",
+        "fullStreetAddress": true,
+        "openingHours": "Mo-Su 08:00-22:00",
+        "osmId": "node/5796473953",
+        "source": "osm",
+        "matchedBy": [
+          "name:Nhà hàng Chay"
+        ],
+        "tags": [
+          "local",
+          "casual"
+        ],
+        "distanceMeters": 513,
+        "osmTagsUsed": {
+          "addr:housenumber": "87",
+          "addr:street": "Đường Hoàng Văn Thụ",
+          "amenity": "restaurant",
+          "cuisine": "thai;vietnamese",
+          "diet:vegan": "yes",
+          "name": "Nhà hàng Chay",
+          "name:en": "Revolution Of Mushroom",
+          "opening_hours": "Mo-Su 08:00-22:00"
+        }
+      },
+      {
+        "name": "Ða Năng Com Chay 2",
+        "lat": 16.070758,
+        "lng": 108.232954,
+        "address": "329 Dương Đình Nghệ, Đà Nẵng",
+        "addressSource": "osm-tags",
+        "fullStreetAddress": true,
+        "openingHours": "Mo-Su 07:00-22:00",
+        "osmId": "node/5804107053",
+        "source": "osm",
+        "matchedBy": [
+          "name:Ða Năng Com Chay 2",
+          "name:Ða Năng Cơm Chay 2"
+        ],
+        "tags": [
+          "local",
+          "casual"
+        ],
+        "distanceMeters": 1351,
+        "osmTagsUsed": {
+          "addr:housenumber": "329",
+          "addr:street": "Dương Đình Nghệ",
+          "amenity": "restaurant",
+          "cuisine": "tea;pizza;pasta;thai;vietnamese;coffee_shop",
+          "diet:vegan": "only",
+          "name": "Ða Năng Com Chay 2",
+          "name:en": "Vegan Restaurant",
+          "name:vi": "Ða Năng Cơm Chay 2",
+          "opening_hours": "Mo-Su 07:00-22:00"
+        }
+      },
+      {
+        "name": "Quán Chay Hang Ngay",
+        "lat": 16.056622,
+        "lng": 108.177462,
+        "address": "55 Đường Yên Thế, Phường An Khê, Đà Nẵng",
+        "addressSource": "nominatim",
+        "fullStreetAddress": true,
+        "openingHours": "24/7",
+        "osmId": "node/5864570785",
+        "source": "osm",
+        "matchedBy": [
+          "name:Quán Chay Hang Ngay",
+          "name:Vegetarian Restaurant Quán Chay"
+        ],
+        "tags": [
+          "local",
+          "casual"
+        ],
+        "distanceMeters": 4783,
+        "osmTagsUsed": {
+          "amenity": "restaurant",
+          "cuisine": "vietnamese",
+          "diet:vegan": "yes",
+          "diet:vegetarian": "only",
+          "name": "Quán Chay Hang Ngay",
+          "name:en": "Vegetarian Restaurant Quán Chay",
+          "opening_hours": "24/7"
+        }
+      },
+      {
+        "name": "Quán chay Thúy, 122",
+        "lat": 16.063976,
+        "lng": 108.218446,
+        "address": "Đường Hoàng Diệu, Phường Hải Châu, Đà Nẵng",
+        "addressSource": "nominatim",
+        "fullStreetAddress": false,
+        "osmId": "node/5947469389",
+        "source": "osm",
+        "matchedBy": [
+          "name:Quán chay Thúy, 122"
+        ],
+        "tags": [
+          "local",
+          "casual"
+        ],
+        "distanceMeters": 456,
+        "osmTagsUsed": {
+          "amenity": "restaurant",
+          "name": "Quán chay Thúy, 122"
+        }
+      },
+      {
+        "name": "Nhà Hàng Chay Hoa Sen - Vegetarian Restaurant",
+        "lat": 16.060939,
+        "lng": 108.209935,
+        "address": "30/1 Đặng Thai Mai, Đà Nẵng",
+        "addressSource": "osm-tags",
+        "fullStreetAddress": true,
+        "openingHours": "Mo-Su 09:00-20:00",
+        "osmId": "node/5978084714",
+        "source": "osm",
+        "matchedBy": [
+          "name:Nhà Hàng Chay Hoa Sen - Vegetarian Restaurant"
+        ],
+        "tags": [
+          "local",
+          "casual"
+        ],
+        "distanceMeters": 1365,
+        "osmTagsUsed": {
+          "addr:housenumber": "30/1",
+          "addr:street": "Đặng Thai Mai",
+          "amenity": "restaurant",
+          "description": "vegetarian food",
+          "diet:vegetarian": "only",
+          "name": "Nhà Hàng Chay Hoa Sen - Vegetarian Restaurant",
+          "opening_hours": "Mo-Su 09:00-20:00"
+        }
+      },
+      {
+        "name": "Quán Chay Thanh Tâm",
+        "lat": 16.071061,
+        "lng": 108.216983,
+        "address": "7 Ngô Gia Tự, Đà Nẵng",
+        "addressSource": "osm-tags",
+        "fullStreetAddress": true,
+        "osmId": "node/6429921485",
+        "source": "osm",
+        "matchedBy": [
+          "name:Quán Chay Thanh Tâm"
+        ],
+        "tags": [
+          "local",
+          "casual"
+        ],
+        "distanceMeters": 576,
+        "osmTagsUsed": {
+          "addr:housenumber": "7",
+          "addr:street": "Ngô Gia Tự",
+          "amenity": "restaurant",
+          "cuisine": "vietnamese",
+          "diet:vegan": "yes",
+          "diet:vegetarian": "only",
+          "name": "Quán Chay Thanh Tâm"
+        }
+      },
+      {
+        "name": "Thung Mai Quan Chay",
+        "lat": 16.068513,
+        "lng": 108.232749,
+        "address": "Đường An Nhơn 3, Phường An Hải, Đà Nẵng",
+        "addressSource": "nominatim",
+        "fullStreetAddress": false,
+        "osmId": "node/6259384087",
+        "source": "osm",
+        "matchedBy": [
+          "name:Thung Mai Quan Chay"
+        ],
+        "tags": [
+          "local",
+          "casual"
+        ],
+        "distanceMeters": 1283,
+        "osmTagsUsed": {
+          "amenity": "restaurant",
+          "name": "Thung Mai Quan Chay"
+        }
+      },
+      {
+        "name": "Quán chay Tỉnh Quán",
+        "lat": 16.100667,
+        "lng": 108.254135,
+        "address": "11 Đường Trần Nhật Duật, Đà Nẵng",
+        "addressSource": "osm-tags",
+        "fullStreetAddress": true,
+        "osmId": "node/10777150405",
+        "source": "osm",
+        "matchedBy": [
+          "name:Quán chay Tỉnh Quán"
+        ],
+        "tags": [
+          "local",
+          "casual"
+        ],
+        "distanceMeters": 5135,
+        "osmTagsUsed": {
+          "addr:housenumber": "11",
+          "addr:street": "Đường Trần Nhật Duật",
+          "amenity": "restaurant",
+          "name": "Quán chay Tỉnh Quán",
+          "name:en": "Vegan Restaurant"
+        }
+      },
+      {
+        "name": "Pho But Vegan Quan Chay",
+        "lat": 16.056678,
+        "lng": 108.241286,
+        "address": "74 Đường Thủ Khoa Huân, Phường An Hải, Đà Nẵng",
+        "addressSource": "nominatim",
+        "fullStreetAddress": true,
+        "osmId": "node/11361247920",
+        "source": "osm",
+        "matchedBy": [
+          "name:Pho But Vegan Quan Chay"
+        ],
+        "tags": [
+          "local",
+          "casual"
+        ],
+        "distanceMeters": 2493,
+        "osmTagsUsed": {
+          "addr:housenumber": "74",
+          "amenity": "restaurant",
+          "name:en": "Pho But Vegan Quan Chay"
+        }
+      },
+      {
+        "name": "Chay Au Lac vegetarian",
+        "lat": 16.077981,
+        "lng": 108.218442,
+        "address": "Kiệt 113 Nguyễn Du, Phường Hải Châu, Đà Nẵng",
+        "addressSource": "nominatim",
+        "fullStreetAddress": false,
+        "osmId": "node/12649549801",
+        "source": "osm",
+        "matchedBy": [
+          "name:Chay Au Lac vegetarian"
+        ],
+        "tags": [
+          "local",
+          "casual"
+        ],
+        "distanceMeters": 1203,
+        "osmTagsUsed": {
+          "amenity": "restaurant",
+          "name": "Chay Au Lac vegetarian"
+        }
+      },
+      {
+        "name": "Vê dây ân chay",
+        "lat": 16.057177,
+        "lng": 108.21524,
+        "address": "Kiệt 338 Hoàng Diệu, Phường Hải Châu, Đà Nẵng",
+        "addressSource": "nominatim",
+        "fullStreetAddress": false,
+        "openingHours": "Mo-Su 10:30-14:00, 16:30-20:30",
+        "osmId": "node/12690043401",
+        "source": "osm",
+        "matchedBy": [
+          "name:Vê dây ân chay"
+        ],
+        "tags": [
+          "local",
+          "casual"
+        ],
+        "distanceMeters": 1283,
+        "osmTagsUsed": {
+          "amenity": "restaurant",
+          "cuisine": "vietnamese",
+          "diet:vegan": "yes",
+          "diet:vegetarian": "yes",
+          "name": "Vê dây ân chay",
+          "name:en": "On Vegan",
+          "opening_hours": "Mo-Su 10:30-14:00, 16:30-20:30"
+        }
+      },
+      {
+        "name": "Quan Chay Bo De",
+        "lat": 16.062149,
+        "lng": 108.216121,
+        "address": "Đường Ông Ích Khiêm, Phường Hải Châu, Đà Nẵng",
+        "addressSource": "nominatim",
+        "fullStreetAddress": false,
+        "osmId": "node/12701797001",
+        "source": "osm",
+        "matchedBy": [
+          "name:Quan Chay Bo De"
+        ],
+        "tags": [
+          "local",
+          "casual"
+        ],
+        "distanceMeters": 769,
+        "osmTagsUsed": {
+          "amenity": "cafe",
+          "diet:vegetarian": "yes",
+          "name": "Quan Chay Bo De"
+        }
+      },
+      {
+        "name": "Quán Chay Chay Corner",
+        "lat": 16.057475,
+        "lng": 108.236779,
+        "address": "Đường Lê Hữu Trác, Phường An Hải, Đà Nẵng",
+        "addressSource": "nominatim",
+        "fullStreetAddress": false,
+        "osmId": "node/12905689342",
+        "source": "osm",
+        "matchedBy": [
+          "name:Quán Chay Chay Corner"
+        ],
+        "tags": [
+          "local",
+          "casual"
+        ],
+        "distanceMeters": 2033,
+        "osmTagsUsed": {
+          "amenity": "restaurant",
+          "cuisine": "vietnamese",
+          "diet:gluten_free": "yes",
+          "diet:vegan": "yes",
+          "diet:vegetarian": "only",
+          "name": "Quán Chay Chay Corner",
+          "outdoor_seating": "no"
+        }
+      },
+      {
+        "name": "Sangha Chay",
+        "lat": 16.063062,
+        "lng": 108.220118,
+        "address": "Đường Hoàng Văn Thụ, Phường Hải Châu, Đà Nẵng",
+        "addressSource": "nominatim",
+        "fullStreetAddress": false,
+        "osmId": "node/12909458932",
+        "source": "osm",
+        "matchedBy": [
+          "name:Sangha Chay"
+        ],
+        "tags": [
+          "local",
+          "casual"
+        ],
+        "distanceMeters": 488,
+        "osmTagsUsed": {
+          "amenity": "restaurant",
+          "cuisine": "vietnamese",
+          "diet:gluten_free": "yes",
+          "diet:vegan": "yes",
+          "diet:vegetarian": "only",
+          "name": "Sangha Chay",
+          "outdoor_seating": "no"
+        }
+      },
+      {
+        "name": "Shala Nhà Chay",
+        "lat": 16.078232,
+        "lng": 108.219128,
+        "address": "Đường Nguyễn Du, Phường Hải Châu, Đà Nẵng",
+        "addressSource": "nominatim",
+        "fullStreetAddress": false,
+        "openingHours": "Mo-Su 10:00-20:30",
+        "osmId": "node/12912346694",
+        "source": "osm",
+        "matchedBy": [
+          "name:Shala Nhà Chay"
+        ],
+        "tags": [
+          "local",
+          "casual"
+        ],
+        "distanceMeters": 1218,
+        "osmTagsUsed": {
+          "amenity": "restaurant",
+          "cuisine": "vietnamese",
+          "diet:gluten_free": "yes",
+          "diet:vegan": "only",
+          "diet:vegetarian": "only",
+          "name": "Shala Nhà Chay",
+          "opening_hours": "Mo-Su 10:00-20:30",
+          "outdoor_seating": "patio"
+        }
+      },
+      {
+        "name": "Ẩm Thực Chay Bảo Long",
+        "lat": 16.067625,
+        "lng": 108.2015,
+        "address": "Đường Lê Độ, Phường Thanh Khê, Đà Nẵng",
+        "addressSource": "nominatim",
+        "fullStreetAddress": false,
+        "osmId": "node/13153027101",
+        "source": "osm",
+        "matchedBy": [
+          "name:Ẩm Thực Chay Bảo Long"
+        ],
+        "tags": [
+          "local",
+          "casual"
+        ],
+        "distanceMeters": 2062,
+        "osmTagsUsed": {
+          "amenity": "cafe",
+          "cuisine": "vietnamese",
+          "diet:vegan": "yes",
+          "diet:vegetarian": "yes",
+          "name": "Ẩm Thực Chay Bảo Long"
+        }
+      },
+      {
+        "name": "Nhà Hàng Chay Ngọc Chi",
+        "lat": 16.061899,
+        "lng": 108.217501,
+        "address": "202 Đường Hoàng Diệu, Đà Nẵng",
+        "addressSource": "osm-tags",
+        "fullStreetAddress": true,
+        "openingHours": "09:00-21:00",
+        "osmId": "node/13288511161",
+        "source": "osm",
+        "matchedBy": [
+          "name:Nhà Hàng Chay Ngọc Chi"
+        ],
+        "tags": [
+          "local",
+          "casual"
+        ],
+        "distanceMeters": 706,
+        "osmTagsUsed": {
+          "addr:housenumber": "202",
+          "addr:street": "Đường Hoàng Diệu",
+          "amenity": "restaurant",
+          "cuisine": "regional",
+          "diet:vegetarian": "yes",
+          "name": "Nhà Hàng Chay Ngọc Chi",
+          "name:en": "Ngọc Chi Vegetarian Restaurant",
+          "opening_hours": "09:00-21:00"
+        }
+      },
+      {
+        "name": "Quan Chay Thu",
+        "lat": 16.056289,
+        "lng": 108.237573,
+        "address": "123 Đường Phạm Cự Lượng, Đà Nẵng",
+        "addressSource": "osm-tags",
+        "fullStreetAddress": true,
+        "osmId": "node/13362942201",
+        "source": "osm",
+        "matchedBy": [
+          "name:Quan Chay Thu"
+        ],
+        "tags": [
+          "local",
+          "casual"
+        ],
+        "distanceMeters": 2177,
+        "osmTagsUsed": {
+          "addr:housenumber": "123",
+          "addr:street": "Đường Phạm Cự Lượng",
+          "amenity": "restaurant",
+          "cuisine": "vietnamese",
+          "diet:vegetarian": "yes",
+          "name": "Quan Chay Thu"
+        }
+      },
+      {
+        "name": "Quan Chay xinh",
+        "lat": 16.048032,
+        "lng": 108.244709,
+        "address": "30 Đường An Thượng 8, Đà Nẵng",
+        "addressSource": "osm-tags",
+        "fullStreetAddress": true,
+        "osmId": "node/13362942301",
+        "source": "osm",
+        "matchedBy": [
+          "name:Quan Chay xinh"
+        ],
+        "tags": [
+          "local",
+          "casual"
+        ],
+        "distanceMeters": 3341,
+        "osmTagsUsed": {
+          "addr:housenumber": "30",
+          "addr:street": "Đường An Thượng 8",
+          "amenity": "restaurant",
+          "cuisine": "vietnamese",
+          "diet:vegetarian": "yes",
+          "name": "Quan Chay xinh"
+        }
+      },
+      {
+        "name": "Quán Chay Hà",
+        "lat": 16.066644,
+        "lng": 108.217516,
+        "address": "16 Đường Đoàn Thị Điểm, Đà Nẵng",
+        "addressSource": "osm-tags",
+        "fullStreetAddress": true,
+        "openingHours": "Mo-Su 07:00-18:00",
+        "osmId": "node/13417588901",
+        "source": "osm",
+        "matchedBy": [
+          "name:Quán Chay Hà"
+        ],
+        "tags": [
+          "local",
+          "casual"
+        ],
+        "distanceMeters": 361,
+        "osmTagsUsed": {
+          "addr:housenumber": "16",
+          "addr:street": "Đường Đoàn Thị Điểm",
+          "amenity": "restaurant",
+          "cuisine": "local;vietnamese",
+          "diet:vegan": "yes",
+          "diet:vegetarian": "yes",
+          "name": "Quán Chay Hà",
+          "opening_hours": "Mo-Su 07:00-18:00"
+        }
+      },
+      {
+        "name": "Tue Tam Quan Chay",
+        "lat": 16.066438,
+        "lng": 108.241169,
+        "address": "58 Đường Lý Văn Tố, Đà Nẵng",
+        "addressSource": "osm-tags",
+        "fullStreetAddress": true,
+        "openingHours": "Mo-Su 06:00-12:00",
+        "osmId": "node/13423167702",
+        "source": "osm",
+        "matchedBy": [
+          "name:Tue Tam Quan Chay"
+        ],
+        "tags": [
+          "local",
+          "casual"
+        ],
+        "distanceMeters": 2179,
+        "osmTagsUsed": {
+          "addr:housenumber": "58",
+          "addr:street": "Đường Lý Văn Tố",
+          "amenity": "restaurant",
+          "cuisine": "vietnamese",
+          "diet:vegan": "yes",
+          "diet:vegetarian": "yes",
+          "name": "Tue Tam Quan Chay",
+          "name:en": "Tue Tam Vegetarian Restaurant",
+          "opening_hours": "Mo-Su 06:00-12:00"
+        }
+      },
+      {
+        "name": "Ẩm Thực Chay",
+        "lat": 16.074724,
+        "lng": 108.212649,
+        "address": "Đường Ông Ích Khiêm, Phường Hải Châu, Đà Nẵng",
+        "addressSource": "nominatim",
+        "fullStreetAddress": false,
+        "osmId": "node/13508339002",
+        "source": "osm",
+        "matchedBy": [
+          "name:Ẩm Thực Chay"
+        ],
+        "tags": [
+          "local",
+          "casual"
+        ],
+        "distanceMeters": 1192,
+        "osmTagsUsed": {
+          "amenity": "restaurant",
+          "diet:vegan": "yes",
+          "name": "Ẩm Thực Chay"
+        }
+      },
+      {
+        "name": "Chay Tâm Phúc",
+        "lat": 16.074137,
+        "lng": 108.21648,
+        "address": "Đường Quang Trung, Phường Hải Châu, Đà Nẵng",
+        "addressSource": "nominatim",
+        "fullStreetAddress": false,
+        "osmId": "node/13511421001",
+        "source": "osm",
+        "matchedBy": [
+          "name:Chay Tâm Phúc"
+        ],
+        "tags": [
+          "local",
+          "casual"
+        ],
+        "distanceMeters": 880,
+        "osmTagsUsed": {
+          "amenity": "restaurant",
+          "cuisine": "vietnamese",
+          "diet:vegan": "yes",
+          "diet:vegetarian": "yes",
+          "name": "Chay Tâm Phúc"
+        }
+      },
+      {
+        "name": "Ẩm Thực Chay HẠNH THIỆN - Quán Chay - Vegan Restaurant",
+        "lat": 16.10141,
+        "lng": 108.255077,
+        "address": "Đường Trần Nhật Duật, Phường Sơn Trà, Đà Nẵng",
+        "addressSource": "nominatim",
+        "fullStreetAddress": false,
+        "osmId": "node/13575417501",
+        "source": "osm",
+        "matchedBy": [
+          "name:Ẩm Thực Chay HẠNH THIỆN - Quán Chay - Vegan Restaurant"
+        ],
+        "tags": [
+          "local",
+          "casual"
+        ],
+        "distanceMeters": 5264,
+        "osmTagsUsed": {
+          "amenity": "restaurant",
+          "cuisine": "vietnamese",
+          "diet:vegan": "yes",
+          "diet:vegetarian": "yes",
+          "name": "Ẩm Thực Chay HẠNH THIỆN - Quán Chay - Vegan Restaurant"
+        }
+      },
+      {
+        "name": "Chay Như Ỹ",
+        "lat": 16.059666,
+        "lng": 108.238772,
+        "address": "61B Đường Nguyễn Thiện Kế, Đà Nẵng",
+        "addressSource": "osm-tags",
+        "fullStreetAddress": true,
+        "osmId": "node/14041035701",
+        "source": "osm",
+        "matchedBy": [
+          "name:Chay Như Ỹ"
+        ],
+        "tags": [
+          "local",
+          "casual"
+        ],
+        "distanceMeters": 2104,
+        "osmTagsUsed": {
+          "addr:housenumber": "61B",
+          "addr:street": "Đường Nguyễn Thiện Kế",
+          "amenity": "restaurant",
+          "cuisine": "vietnamese",
+          "diet:vegan": "only",
+          "name": "Chay Như Ỹ"
+        }
+      },
+      {
+        "name": "Chay Hạnh Phúc Vegan Food",
+        "lat": 16.048137,
+        "lng": 108.242543,
+        "address": "04 Đường An Thượng 11, Đà Nẵng",
+        "addressSource": "osm-tags",
+        "fullStreetAddress": true,
+        "openingHours": "Mo-Su 08:30-20:30",
+        "osmId": "node/14062977601",
+        "source": "osm",
+        "matchedBy": [
+          "name:Chay Hạnh Phúc Vegan Food"
+        ],
+        "tags": [
+          "local",
+          "casual"
+        ],
+        "distanceMeters": 3160,
+        "osmTagsUsed": {
+          "addr:housenumber": "04",
+          "addr:street": "Đường An Thượng 11",
+          "amenity": "restaurant",
+          "cuisine": "vietnamese",
+          "diet:vegan": "only",
+          "name": "Chay Hạnh Phúc Vegan Food",
+          "opening_hours": "Mo-Su 08:30-20:30"
+        }
+      },
+      {
+        "name": "Hành Giả Chay Quán",
+        "lat": 16.07491,
+        "lng": 108.232861,
+        "address": "19 Đường Hoàng Đức Lương, Đà Nẵng",
+        "addressSource": "osm-tags",
+        "fullStreetAddress": true,
+        "openingHours": "06:30-09:30",
+        "osmId": "node/14339986180",
+        "source": "osm",
+        "matchedBy": [
+          "name:Hành Giả Chay Quán"
+        ],
+        "tags": [
+          "local",
+          "casual"
+        ],
+        "distanceMeters": 1536,
+        "osmTagsUsed": {
+          "addr:housenumber": "19",
+          "addr:street": "Đường Hoàng Đức Lương",
+          "amenity": "restaurant",
+          "diet:vegetarian": "yes",
+          "name": "Hành Giả Chay Quán",
+          "name:vi": "Hành Giả",
+          "opening_hours": "06:30-09:30"
+        }
+      },
+      {
+        "name": "Am thuc chay phuoc vegan",
+        "lat": 16.072232,
+        "lng": 108.2177,
+        "address": "53 Đường Hải Phòng, Đà Nẵng",
+        "addressSource": "osm-tags",
+        "fullStreetAddress": true,
+        "osmId": "node/14372369701",
+        "source": "osm",
+        "matchedBy": [
+          "name:Am thuc chay phuoc vegan"
+        ],
+        "tags": [
+          "local",
+          "casual"
+        ],
+        "distanceMeters": 631,
+        "osmTagsUsed": {
+          "addr:housenumber": "53",
+          "addr:street": "Đường Hải Phòng",
+          "amenity": "restaurant",
+          "cuisine": "vietnamese",
+          "diet:vegan": "yes",
+          "diet:vegetarian": "yes",
+          "name": "Am thuc chay phuoc vegan"
+        }
+      },
+      {
+        "name": "Quán Chay Phở 30",
+        "lat": 16.065947,
+        "lng": 108.196431,
+        "address": "216 Đường Điện Biên Phủ, Đà Nẵng",
+        "addressSource": "osm-tags",
+        "fullStreetAddress": true,
+        "osmId": "way/694479626",
+        "source": "osm",
+        "matchedBy": [
+          "name:Quán Chay Phở 30"
+        ],
+        "tags": [
+          "local",
+          "casual"
+        ],
+        "distanceMeters": 2609,
+        "osmTagsUsed": {
+          "addr:housenumber": "216",
+          "addr:street": "Đường Điện Biên Phủ",
+          "amenity": "restaurant",
+          "name": "Quán Chay Phở 30"
+        }
+      }
+    ]
+  },
+  {
+    "id": "banh_beo",
+    "name": "Bánh Bèo",
+    "price": "20k - 40k",
+    "candidates": [
+      {
+        "name": "Bánh bèo 291 Nguyễn Chí Thanh",
+        "lat": 16.066938,
+        "lng": 108.220909,
+        "address": "291 Nguyễn Chí Thanh, Đà Nẵng",
+        "addressSource": "osm-tags",
+        "fullStreetAddress": true,
+        "osmId": "node/2988814633",
+        "source": "osm",
+        "matchedBy": [
+          "name:Bánh bèo 291 Nguyễn Chí Thanh"
+        ],
+        "tags": [
+          "local",
+          "casual"
+        ],
+        "distanceMeters": 53,
+        "osmTagsUsed": {
+          "addr:housenumber": "291",
+          "addr:street": "Nguyễn Chí Thanh",
+          "amenity": "restaurant",
+          "cuisine": "vietnamese",
+          "name": "Bánh bèo 291 Nguyễn Chí Thanh"
+        }
+      },
+      {
+        "name": "Banh Beo Ba Be",
+        "lat": 16.062948,
+        "lng": 108.219119,
+        "address": "Kiệt 101 Hoàng Văn Thụ, Phường Hải Châu, Đà Nẵng",
+        "addressSource": "nominatim",
+        "fullStreetAddress": false,
+        "osmId": "node/6147077585",
+        "source": "osm",
+        "matchedBy": [
+          "name:Banh Beo Ba Be"
+        ],
+        "tags": [
+          "local",
+          "casual"
+        ],
+        "distanceMeters": 527,
+        "osmTagsUsed": {
+          "amenity": "restaurant",
+          "name:en": "Banh Beo Ba Be"
+        }
+      },
+      {
+        "name": "Quan Tam Banh Beo & Banh Loc",
+        "lat": 16.064436,
+        "lng": 108.220786,
+        "address": "Đường Nguyễn Chí Thanh, Phường Hải Châu, Đà Nẵng",
+        "addressSource": "nominatim",
+        "fullStreetAddress": false,
+        "osmId": "node/6147079885",
+        "source": "osm",
+        "matchedBy": [
+          "name:Quan Tam Banh Beo & Banh Loc"
+        ],
+        "tags": [
+          "local",
+          "casual"
+        ],
+        "distanceMeters": 330,
+        "osmTagsUsed": {
+          "amenity": "restaurant",
+          "name:en": "Quan Tam Banh Beo & Banh Loc"
+        }
+      },
+      {
+        "name": "Bánh Bèo Nóng",
+        "lat": 16.074086,
+        "lng": 108.20957,
+        "address": "90 Đinh Tiên Hoàng, Đà Nẵng",
+        "addressSource": "osm-tags",
+        "fullStreetAddress": true,
+        "openingHours": "Mo-Su 05:30+",
+        "osmId": "node/12603314868",
+        "source": "osm",
+        "matchedBy": [
+          "name:Bánh Bèo Nóng"
+        ],
+        "tags": [
+          "local",
+          "casual"
+        ],
+        "distanceMeters": 1412,
+        "osmTagsUsed": {
+          "addr:housenumber": "90",
+          "addr:street": "Đinh Tiên Hoàng",
+          "amenity": "restaurant",
+          "cuisine": "vietnamese",
+          "name": "Bánh Bèo Nóng",
+          "opening_hours": "Mo-Su 05:30+"
+        }
+      },
+      {
+        "name": "Bánh bèo sũa dâu nành",
+        "lat": 15.977167,
+        "lng": 108.254532,
+        "address": "Đường Trần Đại Nghĩa, Ngũ Hành Sơn, Đà Nẵng",
+        "addressSource": "osm-tags",
+        "fullStreetAddress": false,
+        "osmId": "node/14182850490",
+        "source": "osm",
+        "matchedBy": [
+          "name:Bánh bèo sũa dâu nành"
+        ],
+        "tags": [
+          "local",
+          "casual"
+        ],
+        "distanceMeters": 10661,
+        "osmTagsUsed": {
+          "addr:city": "Đà Nẵng",
+          "addr:district": "Ngũ Hành Sơn",
+          "addr:street": "Đường Trần Đại Nghĩa",
+          "amenity": "restaurant",
+          "cuisine": "vietnamese",
+          "name": "Bánh bèo sũa dâu nành"
+        }
+      }
+    ]
+  },
+  {
+    "id": "nem_lui",
+    "name": "Nem Lụi",
+    "price": "40k - 80k",
+    "candidates": [
+      {
+        "name": "Tam Duoc Nem Lui 6k",
+        "lat": 16.068164,
+        "lng": 108.223314,
+        "address": "Đường Nguyễn Thái Học, Phường Hải Châu, Đà Nẵng",
+        "addressSource": "nominatim",
+        "fullStreetAddress": false,
+        "osmId": "node/6147300686",
+        "source": "osm",
+        "matchedBy": [
+          "name:Tam Duoc Nem Lui 6k"
+        ],
+        "tags": [
+          "local",
+          "casual"
+        ],
+        "distanceMeters": 282,
+        "osmTagsUsed": {
+          "amenity": "restaurant",
+          "name:en": "Tam Duoc Nem Lui 6k"
+        }
+      },
+      {
+        "name": "NEM NƯỚNG THANH HÀ",
+        "lat": 16.067556,
+        "lng": 108.196468,
+        "address": "K96/146 Kiệt 96 Điện Biên Phủ, Thanh Khê, Đà Nẵng",
+        "addressSource": "osm-tags",
+        "fullStreetAddress": true,
+        "openingHours": "Mo-Su 10:00-22:00",
+        "osmId": "node/6911218676",
+        "source": "osm",
+        "matchedBy": [
+          "name:NEM NƯỚNG THANH HÀ"
+        ],
+        "tags": [
+          "quick",
+          "local",
+          "casual"
+        ],
+        "distanceMeters": 2600,
+        "osmTagsUsed": {
+          "addr:city": "Đà Nẵng",
+          "addr:district": "Thanh Khê",
+          "addr:housenumber": "K96/146",
+          "addr:postcode": "550000",
+          "addr:street": "Kiệt 96 Điện Biên Phủ",
+          "addr:subdistrict": "Thanh Khê Đông",
+          "amenity": "restaurant",
+          "name": "NEM NƯỚNG THANH HÀ",
+          "opening_hours": "Mo-Su 10:00-22:00",
+          "takeaway": "yes"
+        }
+      },
+      {
+        "name": "Quán Bé Út - Nem Lụi & Bún Thịt Nướng",
+        "lat": 16.055949,
+        "lng": 108.242651,
+        "address": "An Hải Đông 1, Đà Nẵng",
+        "addressSource": "osm-tags",
+        "fullStreetAddress": false,
+        "osmId": "node/10781135505",
+        "source": "osm",
+        "matchedBy": [
+          "name:Quán Bé Út - Nem Lụi & Bún Thịt Nướng"
+        ],
+        "tags": [
+          "local",
+          "casual"
+        ],
+        "distanceMeters": 2659,
+        "osmTagsUsed": {
+          "addr:street": "An Hải Đông 1",
+          "amenity": "restaurant",
+          "cuisine": "vietnamese",
+          "name": "Quán Bé Út - Nem Lụi & Bún Thịt Nướng"
+        }
+      },
+      {
+        "name": "Nem Lụi - Bò Lá Lốt Được Chợ Hàn",
+        "lat": 16.067933,
+        "lng": 108.220379,
+        "address": "47 Đường Phan Châu Trinh, Hải Châu, Đà Nẵng",
+        "addressSource": "osm-tags",
+        "fullStreetAddress": true,
+        "openingHours": "Mo-Su 11:00-22:00",
+        "osmId": "node/14269716101",
+        "source": "osm",
+        "matchedBy": [
+          "name:Nem Lụi - Bò Lá Lốt Được Chợ Hàn"
+        ],
+        "tags": [
+          "local",
+          "casual"
+        ],
+        "distanceMeters": 74,
+        "osmTagsUsed": {
+          "addr:city": "Đà Nẵng",
+          "addr:district": "Hải Châu",
+          "addr:housenumber": "47",
+          "addr:postcode": "550000",
+          "addr:province": "Thành Phố Đà Nẵng",
+          "addr:street": "Đường Phan Châu Trinh",
+          "amenity": "restaurant",
+          "cuisine": "vietnamese;noodle",
+          "name": "Nem Lụi - Bò Lá Lốt Được Chợ Hàn",
+          "opening_hours": "Mo-Su 11:00-22:00",
+          "outdoor_seating": "no"
+        }
+      }
+    ]
+  },
+  {
+    "id": "bun_thit_nuong",
+    "name": "Bún Thịt Nướng",
+    "price": "30k - 50k",
+    "candidates": [
+      {
+        "name": "Bún Thịt Nướng Bà Ngọc",
+        "lat": 16.077752,
+        "lng": 108.216518,
+        "address": "Đường Đống Đa, Phường Hải Châu, Đà Nẵng",
+        "addressSource": "nominatim",
+        "fullStreetAddress": false,
+        "osmId": "node/4755851322",
+        "source": "osm",
+        "matchedBy": [
+          "name:Bún Thịt Nướng Bà Ngọc"
+        ],
+        "tags": [
+          "local",
+          "casual"
+        ],
+        "distanceMeters": 1239,
+        "osmTagsUsed": {
+          "amenity": "restaurant",
+          "cuisine": "vietnamese",
+          "name": "Bún Thịt Nướng Bà Ngọc"
+        }
+      },
+      {
+        "name": "Bánh xèo, Bún thịt nướng k25/16",
+        "lat": 16.066108,
+        "lng": 108.223102,
+        "address": "Đường Trần Quốc Toản, Phường Hải Châu, Đà Nẵng",
+        "addressSource": "nominatim",
+        "fullStreetAddress": false,
+        "osmId": "node/5977538086",
+        "source": "osm",
+        "matchedBy": [
+          "name:Bánh xèo, Bún thịt nướng k25/16"
+        ],
+        "tags": [
+          "local",
+          "casual"
+        ],
+        "distanceMeters": 285,
+        "osmTagsUsed": {
+          "amenity": "restaurant",
+          "name": "Bánh xèo, Bún thịt nướng k25/16"
+        }
+      },
+      {
+        "name": "Bun thit nuong Nga 191",
+        "lat": 16.065839,
+        "lng": 108.223786,
+        "address": "Trần Phú, Phường Hải Châu, Đà Nẵng",
+        "addressSource": "nominatim",
+        "fullStreetAddress": false,
+        "osmId": "node/6001904585",
+        "source": "osm",
+        "matchedBy": [
+          "name:Bun thit nuong Nga 191"
+        ],
+        "tags": [
+          "local",
+          "casual"
+        ],
+        "distanceMeters": 363,
+        "osmTagsUsed": {
+          "amenity": "restaurant",
+          "name": "Bun thit nuong Nga 191"
+        }
+      },
+      {
+        "name": "Bun Thit Nuong Ba Trai",
+        "lat": 16.078513,
+        "lng": 108.217333,
+        "address": "Đường Đống Đa, Phường Hải Châu, Đà Nẵng",
+        "addressSource": "nominatim",
+        "fullStreetAddress": false,
+        "osmId": "node/6147119285",
+        "source": "osm",
+        "matchedBy": [
+          "name:Bun Thit Nuong Ba Trai"
+        ],
+        "tags": [
+          "local",
+          "casual"
+        ],
+        "distanceMeters": 1290,
+        "osmTagsUsed": {
+          "amenity": "restaurant",
+          "name:en": "Bun Thit Nuong Ba Trai"
+        }
+      },
+      {
+        "name": "Delicious Bun Thit Nuong and Bang My Thit Nuong street food",
+        "lat": 16.05407,
+        "lng": 108.238994,
+        "address": "Đường Nguyễn Văn Thoại, Phường An Hải, Đà Nẵng",
+        "addressSource": "nominatim",
+        "fullStreetAddress": false,
+        "osmId": "node/7205331385",
+        "source": "osm",
+        "matchedBy": [
+          "name:Delicious Bun Thit Nuong and Bang My Thit Nuong street food"
+        ],
+        "tags": [
+          "local",
+          "casual"
+        ],
+        "distanceMeters": 2445,
+        "osmTagsUsed": {
+          "amenity": "restaurant",
+          "name:en": "Delicious Bun Thit Nuong and Bang My Thit Nuong street food"
+        }
+      },
+      {
+        "name": "Quán Bé Út - Nem Lụi & Bún Thịt Nướng",
+        "lat": 16.055949,
+        "lng": 108.242651,
+        "address": "An Hải Đông 1, Đà Nẵng",
+        "addressSource": "osm-tags",
+        "fullStreetAddress": false,
+        "osmId": "node/10781135505",
+        "source": "osm",
+        "matchedBy": [
+          "name:Quán Bé Út - Nem Lụi & Bún Thịt Nướng"
+        ],
+        "tags": [
+          "local",
+          "casual"
+        ],
+        "distanceMeters": 2659,
+        "osmTagsUsed": {
+          "addr:street": "An Hải Đông 1",
+          "amenity": "restaurant",
+          "cuisine": "vietnamese",
+          "name": "Quán Bé Út - Nem Lụi & Bún Thịt Nướng"
+        }
+      },
+      {
+        "name": "Bún thịt nướng",
+        "lat": 16.071773,
+        "lng": 108.214223,
+        "address": "Kiệt 135 Hải Phòng, Đà Nẵng",
+        "addressSource": "osm-tags",
+        "fullStreetAddress": false,
+        "osmId": "node/12603966960",
+        "source": "osm",
+        "matchedBy": [
+          "name:Bún thịt nướng"
+        ],
+        "tags": [
+          "local",
+          "casual"
+        ],
+        "distanceMeters": 855,
+        "osmTagsUsed": {
+          "addr:street": "Kiệt 135 Hải Phòng",
+          "amenity": "restaurant",
+          "cuisine": "vietnamese;noodle",
+          "name": "Bún thịt nướng"
+        }
+      },
+      {
+        "name": "Bun thit nuong",
+        "lat": 16.034397,
+        "lng": 108.220544,
+        "address": "91 Đường Trịnh Công Sơn, Đà Nẵng",
+        "addressSource": "osm-tags",
+        "fullStreetAddress": true,
+        "osmId": "node/13853226001",
+        "source": "osm",
+        "matchedBy": [
+          "name:Bun thit nuong"
+        ],
+        "tags": [
+          "local",
+          "casual"
+        ],
+        "distanceMeters": 3670,
+        "osmTagsUsed": {
+          "addr:housenumber": "91",
+          "addr:street": "Đường Trịnh Công Sơn",
+          "amenity": "restaurant",
+          "name": "Bun thit nuong"
+        }
+      }
+    ]
+  },
+  {
+    "id": "xoi",
+    "name": "Xôi",
+    "price": "15k - 30k",
+    "candidates": [
+      {
+        "name": "Ba Vui Xoi Ga 25k",
+        "lat": 16.064128,
+        "lng": 108.221062,
+        "address": "Đường Lê Hồng Phong, Phường Hải Châu, Đà Nẵng",
+        "addressSource": "nominatim",
+        "fullStreetAddress": false,
+        "osmId": "node/6146787785",
+        "source": "osm",
+        "matchedBy": [
+          "name:Ba Vui Xoi Ga 25k"
+        ],
+        "tags": [
+          "local",
+          "casual"
+        ],
+        "distanceMeters": 365,
+        "osmTagsUsed": {
+          "amenity": "restaurant",
+          "name:en": "Ba Vui Xoi Ga 25k"
+        }
+      },
+      {
+        "name": "Xoi Ga Be",
+        "lat": 16.074893,
+        "lng": 108.218017,
+        "address": "Đường Nguyễn Thị Minh Khai, Phường Hải Châu, Đà Nẵng",
+        "addressSource": "nominatim",
+        "fullStreetAddress": false,
+        "osmId": "node/6147042986",
+        "source": "osm",
+        "matchedBy": [
+          "name:Xoi Ga Be"
+        ],
+        "tags": [
+          "local",
+          "casual"
+        ],
+        "distanceMeters": 885,
+        "osmTagsUsed": {
+          "amenity": "restaurant",
+          "name:en": "Xoi Ga Be"
+        }
+      },
+      {
+        "name": "Xoi Ga Ba Hoa",
+        "lat": 16.074773,
+        "lng": 108.218037,
+        "address": "Đường Nguyễn Thị Minh Khai, Phường Hải Châu, Đà Nẵng",
+        "addressSource": "nominatim",
+        "fullStreetAddress": false,
+        "osmId": "node/6147046485",
+        "source": "osm",
+        "matchedBy": [
+          "name:Xoi Ga Ba Hoa"
+        ],
+        "tags": [
+          "local",
+          "casual"
+        ],
+        "distanceMeters": 871,
+        "osmTagsUsed": {
+          "amenity": "restaurant",
+          "name:en": "Xoi Ga Ba Hoa"
+        }
+      },
+      {
+        "name": "Xôi gà Bà Bé",
+        "lat": 16.069578,
+        "lng": 108.217239,
+        "address": "27 Ngô Gia Tự, Đà Nẵng",
+        "addressSource": "osm-tags",
+        "fullStreetAddress": true,
+        "openingHours": "Mo-Su 06:00-10:00",
+        "osmId": "node/6152595285",
+        "source": "osm",
+        "matchedBy": [
+          "name:Xôi gà Bà Bé"
+        ],
+        "tags": [
+          "local",
+          "casual"
+        ],
+        "distanceMeters": 451,
+        "osmTagsUsed": {
+          "addr:housenumber": "27",
+          "addr:street": "Ngô Gia Tự",
+          "amenity": "restaurant",
+          "cuisine": "breakfast",
+          "name": "Xôi gà Bà Bé",
+          "opening_hours": "Mo-Su 06:00-10:00"
+        }
+      },
+      {
+        "name": "Xôi Anh",
+        "lat": 16.087183,
+        "lng": 108.219952,
+        "address": "Đường Cao Xuân Dục, Phường Hải Châu, Đà Nẵng",
+        "addressSource": "nominatim",
+        "fullStreetAddress": false,
+        "osmId": "node/7095169379",
+        "source": "osm",
+        "matchedBy": [
+          "name:Xôi Anh"
+        ],
+        "tags": [
+          "local",
+          "casual"
+        ],
+        "distanceMeters": 2202,
+        "osmTagsUsed": {
+          "amenity": "restaurant",
+          "name": "Xôi Anh"
+        }
+      },
+      {
+        "name": "Quán ăn Cháo - Xôi A Tiều",
+        "lat": 16.076048,
+        "lng": 108.218195,
+        "address": "37 Đường Ba Đình, Hải Châu, Đà Nẵng",
+        "addressSource": "osm-tags",
+        "fullStreetAddress": true,
+        "osmId": "node/12314059213",
+        "source": "osm",
+        "matchedBy": [
+          "name:Quán ăn Cháo - Xôi A Tiều"
+        ],
+        "tags": [
+          "local",
+          "casual"
+        ],
+        "distanceMeters": 1001,
+        "osmTagsUsed": {
+          "addr:city": "Đà Nẵng",
+          "addr:district": "Hải Châu",
+          "addr:housenumber": "37",
+          "addr:postcode": "551300",
+          "addr:province": "Đà Nẵng",
+          "addr:street": "Đường Ba Đình",
+          "addr:subdistrict": "Thạch Thang",
+          "amenity": "restaurant",
+          "cuisine": "regional;vietnamese",
+          "diet:meat": "yes",
+          "name": "Quán ăn Cháo - Xôi A Tiều"
+        }
+      }
+    ]
+  },
+  {
+    "id": "bo_kho",
+    "name": "Bò Kho",
+    "price": "40k - 60k",
+    "candidates": [
+      {
+        "name": "Bún Bò, Bò Kho, Mỳ, Cháo Bò, Ốp La, Bánh My",
+        "lat": 16.05625,
+        "lng": 108.245177,
+        "address": "Kiệt 227 Đường Nguyễn Văn Thoại, Phường An Hải, Đà Nẵng",
+        "addressSource": "nominatim",
+        "fullStreetAddress": false,
+        "osmId": "node/11668818569",
+        "source": "osm",
+        "matchedBy": [
+          "name:Bún Bò, Bò Kho, Mỳ, Cháo Bò, Ốp La, Bánh My"
+        ],
+        "tags": [
+          "local",
+          "casual"
+        ],
+        "distanceMeters": 2885,
+        "osmTagsUsed": {
+          "amenity": "restaurant",
+          "name": "Bún Bò, Bò Kho, Mỳ, Cháo Bò, Ốp La, Bánh My",
+          "name:en": "Local Food"
+        }
+      }
+    ]
+  },
+  {
+    "id": "banh_khot",
+    "name": "Bánh Khọt",
+    "price": "30k - 60k",
+    "candidates": []
+  },
+  {
+    "id": "bun_dau",
+    "name": "Bún Đậu Mắm Tôm",
+    "price": "40k - 70k",
+    "candidates": [
+      {
+        "name": "Bun Dau and Bun Rieu Restaurant",
+        "lat": 16.062979,
+        "lng": 108.184453,
+        "address": "Đường Huỳnh Ngọc Huệ, Phường Thanh Khê, Đà Nẵng",
+        "addressSource": "nominatim",
+        "fullStreetAddress": false,
+        "osmId": "node/7511010385",
+        "source": "osm",
+        "matchedBy": [
+          "name:Bun Dau and Bun Rieu Restaurant"
+        ],
+        "tags": [
+          "local",
+          "casual"
+        ],
+        "distanceMeters": 3915,
+        "osmTagsUsed": {
+          "amenity": "restaurant",
+          "name:en": "Bun Dau and Bun Rieu Restaurant"
+        }
+      },
+      {
+        "name": "Bun Dau Gia Di",
+        "lat": 16.053434,
+        "lng": 108.222015,
+        "address": "2 Tháng 9, Phường Hòa Cường, Đà Nẵng",
+        "addressSource": "nominatim",
+        "fullStreetAddress": false,
+        "osmId": "node/7600138185",
+        "source": "osm",
+        "matchedBy": [
+          "name:Bun Dau Gia Di"
+        ],
+        "tags": [
+          "local",
+          "casual"
+        ],
+        "distanceMeters": 1558,
+        "osmTagsUsed": {
+          "amenity": "restaurant",
+          "name:en": "Bun Dau Gia Di"
+        }
+      },
+      {
+        "name": "Bun Dau Mam Tom Restaurant",
+        "lat": 16.099825,
+        "lng": 108.246614,
+        "address": "Đường Ngô Quyền, Phường Sơn Trà, Đà Nẵng",
+        "addressSource": "nominatim",
+        "fullStreetAddress": false,
+        "osmId": "node/7632660185",
+        "source": "osm",
+        "matchedBy": [
+          "name:Bun Dau Mam Tom Restaurant"
+        ],
+        "tags": [
+          "local",
+          "casual"
+        ],
+        "distanceMeters": 4539,
+        "osmTagsUsed": {
+          "amenity": "restaurant",
+          "name:en": "Bun Dau Mam Tom Restaurant"
+        }
+      }
+    ]
+  },
+  {
+    "id": "cao_lau",
+    "name": "Cao Lầu",
+    "price": "30k - 50k",
+    "candidates": []
+  },
+  {
+    "id": "com_chien",
+    "name": "Cơm Chiên",
+    "price": "40k - 70k",
+    "candidates": []
+  },
+  {
+    "id": "banh_trang_nuong",
+    "name": "Bánh Tráng Nướng",
+    "price": "15k - 30k",
+    "candidates": []
+  }
+]
