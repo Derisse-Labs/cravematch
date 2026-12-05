@@ -1,6 +1,6 @@
 # 0007. Share a link that joins the room
 
-- Status: Draft
+- Status: Implemented
 - Date: 2026-12-05
 - ADRs: none
 
@@ -40,9 +40,9 @@ None. Uses the existing `join_room` RPC.
 
 ## Acceptance criteria
 
-- [ ] Share passes `<origin>/?room=<code>` as the share URL; the clipboard fallback copies the same link.
-- [ ] Opening the link on a fresh device lands on Swipe as Player B, with no typing.
-- [ ] After opening, the address bar shows no `?room=`; refreshing restores the room and does not join again.
-- [ ] Opening the link for an unknown or full room shows the matching error on Home with the code filled in.
-- [ ] Opening a link while in another room keeps the current room and shows the toast.
-- [ ] The host opening their own link restores their room as host.
+- [x] Share passes `<origin>/?room=<code>` as the share URL; the clipboard fallback copies the same link.
+- [x] Opening the link on a fresh device lands on Swipe as Player B, with no typing.
+- [x] After opening, the address bar shows no `?room=`; refreshing restores the room and does not join again.
+- [x] Opening the link for an unknown or full room shows the matching error on Home with the code filled in.
+- [x] Opening a link while in another room keeps the current room and shows the toast.
+- [x] The host opening their own link restores their room as host.
