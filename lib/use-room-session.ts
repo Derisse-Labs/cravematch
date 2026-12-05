@@ -33,6 +33,8 @@ export function useRoomSession() {
   const [step, setStep] = useState<Step>("home");
   const [joinCode, setJoinCode] = useState("");
   const [error, setError] = useState("");
+  // Information for the toast that is not an error (the partner-left notice).
+  const [notice, setNotice] = useState("");
   const [isLoading, setIsLoading] = useState(false);
 
   // currentIndex === foods.length means the player has seen every dish (spec 0002).
@@ -77,6 +79,7 @@ export function useRoomSession() {
     setCurrentIndex(0);
     setJoinCode("");
     setError(nextError);
+    setNotice("");
     setStep("home");
     clearStoredSession();
   }, [clearStoredSession]);
@@ -275,13 +278,13 @@ export function useRoomSession() {
         setPreferencesReady(room.preferencesReady);
 
         if (role === "A") {
-          const partnerLeft = partnerLeftCopy(room.roomCode);
-
           if (hadGuest && !room.hasGuest) {
-            setError(partnerLeft);
+            // The newest news: an older error (say, from going offline) must not hide it.
+            setError("");
+            setNotice(partnerLeftCopy(room.roomCode));
           } else if (!hadGuest && room.hasGuest) {
             // A new partner joined, so the old notice no longer applies.
-            setError((current) => (current === partnerLeft ? "" : current));
+            setNotice("");
           }
 
           hadGuest = room.hasGuest;
@@ -366,6 +369,7 @@ export function useRoomSession() {
     placePreferenceSummary,
     preferencesReady,
     error,
+    notice,
     isLoading,
     createRoomSession,
     joinRoomSession,

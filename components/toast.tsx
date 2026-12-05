@@ -4,8 +4,8 @@ import { ExclamationIcon } from "@/components/icons";
 
 const AUTO_DISMISS_MS = 5000;
 
-/** Error banner at the top of the screen; tap to dismiss, hides itself after a few seconds. */
-export function Toast({ message }: { message: string }) {
+/** Banner at the top of the screen; tap to dismiss, hides itself after a few seconds. */
+export function Toast({ message, tone = "error" }: { message: string; tone?: "error" | "info" }) {
   const [dismissed, setDismissed] = useState("");
 
   useEffect(() => {
@@ -26,12 +26,14 @@ export function Toast({ message }: { message: string }) {
       <button
         className="anim-toast pointer-events-auto flex w-full items-center gap-3 rounded-[14px] bg-surface px-4 py-3 text-left text-[15px] leading-snug text-label shadow-[0_6px_24px_rgba(0,0,0,0.16)] ring-[0.5px] ring-separator"
         onClick={() => setDismissed(message)}
-        role="alert"
+        role={tone === "error" ? "alert" : "status"}
         type="button"
       >
-        <span className="shrink-0 text-danger">
-          <ExclamationIcon />
-        </span>
+        {tone === "error" ? (
+          <span className="shrink-0 text-danger">
+            <ExclamationIcon />
+          </span>
+        ) : null}
         {message}
       </button>
     </div>

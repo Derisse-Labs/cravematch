@@ -1,4 +1,4 @@
-# 0003. Notice a partner leaving on every in-room screen
+# 0005. Notice a partner leaving on every in-room screen
 
 - Status: Implemented
 - Date: 2026-12-05

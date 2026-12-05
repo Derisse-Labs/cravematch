@@ -96,8 +96,11 @@ export function CraveMatchApp() {
           ) : null}
         </div>
 
-        {/* Home shows its errors inline; every other screen uses the toast. */}
-        <Toast message={session.step === "home" ? "" : error} />
+        {/* Home shows its errors inline; every other screen uses the toast. Errors win over notices. */}
+        <Toast
+          message={session.step === "home" ? "" : error || session.notice}
+          tone={error ? "error" : "info"}
+        />
       </div>
     </div>
   );
