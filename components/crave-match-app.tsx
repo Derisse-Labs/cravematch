@@ -49,7 +49,10 @@ export function CraveMatchApp() {
         >
           {session.step === "home" ? (
             <HomeScreen
+              deckStatus={session.deckStatus}
               error={error}
+              heroFood={session.heroFood}
+              onRetryDeck={session.retryDeck}
               isLoading={session.isLoading}
               joinCode={session.joinCode}
               onCreateRoom={session.createRoomSession}
@@ -72,10 +75,12 @@ export function CraveMatchApp() {
           {session.step === "swipe" ? (
             <SwipeScreen
               currentFood={session.currentFood}
+              deckStatus={session.deckStatus}
               gesture={swipeGesture}
               nextFood={session.nextFood}
               onLeaveRoom={session.leaveRoom}
               onRestart={session.restartDeck}
+              onRetryDeck={session.retryDeck}
               role={session.role}
               roomCode={session.roomCode}
             />

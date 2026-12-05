@@ -1,6 +1,6 @@
 # 0011. Food and place data imported offline from open sources
 
-- Status: Accepted
+- Status: Superseded by 0012
 - Date: 2026-12-04
 
 ## Context

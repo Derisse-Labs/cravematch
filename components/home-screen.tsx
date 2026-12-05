@@ -3,9 +3,13 @@ import { useState } from "react";
 import { BottomBar } from "@/components/bottom-bar";
 import { Button } from "@/components/button";
 import { CodeInput } from "@/components/code-input";
-import { foods } from "@/lib/foods";
+import type { DeckStatus } from "@/lib/deck";
+import type { FoodItem } from "@/lib/types";
 
 type HomeScreenProps = {
+  deckStatus: DeckStatus;
+  heroFood: FoodItem | null;
+  onRetryDeck: () => void;
   joinCode: string;
   error: string;
   isLoading: boolean;
@@ -14,13 +18,23 @@ type HomeScreenProps = {
   onJoinRoom: () => Promise<void>;
 };
 
-const heroFood = foods[0];
-
-export function HomeScreen({ joinCode, error, isLoading, onJoinCodeChange, onCreateRoom, onJoinRoom }: HomeScreenProps) {
+export function HomeScreen({
+  deckStatus,
+  heroFood,
+  onRetryDeck,
+  joinCode,
+  error,
+  isLoading,
+  onJoinCodeChange,
+  onCreateRoom,
+  onJoinRoom,
+}: HomeScreenProps) {
   // The session has one error string; show it next to whichever action produced it.
   const [lastAction, setLastAction] = useState<"create" | "join" | null>(null);
   const [pending, setPending] = useState<"create" | "join" | null>(null);
-  const canJoin = joinCode.length === 4 && !isLoading;
+  // Rooms need the deck: until it loads, Create and Join stay disabled (spec 0007).
+  const deckReady = deckStatus === "ready";
+  const canJoin = joinCode.length === 4 && !isLoading && deckReady;
 
   const run = async (action: "create" | "join") => {
     setLastAction(action);
@@ -44,12 +58,19 @@ export function HomeScreen({ joinCode, error, isLoading, onJoinCodeChange, onCre
           Swipe dishes together. Eat the one you both like.
         </p>
 
-        <img
-          alt={heroFood.name}
-          className="mt-5 min-h-[160px] w-full flex-1 rounded-[20px] bg-fill object-cover"
-          draggable={false}
-          src={heroFood.image}
-        />
+        {heroFood ? (
+          <img
+            alt={heroFood.name}
+            className="mt-5 min-h-[160px] w-full flex-1 rounded-[20px] bg-fill object-cover"
+            draggable={false}
+            src={heroFood.image}
+          />
+        ) : (
+          <div
+            aria-hidden="true"
+            className={`mt-5 min-h-[160px] w-full flex-1 rounded-[20px] bg-fill ${deckStatus === "loading" ? "animate-pulse" : ""}`}
+          />
+        )}
 
         <section className="mt-7 shrink-0" aria-labelledby="join-heading">
           <h2 className="text-[20px] font-semibold leading-[25px]" id="join-heading">
@@ -78,12 +99,21 @@ export function HomeScreen({ joinCode, error, isLoading, onJoinCodeChange, onCre
       </div>
 
       <BottomBar>
+        {deckStatus === "error" ? (
+          <div className="pb-2 text-center text-[15px] text-danger" role="alert">
+            Couldn&apos;t load the menu. Check your connection and{" "}
+            <button className="font-semibold underline" onClick={onRetryDeck} type="button">
+              try again
+            </button>
+            .
+          </div>
+        ) : null}
         {createError ? (
           <p className="pb-2 text-center text-[15px] text-danger" role="alert">
             {createError}
           </p>
         ) : null}
-        <Button disabled={isLoading} onClick={() => void run("create")}>
+        <Button disabled={isLoading || !deckReady} onClick={() => void run("create")}>
           {pending === "create" ? "Creating…" : "Create room"}
         </Button>
       </BottomBar>
