@@ -1,4 +1,4 @@
-# 0001. Native-feeling mobile redesign
+# 0003. Native-feeling mobile redesign
 
 - Status: Implemented
 - Date: 2026-12-04
@@ -47,10 +47,11 @@ Preferences (host only)
 Swipe
 - Compact top bar: close, room code, "Player A/B".
 - Full-bleed card stack: current card on top, next card visible behind at reduced scale and rising to full scale as the top card is dragged.
-- Card shows photo, name and emoji only. While dragging, a "Like" / "Nope" stamp fades in with drag distance; the card rotates around its bottom edge.
+- Card shows photo, name, emoji and a one-line photo credit (spec 0001). While dragging, a "Like" / "Nope" stamp fades in with drag distance; the card rotates around its bottom edge.
 - Release past the threshold flies the card out along the drag direction; otherwise it springs back. Velocity flick also counts.
 - Skip and Like buttons stay visible below the stack. No instructional copy. Pressing one plays the same motion as a finger swipe: the card is dragged past the threshold (tilting, its "Nope" / "Like" stamp fading in, the back card rising, the button swelling) and then released with the same fly-out, to the left for Skip and to the right for Like.
 - Every like or skip (drag, flick or button) plays a short confirmation over the stack: a like pops a basil heart badge with a ring and a toss of herb leaves; a skip draws a cross from two chopsticks sliding in. It fades out in under a second; with reduced motion it only fades.
+- After the last dish (spec 0002) the stack is replaced by a plain surface card, "That's every dish." with its explanation, and a primary "Start over" button in the bottom bar; Like and Skip are hidden.
 - Errors appear as a toast at the top, not inside the layout.
 
 Match
@@ -59,8 +60,9 @@ Match
 Locations
 - Map fills the top of the screen (existing embed, existing ranking).
 - A bottom sheet holds the ranked list; it has a grab handle and two snap points (half and full) by drag, and the list scrolls inside it at full.
-- Each row: rank, name, distance · rating · price, chevron. Tapping a row selects it and recenters the map; the selected row shows the address, tags and an "Open in Maps" button.
+- Each row: rank, name, distance · price, chevron (no rating: spec 0001 removed it). Tapping a row selects it and recenters the map; the selected row shows the address, tags and an "Open in Maps" button.
 - The preference summary sits as a small caption at the top of the sheet.
+- The last item of the list credits OpenStreetMap and the dish photo's author and license (spec 0001).
 
 Error cases (unchanged rules, new presentation)
 - "Room not found.", "Room already has two players.", "Room expired. Create a new room." and network errors show as inline errors on Home or as a toast elsewhere.

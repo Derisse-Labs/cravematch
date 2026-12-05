@@ -1,4 +1,4 @@
-import { ChevronRightIcon, StarIcon } from "@/components/icons";
+import { ChevronRightIcon } from "@/components/icons";
 import type { RankedFoodPlace } from "@/lib/types";
 
 type PlaceRowProps = {
@@ -26,11 +26,8 @@ export function PlaceRow({ place, rank, selected, onSelect }: PlaceRowProps) {
         </span>
         <span className="min-w-0 flex-1">
           <span className="block truncate text-[17px] font-semibold leading-[22px]">{place.name}</span>
-          <span className="flex items-center gap-1 truncate text-[15px] leading-5 text-label-secondary">
-            {place.distanceLabel} ·
-            <StarIcon className="h-3.5 w-3.5 shrink-0" />
-            <span className="sr-only">Rating</span>
-            {place.rating.toFixed(1)} · {place.price}
+          <span className="block truncate text-[15px] leading-5 text-label-secondary">
+            {[place.distanceLabel, place.price].filter(Boolean).join(" · ")}
           </span>
         </span>
         <ChevronRightIcon
@@ -41,10 +38,9 @@ export function PlaceRow({ place, rank, selected, onSelect }: PlaceRowProps) {
       {selected ? (
         <div className="pb-4 pl-[52px] pr-4">
           <p className="text-[15px] leading-5">{place.address}</p>
-          <p className="mt-1 text-[15px] leading-5 text-label-secondary">
-            {place.reviewCount.toLocaleString()} reviews
-            {place.tags.length > 0 ? ` · ${place.tags.join(", ")}` : ""}
-          </p>
+          {place.tags.length > 0 ? (
+            <p className="mt-1 text-[15px] leading-5 text-label-secondary">{place.tags.join(", ")}</p>
+          ) : null}
           <a
             className="relative after:absolute after:inset-x-0 after:-inset-y-1 after:content-[''] mt-3 inline-flex h-9 items-center rounded-full bg-fill px-4 text-[15px] font-semibold text-label transition-opacity active:opacity-60 active:duration-0"
             href={place.googleMapsUrl}

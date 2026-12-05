@@ -3,6 +3,7 @@ import type { KeyboardEvent } from "react";
 
 import { MapPinIcon } from "@/components/icons";
 import { PlaceRow } from "@/components/place-row";
+import { photoCredits } from "@/lib/credits";
 import { CloseButton, RoomPlate } from "@/components/top-bar";
 import { getEmbeddedMapUrl } from "@/lib/place-map";
 import type { FoodItem, RankedFoodPlace } from "@/lib/types";
@@ -29,6 +30,7 @@ export function LocationsScreen({ food, roomCode, places, preferenceSummary, onL
   );
   const mapUrl = selectedPlace ? getEmbeddedMapUrl(selectedPlace) : "";
   const isFull = sheet.snap === "full";
+  const photoCredit = photoCredits.find((credit) => credit.foodId === food.id);
 
   return (
     <div ref={sheet.containerRef} className="relative min-h-0 flex-1 overflow-hidden">
@@ -113,6 +115,21 @@ export function LocationsScreen({ food, roomCode, places, preferenceSummary, onL
               selected={selectedPlace !== null && placeKey(place) === placeKey(selectedPlace)}
             />
           ))}
+          <li className="border-t-0! px-4 pb-4 pt-3 text-[13px] leading-[18px] text-label-secondary">
+            Places ©{" "}
+            <a className="underline" href="https://www.openstreetmap.org/copyright" rel="noreferrer" target="_blank">
+              OpenStreetMap contributors
+            </a>
+            {photoCredit ? (
+              <>
+                {" · Photo "}
+                <a className="underline" href={photoCredit.sourceUrl} rel="noreferrer" target="_blank">
+                  {photoCredit.author}
+                </a>
+                {`, ${photoCredit.license}`}
+              </>
+            ) : null}
+          </li>
         </ul>
       </section>
     </div>

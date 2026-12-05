@@ -15,7 +15,7 @@ type PreferencesScreenProps = {
 };
 
 const MAX_LENGTH = 140;
-const SUGGESTIONS = ["cheap", "close", "top rated", "cozy", "date night"];
+const SUGGESTIONS = ["cheap", "close", "quick", "local", "lively"];
 
 const suggestionPattern = (suggestion: string, flags = "i") => new RegExp(`\\b${suggestion}\\b`, flags);
 
@@ -79,7 +79,7 @@ export function PreferencesScreen({
             id="place-prompt"
             maxLength={MAX_LENGTH}
             onChange={(event) => setPrompt(event.target.value)}
-            placeholder="Cheap and close, or somewhere cozy"
+            placeholder="Cheap and close, or a lively local spot"
             value={prompt}
           />
           <p className="px-4 pb-2 text-right text-[13px] tabular-nums text-label-secondary">

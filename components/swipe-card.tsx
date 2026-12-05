@@ -1,5 +1,6 @@
 import type { CSSProperties, HTMLAttributes } from "react";
 
+import { photoCredits } from "@/lib/credits";
 import { sizedImage } from "@/lib/image-url";
 import type { FoodItem } from "@/lib/types";
 
@@ -13,6 +14,8 @@ type SwipeCardProps = {
 };
 
 export function SwipeCard({ food, style, isTop, pointerHandlers, likeStampStyle, nopeStampStyle }: SwipeCardProps) {
+  const credit = photoCredits.find((entry) => entry.foodId === food.id);
+
   return (
     <div
       aria-hidden={!isTop}
@@ -29,9 +32,16 @@ export function SwipeCard({ food, style, isTop, pointerHandlers, likeStampStyle,
         {...sizedImage(food.image, 440, 640)}
       />
       <div className="pointer-events-none absolute inset-x-0 bottom-0 h-2/5 bg-gradient-to-t from-black/70 to-transparent" />
-      <h2 className="pointer-events-none absolute inset-x-0 bottom-0 p-5 text-[28px] font-bold leading-[34px] text-white">
-        {food.name} <span className="font-normal">{food.emoji}</span>
-      </h2>
+      <div className="pointer-events-none absolute inset-x-0 bottom-0 p-5 text-white">
+        <h2 className="text-[28px] font-bold leading-[34px]">
+          {food.name} <span className="font-normal">{food.emoji}</span>
+        </h2>
+        {credit ? (
+          <p className="mt-0.5 truncate text-[11px] leading-[13px] text-white/70">
+            Photo: {credit.author} · {credit.license}
+          </p>
+        ) : null}
+      </div>
 
       {isTop ? (
         <>

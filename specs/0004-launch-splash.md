@@ -1,4 +1,4 @@
-# 0002. Launch splash screen
+# 0004. Launch splash screen
 
 - Status: Implemented
 - Date: 2026-12-04
@@ -12,7 +12,7 @@ Opening the app shows a blank page until the bundle runs. Show a branded splash 
 
 In scope:
 - A splash drawn by `index.html` itself (inline markup and CSS), so it paints before any JavaScript loads.
-- Light and dark versions from `prefers-color-scheme`, using the 0001 palette grounds.
+- Light and dark versions from `prefers-color-scheme`, using the 0003 palette grounds.
 - Dismissal once the app has rendered.
 
 Out of scope:
