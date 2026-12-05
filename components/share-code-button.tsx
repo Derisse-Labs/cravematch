@@ -21,7 +21,7 @@ export function ShareCodeButton({ roomCode }: { roomCode: string }) {
 
   return (
     <button
-      aria-label={copied ? "Code copied" : "Share room code"}
+      aria-label={copied ? "Link copied" : "Share room link"}
       className="relative after:absolute after:inset-x-0 after:-inset-y-1 after:content-[''] inline-flex h-9 items-center gap-1.5 rounded-full bg-fill px-3.5 text-[15px] font-semibold text-label transition-opacity active:opacity-60 active:duration-0"
       onClick={() => void handleShare()}
       type="button"

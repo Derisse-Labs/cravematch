@@ -1,13 +1,17 @@
+import { roomLink } from "@/lib/room-utils";
+
 export type ShareResult = "shared" | "copied" | "cancelled" | "failed";
 
-/** Shares the room code with the Web Share API, falling back to copying it. */
+/** Shares a link that joins the room (spec 0007), falling back to copying the link. */
 export async function shareRoomCode(roomCode: string): Promise<ShareResult> {
+  const url = roomLink(roomCode);
+
   if (typeof navigator.share === "function") {
     try {
       await navigator.share({
         title: "CraveMatch",
-        text: `Join my CraveMatch room: ${roomCode}`,
-        url: window.location.origin,
+        text: `Join my CraveMatch room ${roomCode}`,
+        url,
       });
       return "shared";
     } catch (error) {
@@ -19,7 +23,7 @@ export async function shareRoomCode(roomCode: string): Promise<ShareResult> {
   }
 
   try {
-    await navigator.clipboard.writeText(roomCode);
+    await navigator.clipboard.writeText(url);
     return "copied";
   } catch {
     return "failed";

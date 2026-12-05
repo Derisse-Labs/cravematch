@@ -11,7 +11,7 @@ import {
   saveRoomPreferencesRequest,
   subscribeToRoom,
 } from "@/lib/room-client";
-import { normalizeRoomCode } from "@/lib/room-utils";
+import { normalizeRoomCode, takeRoomLinkCode } from "@/lib/room-utils";
 import { ensureSession } from "@/lib/supabase";
 import type { FoodItem, Role, Step } from "@/lib/types";
 
@@ -20,6 +20,8 @@ const ROOM_CODE_KEY = "cravematch-roomCode";
 const ROLE_KEY = "cravematch-role";
 const FALLBACK_POLL_MS = 10_000;
 
+const alreadyInRoomCopy = (current: string, linked: string) =>
+  `You're already in room ${current}. Leave it to join ${linked}.`;
 const partnerLeftCopy = (roomCode: string) => `Your partner left. Share code ${roomCode} to swipe with someone new.`;
 
 export function useRoomSession() {
@@ -106,12 +108,12 @@ export function useRoomSession() {
     }
   }, []);
 
-  const joinRoomSession = useCallback(async () => {
+  const joinWithCode = useCallback(async (code: string) => {
     try {
       setIsLoading(true);
       setError("");
 
-      const normalizedCode = normalizeRoomCode(joinCode);
+      const normalizedCode = normalizeRoomCode(code);
       const response = await joinRoomRequest(normalizedCode);
 
       setRoomId(response.roomId);
@@ -127,7 +129,9 @@ export function useRoomSession() {
     } finally {
       setIsLoading(false);
     }
-  }, [joinCode]);
+  }, []);
+
+  const joinRoomSession = useCallback(() => joinWithCode(joinCode), [joinCode, joinWithCode]);
 
   const likeCurrentFood = useCallback(async () => {
     if (!roomId || !role || !currentFood) {
@@ -212,20 +216,31 @@ export function useRoomSession() {
     });
   }, []);
 
+  // Restore a stored room, or join the room in a shared link (spec 0007). Runs once on load.
   useEffect(() => {
+    // Taken (and stripped from the URL) first, so a second run never joins twice.
+    const linkCode = takeRoomLinkCode();
     const storedRoomId = window.localStorage.getItem(ROOM_ID_KEY);
     const storedRoomCode = window.localStorage.getItem(ROOM_CODE_KEY);
     const storedRole = window.localStorage.getItem(ROLE_KEY);
 
-    if (!storedRoomId || !storedRoomCode || (storedRole !== "A" && storedRole !== "B")) {
+    if (storedRoomId && storedRoomCode && (storedRole === "A" || storedRole === "B")) {
+      setRoomId(storedRoomId);
+      setRoomCode(storedRoomCode);
+      setRole(storedRole);
+      setStep("swipe");
+      // A link to another room never leaves this one on its own.
+      if (linkCode && linkCode !== storedRoomCode) {
+        setNotice(alreadyInRoomCopy(storedRoomCode, linkCode));
+      }
       return;
     }
 
-    setRoomId(storedRoomId);
-    setRoomCode(storedRoomCode);
-    setRole(storedRole);
-    setStep("swipe");
-  }, []);
+    if (linkCode) {
+      setJoinCode(linkCode);
+      void joinWithCode(linkCode);
+    }
+  }, [joinWithCode]);
 
   useEffect(() => {
     if (!roomId || !roomCode || !role) {
@@ -282,7 +297,7 @@ export function useRoomSession() {
             // The newest news: an older error (say, from going offline) must not hide it.
             setError("");
             setNotice(partnerLeftCopy(room.roomCode));
-          } else if (!hadGuest && room.hasGuest) {
+          } else if (hadGuest === false && room.hasGuest) {
             // A new partner joined, so the old notice no longer applies.
             setNotice("");
           }
