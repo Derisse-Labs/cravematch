@@ -1,6 +1,6 @@
 # 0003. Notice a partner leaving on every in-room screen
 
-- Status: Approved
+- Status: Implemented
 - Date: 2026-12-05
 - ADRs: docs/adrs/0005-room-rules-enforced-in-the-database.md, docs/adrs/0006-realtime-with-refetch-and-polling-fallback.md
 
@@ -51,16 +51,16 @@ Refresh
 
 ## Acceptance criteria
 
-- [ ] Host leaves while the guest is on Match: the guest reaches Home with "Room expired. Create a new room." within 2 s with Realtime, and within 12 s with Realtime blocked (poll only).
-- [ ] Same with the guest on Locations.
-- [ ] Guest leaves while the host is on Match: the host returns to Swipe with the partner-left toast. The DB shows the host's likes kept and `matched_food_id` null.
-- [ ] Same with the host on Locations.
-- [ ] Guest leaves while the host is on Swipe or Preferences: the host stays and sees the toast once.
-- [ ] A new guest who joins after that can match with the host as usual.
-- [ ] With both players present, a host or guest on Locations is never moved to Match by a sync. Leave the screen open for 30 s with the poll running.
-- [ ] A sync failure on Match or Locations (offline) shows the toast and keeps the screen. Coming back online resumes syncing.
-- [ ] The third-player, unknown-code and refresh rules from `agents.md` still pass.
-- [ ] `pnpm build` passes.
+- [x] Host leaves while the guest is on Match: the guest reaches Home with "Room expired. Create a new room." within 2 s with Realtime, and within 12 s with Realtime blocked (poll only).
+- [x] Same with the guest on Locations.
+- [x] Guest leaves while the host is on Match: the host returns to Swipe with the partner-left toast. The DB shows the host's likes kept and `matched_food_id` null.
+- [x] Same with the host on Locations.
+- [x] Guest leaves while the host is on Swipe or Preferences: the host stays and sees the toast once.
+- [x] A new guest who joins after that can match with the host as usual.
+- [x] With both players present, a host or guest on Locations is never moved to Match by a sync. Leave the screen open for 30 s with the poll running.
+- [x] A sync failure on Match or Locations (offline) shows the toast and keeps the screen. Coming back online resumes syncing.
+- [x] The third-player, unknown-code and refresh rules from `agents.md` still pass.
+- [x] `pnpm build` passes.
 
 ## Decisions
 

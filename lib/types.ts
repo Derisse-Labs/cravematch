@@ -36,6 +36,7 @@ export type RoomState = {
   match: string | null;
   placePrompt: string;
   preferencesReady: boolean;
+  hasGuest: boolean;
 };
 
 export type RoomJoinResponse = {
