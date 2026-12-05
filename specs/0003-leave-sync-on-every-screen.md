@@ -1,6 +1,6 @@
 # 0003. Notice a partner leaving on every in-room screen
 
-- Status: Draft
+- Status: Approved
 - Date: 2026-12-05
 - ADRs: docs/adrs/0005-room-rules-enforced-in-the-database.md, docs/adrs/0006-realtime-with-refetch-and-polling-fallback.md
 
@@ -62,6 +62,6 @@ Refresh
 - [ ] The third-player, unknown-code and refresh rules from `agents.md` still pass.
 - [ ] `pnpm build` passes.
 
-## Open questions
+## Decisions
 
-- When the guest leaves, should a host who is on Locations stay there (with a toast and a "Swipe again" button) instead of being sent back to Swipe? The default above sends them back, because the database has already cleared the match.
+- When the guest leaves, a host on Locations goes back to Swipe (approved 2026-12-05).
