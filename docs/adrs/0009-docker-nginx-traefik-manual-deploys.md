@@ -1,6 +1,6 @@
 # 0009. nginx in Docker behind Traefik, deployed by hand
 
-- Status: Accepted
+- Status: Superseded by 0013
 - Date: 2026-12-04
 
 ## Context

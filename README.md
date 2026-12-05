@@ -39,7 +39,9 @@ db/migrations/     database schema, row-level security, RPC functions, match tri
 bootstrap/         one-time admin SQL (schema, roles, Realtime publication)
 specs/             feature specs (spec-driven development)
 docs/adrs/         architecture decision records
-docs/deploy.md     how to release to the VPS
+docs/deploy.md     how releases reach the VPS
+.github/workflows/ CI on pull requests, deploy on merge to main
+deploy/            the VPS compose file and the script the deploy runs there
 ui-samples/        HTML mock-ups used as styling direction
 ```
 
@@ -76,7 +78,7 @@ Never use `supabase db push` or `supabase db reset` for this schema: the Supabas
 
 ## Deploy
 
-Releases are built and started on the VPS by hand. The steps, the migration commands and the rollback are in [docs/deploy.md](docs/deploy.md).
+Every pull request is build-checked by GitHub Actions. Merging to `main` builds the image, pushes it to GHCR and deploys it to the VPS. Migrations, rollback and settings are in [docs/deploy.md](docs/deploy.md).
 
 ## Contributing
 

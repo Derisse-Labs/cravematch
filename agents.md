@@ -78,8 +78,9 @@
 - For schema work, use the local Supabase stack (`supabase start`), then run the bootstrap SQL and `dbmate up` against it. Never `supabase db push` or `db reset`.
 
 ## Deployment
-- Full steps and commands: `docs/deploy.md`.
-- VPS: `~/docker/cravematch` (compose file, `.env` build args, `deploy.sh`, `releases/`).
-- Ship: `git archive` the branch to `cravematch-<sha>.tar.gz`, copy it to `releases/`, run `./deploy.sh releases/cravematch-<sha>.tar.gz`.
-- `VITE_*` values are baked in at build time: change `.env` on the VPS, then run `./deploy.sh` with no argument.
-- Run migrations before deploying a frontend that needs them.
+- Full steps and commands: `docs/deploy.md`. Why: ADR 0013.
+- Merging to `main` deploys: GitHub Actions builds the image, pushes `ghcr.io/derisse-labs/cravematch:<sha>`, and deploys it to the VPS (`~/docker/cravematch`). GHCR keeps the 3 newest builds.
+- Every pull request must pass the `CI` checks (`pnpm build` and the Docker build).
+- `VITE_*` values are GitHub repo Variables, baked in at build time. Never put a secret in a `VITE_*` value.
+- Run migrations by hand before merging a pull request that needs them.
+- Rollback: set `IMAGE_TAG` to an older kept sha in the VPS `.env`, then `docker compose up -d`.
