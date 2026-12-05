@@ -1,0 +1,32 @@
+# Lives on the VPS as ~/docker/cravematch/docker-compose.yml (deploy.yml does not copy it).
+# Its .env holds IMAGE_TAG only; the VITE_* build values are GitHub repo Variables.
+name: cravematch-web
+
+services:
+  cravematch-web:
+    image: ghcr.io/derisse-labs/cravematch:${IMAGE_TAG:?IMAGE_TAG is not set in .env}
+    container_name: cravematch-web
+    restart: unless-stopped
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+      - "traefik.http.routers.cravematch.rule=Host(`cravematch.derisselabs.com`)"
+      - "traefik.http.routers.cravematch.entrypoints=websecure"
+      - "traefik.http.routers.cravematch.tls=true"
+      - "traefik.http.routers.cravematch.tls.certresolver=letsencrypt"
+      - "traefik.http.services.cravematch.loadbalancer.server.port=80"
+    networks:
+      - proxy
+    # Required: `docker compose up --wait` waits on it. Use 127.0.0.1, not localhost
+    # (busybox wget resolves localhost to ::1, nginx listens on IPv4 only).
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://127.0.0.1/"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 10s
+
+networks:
+  proxy:
+    external: true
+    name: proxy

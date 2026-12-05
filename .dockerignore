@@ -15,3 +15,7 @@ db
 Dockerfile
 .dockerignore
 *.log
+.github
+deploy
+docs
+specs
