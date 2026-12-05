@@ -4,6 +4,7 @@ import { createRoot } from "react-dom/client";
 import "./index.css";
 
 import { CraveMatchApp } from "@/components/crave-match-app";
+import { startAppUpdates } from "@/lib/app-update";
 
 // iOS Safari only applies :active press states when a touch listener exists.
 document.addEventListener("touchstart", () => {}, { passive: true });
@@ -36,3 +37,5 @@ function hideSplash() {
 }
 
 requestAnimationFrame(() => requestAnimationFrame(hideSplash));
+
+startAppUpdates();
