@@ -11,6 +11,10 @@
 - Keep specs and code in agreement: update the spec status in the change that ships it.
 - If a request has no spec yet, write the spec first and ask for approval before coding.
 
+## Shipping a change (every agent, every time)
+- When a change is done and `pnpm build` passes, commit it, push the branch and open a pull request without asking first.
+- Never merge the pull request, deploy, or run a migration on production without the user's go-ahead.
+
 ## After a merge to main (every agent, every time)
 - Once a pull request is merged to `main`, run `git checkout main && git pull`. The `post-merge` hook in `.githooks/` then deletes the local branches whose work is in `main` and removes their worktrees.
 - Merging on GitHub (or with `gh pr merge`) does not run local hooks: the pull above is what triggers the cleanup.
@@ -21,7 +25,7 @@
 ## Hard Constraints
 - Vite + React + TypeScript PWA (`vite-plugin-pwa`), Tailwind v4. No Next.js, no server of our own.
 - Single page only. No route-based UI flow; the screen is chosen by `step` in `lib/use-room-session.ts`.
-- Rooms live in self-hosted Supabase (schema `cravematch`); players sign in anonymously.
+- Rooms live in self-hosted Supabase (schema `cravematch`); users sign in anonymously.
 - Food data lives in Supabase (tables `dishes`, `places`, `dish_places`); only admins write it (ADR 0012). Only free, storable sources: OpenStreetMap, Wikimedia Commons, the owner's own photos and notes. Never Google Places, Yelp or TripAdvisor data.
 - Sync with Supabase Realtime, with a 10-second poll as fallback.
 - Never put the `service_role` key, or any other secret, in the app or the repo. The anon key is public by design.
@@ -48,12 +52,13 @@
 - Migrations are forward-only. Back up production before running one.
 
 ## Behavior Rules
-- The player who creates a room is Player A (host); the one who joins is Player B (guest).
-- A third player is rejected ("Room already has two players."); an unknown code is rejected ("Room not found.").
+- Call the people using the app "users" (host and guest), not "players". "Player" stays only in code names.
+- The user who creates a room is the host (role A); the one who joins is the guest (role B).
+- A third user is rejected ("Room is full."); an unknown code is rejected ("Room not found.").
 - Room codes are 4 digits. Input is trimmed and uppercased, and a leading `FOOD` is stripped.
 - The host sets an optional place prompt on Preferences; the guest goes straight to Swipe.
 - Swiping right likes. Swiping left skips. Keep buttons visible even with gestures enabled.
-- When both players like the same food, both devices switch to the match screen. The first match wins.
+- When both users like the same food, both devices switch to the match screen. The first match wins.
 - The result (locations) screen transition is local to each device.
 - Refresh restores `roomId`, `roomCode` and `role` from local storage.
 - Host leaving deletes the room; the guest is sent home ("Room expired. Create a new room.").

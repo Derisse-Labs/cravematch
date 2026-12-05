@@ -42,7 +42,7 @@ async function getOwnRole(roomId: string, userId: string) {
   }
 
   if (!data || !isRole(data.role)) {
-    throw new Error("Player is not active in this room.");
+    throw new Error("You're not in this room anymore. Create or join a room.");
   }
 
   return data.role;
