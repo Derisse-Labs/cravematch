@@ -11,12 +11,20 @@
 - Keep specs and code in agreement: update the spec status in the change that ships it.
 - If a request has no spec yet, write the spec first and ask for approval before coding.
 
+## One branch and worktree per change (every agent, every time)
+- Never commit on `main`. Each approved spec, and each fix, gets its own branch in its own worktree, started from the latest `main`:
+  - `git fetch origin && git worktree add ../cravematch-<slug> -b <branch> origin/main`, then work only inside that folder.
+  - Branch names: `spec/NNNN-short-title` for a spec, `fix/short-title` for a fix, `chore/short-title` or `docs/short-title` for the rest.
+- One spec per branch. Do not mix unrelated changes into it.
+- Leave the main checkout's own branch and uncommitted files alone: that is what the worktree is for.
+
 ## Shipping a change (every agent, every time)
-- When a change is done and `pnpm build` passes, commit it, push the branch and open a pull request without asking first.
-- Never merge the pull request, deploy, or run a migration on production without the user's go-ahead.
+- When a change is done and `pnpm build` passes, set the spec status to `Implemented`, commit it, push the branch and open a pull request (`gh pr create`, linking the spec) without asking first. Report the PR link.
+- Never merge the pull request, deploy, or run a migration on production without the user's go-ahead. Merging to `main` deploys (ADR 0013).
+- Once it is merged, follow "After a merge to main" below from the main checkout, not from the worktree.
 
 ## After a merge to main (every agent, every time)
-- Once a pull request is merged to `main`, run `git checkout main && git pull`. The `post-merge` hook in `.githooks/` then deletes the local branches whose work is in `main` and removes their worktrees.
+- Once a pull request is merged to `main`, go to the main checkout (`cd` out of the worktree: a worktree cannot remove itself) and run `git checkout main && git pull`. The `post-merge` hook in `.githooks/` then deletes the local branches whose work is in `main` and removes their worktrees.
 - Merging on GitHub (or with `gh pr merge`) does not run local hooks: the pull above is what triggers the cleanup.
 - Check the hook is on: `git config core.hooksPath` must print `.githooks`. If it does not, run `git config core.hooksPath .githooks`, or run `.githooks/post-merge` by hand while on `main`.
 - The hook never deletes a branch with no commits of its own, an unmerged branch, or a worktree with uncommitted files: it prints what it kept. Report kept items to the user; do not force-delete them.
