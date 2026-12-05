@@ -44,6 +44,9 @@ function releaseVelocity(samples: Sample[]) {
   return elapsed > 0 ? (last.x - first.x) / elapsed : 0;
 }
 
+// Longest feedback animation (swipe-feedback-like, 820ms) plus a little slack.
+const FEEDBACK_MS = 900;
+
 export function useSwipeGesture({ onLike, onSkip, disabled = false }: SwipeGestureOptions) {
   const reducedMotion = usePrefersReducedMotion();
   const [offset, setOffset] = useState<Point>(REST);
@@ -59,6 +62,7 @@ export function useSwipeGesture({ onLike, onSkip, disabled = false }: SwipeGestu
   const pointerIdRef = useRef<number | null>(null);
   const timerRef = useRef<number | undefined>(undefined);
   const autoDragRef = useRef<number | null>(null); // rAF id while a button press is "dragging" the card
+  const feedbackTimerRef = useRef<number | undefined>(undefined);
 
   const update = useCallback((nextPhase: Phase, nextOffset: Point) => {
     phaseRef.current = nextPhase;
@@ -70,6 +74,7 @@ export function useSwipeGesture({ onLike, onSkip, disabled = false }: SwipeGestu
   useEffect(
     () => () => {
       window.clearTimeout(timerRef.current);
+      window.clearTimeout(feedbackTimerRef.current);
       if (autoDragRef.current !== null) {
         cancelAnimationFrame(autoDragRef.current);
       }
@@ -84,6 +89,9 @@ export function useSwipeGesture({ onLike, onSkip, disabled = false }: SwipeGestu
       const callback = direction === "right" ? onLike : onSkip;
       haptic("tap");
       setFeedback((previous) => ({ direction, key: (previous?.key ?? 0) + 1 }));
+      // Drop it once it has played (even if Swipe unmounted on a match), so coming back does not replay it.
+      window.clearTimeout(feedbackTimerRef.current);
+      feedbackTimerRef.current = window.setTimeout(() => setFeedback(null), FEEDBACK_MS);
 
       if (reducedMotion) {
         update("idle", REST);
