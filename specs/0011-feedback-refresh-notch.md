@@ -20,7 +20,7 @@ Out of scope:
 
 ## Behavior
 
-1. After a like or skip (button or swipe), no heart or chopstick icon appears. The card flies out, then a semi-transparent tint (green for like, white for skip) shows over the next picture and fades within 0.4 s. It plays once, as in spec 0006.
+1. After a like or skip (button or swipe), no heart or chopstick icon appears. While the card is being swiped, a semi-transparent tint (green for like, white for skip) shows on the next picture and fades out as the card flies away. Nothing is tinted once the swipe is over; a cancelled drag fades the tint out.
 2. Pulling down from the top shows a spinner; releasing past the threshold refreshes. A shorter pull springs back.
    - Home: the page reloads (also picks up a new version and a fresh deck).
    - In a room (Preferences, Swipe, Match): the room state is fetched again and the Realtime subscription restarts. No page reload, so the swipe position is kept. A failure shows the existing sync error toast.
@@ -34,7 +34,7 @@ None. Front end only.
 
 ## Acceptance criteria
 
-- [ ] Liking tints the next picture green, skipping white; the tint is gone within 0.5 s and no icon appears.
+- [ ] Swiping right tints the next picture green, left white, only during the swipe; no icon appears.
 - [ ] Pull on Home reloads the page.
 - [ ] Pull in a room refetches the room and keeps the current dish.
 - [ ] Dragging a card never triggers a refresh.

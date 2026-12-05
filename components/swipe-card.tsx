@@ -10,9 +10,11 @@ type SwipeCardProps = {
   pointerHandlers?: HTMLAttributes<HTMLDivElement>;
   likeStampStyle?: CSSProperties;
   nopeStampStyle?: CSSProperties;
+  likeTintStyle?: CSSProperties;
+  nopeTintStyle?: CSSProperties;
 };
 
-export function SwipeCard({ food, style, isTop, pointerHandlers, likeStampStyle, nopeStampStyle }: SwipeCardProps) {
+export function SwipeCard({ food, style, isTop, pointerHandlers, likeStampStyle, nopeStampStyle, likeTintStyle, nopeTintStyle }: SwipeCardProps) {
   const credit = food.photoCredit;
 
   return (
@@ -58,7 +60,12 @@ export function SwipeCard({ food, style, isTop, pointerHandlers, likeStampStyle,
             Nope
           </span>
         </>
-      ) : null}
+      ) : (
+        <>
+          <span className="pointer-events-none absolute inset-0 bg-accent/55" style={likeTintStyle} />
+          <span className="pointer-events-none absolute inset-0 bg-white/55" style={nopeTintStyle} />
+        </>
+      )}
     </div>
   );
 }
