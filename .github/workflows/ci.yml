@@ -1,4 +1,4 @@
-# Build check on every pull request. Required to pass before merging.
+# Build check on every pull request (skipped when only .md/.txt files change). Required to pass before merging.
 name: CI
 
 on:
@@ -6,13 +6,35 @@ on:
 
 permissions:
   contents: read
+  pull-requests: read
 
 concurrency:
   group: ci-${{ github.event.pull_request.number }}
   cancel-in-progress: true
 
 jobs:
+  changes:
+    # Docs-only PRs (.md and .txt files only) skip the build. The workflow still runs and
+    # the skipped jobs count as passed, so required checks never hang. (paths-ignore
+    # would skip the whole workflow and leave required checks pending forever.)
+    runs-on: ubuntu-latest
+    outputs:
+      code: ${{ steps.files.outputs.code }}
+    steps:
+      - id: files
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if files=$(gh pr diff ${{ github.event.pull_request.number }} --name-only -R ${{ github.repository }}) \
+             && ! printf '%s\n' "$files" | grep -qvE '\.(md|txt)$'; then
+            echo "code=false" >> "$GITHUB_OUTPUT"; echo "Only .md/.txt files changed: skipping the build."
+          else
+            echo "code=true" >> "$GITHUB_OUTPUT"   # also when the file list cannot be read
+          fi
+
   build:
+    needs: changes
+    if: needs.changes.outputs.code == 'true'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
@@ -30,6 +52,8 @@ jobs:
 
   image:
     # Proves the Dockerfile still builds. Nothing is pushed.
+    needs: changes
+    if: needs.changes.outputs.code == 'true'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7

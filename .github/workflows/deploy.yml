@@ -5,6 +5,11 @@ name: Deploy
 on:
   push:
     branches: [main]
+    # Docs-only merges change nothing in the image, and would push a real rollback out of
+    # the 3 kept versions. (Fine here: this workflow is not a required check.)
+    paths-ignore:
+      - '**.md'
+      - '**.txt'
   workflow_dispatch:
 
 permissions:
