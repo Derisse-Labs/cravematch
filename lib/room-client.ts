@@ -180,11 +180,14 @@ export async function leaveRoomRequest(roomId: string) {
   }
 }
 
+// A fresh name per subscription: a refresh resubscribes before the old channel is fully removed.
+let channelCount = 0;
+
 // Calls onChange whenever the room, its members or its likes change.
 export function subscribeToRoom(roomId: string, onChange: () => void) {
   const supabase = getSupabase();
   const channel = supabase
-    .channel(`cravematch-room-${roomId}`)
+    .channel(`cravematch-room-${roomId}-${++channelCount}`)
     .on("postgres_changes", { event: "*", schema: "cravematch", table: "rooms", filter: `id=eq.${roomId}` }, onChange)
     // Delete events can't be filtered server-side; they carry only the primary key.
     .on("postgres_changes", { event: "DELETE", schema: "cravematch", table: "rooms" }, (payload) => {

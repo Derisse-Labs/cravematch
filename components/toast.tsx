@@ -22,7 +22,7 @@ export function Toast({ message, tone = "error" }: { message: string; tone?: "er
   }
 
   return (
-    <div className="pointer-events-none absolute inset-x-0 top-0 z-50 px-3 pt-[calc(env(safe-area-inset-top)+56px)]">
+    <div className="pointer-events-none absolute inset-x-0 top-0 z-50 px-3 pt-[calc(var(--top-inset)+56px)]">
       <button
         className="anim-toast pointer-events-auto flex w-full items-center gap-3 rounded-[14px] bg-surface px-4 py-3 text-left text-[15px] leading-snug text-label shadow-[0_6px_24px_rgba(0,0,0,0.16)] ring-[0.5px] ring-separator"
         onClick={() => setDismissed(message)}

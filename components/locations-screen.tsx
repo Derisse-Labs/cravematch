@@ -52,7 +52,7 @@ export function LocationsScreen({ food, roomCode, places, preferenceSummary, onL
         ) : null}
       </div>
 
-      <div className="pointer-events-none absolute inset-x-0 top-0 flex items-center justify-between px-2 pt-[calc(env(safe-area-inset-top)+4px)]">
+      <div className="pointer-events-none absolute inset-x-0 top-0 flex items-center justify-between px-2 pt-[calc(var(--top-inset)+4px)]">
         <div className="pointer-events-auto">
           <CloseButton floating onClick={onLeaveRoom} />
         </div>
@@ -64,7 +64,7 @@ export function LocationsScreen({ food, roomCode, places, preferenceSummary, onL
       <section
         ref={sheet.sheetRef}
         aria-label={`Places for ${food.name}`}
-        className="absolute inset-x-0 bottom-0 flex max-h-[calc(100%-env(safe-area-inset-top)-56px)] flex-col rounded-t-[16px] bg-surface shadow-[0_-2px_16px_rgba(0,0,0,0.12)]"
+        className="absolute inset-x-0 bottom-0 flex max-h-[calc(100%-var(--top-inset)-56px)] flex-col rounded-t-[16px] bg-surface shadow-[0_-2px_16px_rgba(0,0,0,0.12)]"
         style={sheet.sheetStyle}
       >
         <div
