@@ -3,7 +3,6 @@ import type { KeyboardEvent } from "react";
 
 import { MapPinIcon } from "@/components/icons";
 import { PlaceRow } from "@/components/place-row";
-import { photoCredits } from "@/lib/credits";
 import { CloseButton, RoomPlate } from "@/components/top-bar";
 import { getEmbeddedMapUrl } from "@/lib/place-map";
 import type { FoodItem, RankedFoodPlace } from "@/lib/types";
@@ -30,7 +29,7 @@ export function LocationsScreen({ food, roomCode, places, preferenceSummary, onL
   );
   const mapUrl = selectedPlace ? getEmbeddedMapUrl(selectedPlace) : "";
   const isFull = sheet.snap === "full";
-  const photoCredit = photoCredits.find((credit) => credit.foodId === food.id);
+  const photoCredit = food.photoCredit;
 
   return (
     <div ref={sheet.containerRef} className="relative min-h-0 flex-1 overflow-hidden">

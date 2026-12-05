@@ -1,6 +1,5 @@
 import type { CSSProperties, HTMLAttributes } from "react";
 
-import { photoCredits } from "@/lib/credits";
 import { sizedImage } from "@/lib/image-url";
 import type { FoodItem } from "@/lib/types";
 
@@ -14,7 +13,7 @@ type SwipeCardProps = {
 };
 
 export function SwipeCard({ food, style, isTop, pointerHandlers, likeStampStyle, nopeStampStyle }: SwipeCardProps) {
-  const credit = photoCredits.find((entry) => entry.foodId === food.id);
+  const credit = food.photoCredit;
 
   return (
     <div
