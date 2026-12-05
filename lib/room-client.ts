@@ -128,6 +128,7 @@ export async function getRoomStateRequest(roomId: string): Promise<RoomState | n
     match: room.matched_food_id,
     placePrompt: room.place_prompt,
     preferencesReady: room.preferences_ready,
+    hasGuest: members.some((member) => member.role === "B"),
   };
 }
 

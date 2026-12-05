@@ -20,6 +20,8 @@ const ROOM_CODE_KEY = "cravematch-roomCode";
 const ROLE_KEY = "cravematch-role";
 const FALLBACK_POLL_MS = 10_000;
 
+const partnerLeftCopy = (roomCode: string) => `Your partner left. Share code ${roomCode} to swipe with someone new.`;
+
 export function useRoomSession() {
   const [roomId, setRoomId] = useState("");
   const [roomCode, setRoomCode] = useState("");
@@ -31,6 +33,8 @@ export function useRoomSession() {
   const [step, setStep] = useState<Step>("home");
   const [joinCode, setJoinCode] = useState("");
   const [error, setError] = useState("");
+  // Information for the toast that is not an error (the partner-left notice).
+  const [notice, setNotice] = useState("");
   const [isLoading, setIsLoading] = useState(false);
 
   // currentIndex === foods.length means the player has seen every dish (spec 0002).
@@ -75,6 +79,7 @@ export function useRoomSession() {
     setCurrentIndex(0);
     setJoinCode("");
     setError(nextError);
+    setNotice("");
     setStep("home");
     clearStoredSession();
   }, [clearStoredSession]);
@@ -233,8 +238,12 @@ export function useRoomSession() {
     window.localStorage.setItem(ROLE_KEY, role);
   }, [clearStoredSession, role, roomCode, roomId]);
 
+  // Sync on every in-room step. The subscription lives for the whole room, not per step,
+  // so step-dependent decisions below use functional updates to read the current step.
+  const inRoom = step !== "home";
+
   useEffect(() => {
-    if (!roomId || !role || (step !== "preferences" && step !== "swipe")) {
+    if (!roomId || !role || !inRoom) {
       return;
     }
 
@@ -242,6 +251,8 @@ export function useRoomSession() {
     let running = false;
     let queued = false;
     let debounceId: number | undefined;
+    // Whether the last successful sync saw a guest (null until the first one).
+    let hadGuest: boolean | null = null;
 
     const syncRoomState = async () => {
       if (running) {
@@ -266,14 +277,40 @@ export function useRoomSession() {
         setPlacePrompt(room.placePrompt);
         setPreferencesReady(room.preferencesReady);
 
+        if (role === "A") {
+          if (hadGuest && !room.hasGuest) {
+            // The newest news: an older error (say, from going offline) must not hide it.
+            setError("");
+            setNotice(partnerLeftCopy(room.roomCode));
+          } else if (!hadGuest && room.hasGuest) {
+            // A new partner joined, so the old notice no longer applies.
+            setNotice("");
+          }
+
+          hadGuest = room.hasGuest;
+        }
+
         if (room.match) {
-          setMatch(room.match);
-          setStep("match");
+          // The first match wins, and a sync never moves Locations back to Match.
+          const matched = room.match;
+          setMatch((current) => current ?? matched);
+          setStep((current) => (current === "preferences" || current === "swipe" ? "match" : current));
           return;
         }
 
         if (role === "A") {
-          setStep(room.preferencesReady ? "swipe" : "preferences");
+          // No match and no guest means the guest left and the database cleared the match.
+          // With a guest present, a missing match is only a read that raced a new like.
+          if (!room.hasGuest) {
+            setMatch(null);
+          }
+
+          setStep((current) => {
+            if (current === "match" || current === "result") {
+              return room.hasGuest ? current : "swipe";
+            }
+            return room.preferencesReady ? "swipe" : "preferences";
+          });
         }
       } catch (requestError) {
         if (!active) {
@@ -315,7 +352,7 @@ export function useRoomSession() {
       window.clearInterval(intervalId);
       unsubscribe();
     };
-  }, [resetToHome, role, roomId, step]);
+  }, [inRoom, resetToHome, role, roomId]);
 
   return {
     roomCode,
@@ -332,6 +369,7 @@ export function useRoomSession() {
     placePreferenceSummary,
     preferencesReady,
     error,
+    notice,
     isLoading,
     createRoomSession,
     joinRoomSession,
