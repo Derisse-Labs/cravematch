@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 
 import { useDeck } from "@/lib/deck";
 import { getPlacePreferenceSummary, rankPlaces } from "@/lib/place-ranking";
@@ -260,6 +260,8 @@ export function useRoomSession() {
   // Sync on every in-room step. The subscription lives for the whole room, not per step,
   // so step-dependent decisions below use functional updates to read the current step.
   const inRoom = step !== "home";
+  const refreshRef = useRef<() => Promise<void>>(async () => {});
+  const refreshRoom = useCallback(() => refreshRef.current(), []);
 
   useEffect(() => {
     if (!roomId || !role || !inRoom) {
@@ -357,16 +359,30 @@ export function useRoomSession() {
 
     let unsubscribe = () => {};
 
-    try {
-      unsubscribe = subscribeToRoom(roomId, scheduleSync);
-    } catch {
-      // Without realtime the fallback poll below still keeps the room in sync.
-    }
+    const subscribe = () => {
+      try {
+        unsubscribe = subscribeToRoom(roomId, scheduleSync);
+      } catch {
+        // Without realtime the fallback poll below still keeps the room in sync.
+        unsubscribe = () => {};
+      }
+    };
+
+    subscribe();
+
+    // Pull to refresh (spec 0011): restart Realtime and refetch, without losing the swipe position.
+    refreshRef.current = async () => {
+      setError("");
+      unsubscribe();
+      subscribe();
+      await syncRoomState();
+    };
 
     const intervalId = window.setInterval(() => void syncRoomState(), FALLBACK_POLL_MS);
 
     return () => {
       active = false;
+      refreshRef.current = async () => {};
       window.clearTimeout(debounceId);
       window.clearInterval(intervalId);
       unsubscribe();
@@ -401,6 +417,7 @@ export function useRoomSession() {
     skipPlacePreferences,
     showResults,
     leaveRoom,
+    refreshRoom,
     updateJoinCode,
   };
 }

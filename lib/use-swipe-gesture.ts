@@ -44,8 +44,8 @@ function releaseVelocity(samples: Sample[]) {
   return elapsed > 0 ? (last.x - first.x) / elapsed : 0;
 }
 
-// Longest feedback animation (swipe-feedback-like, 820ms) plus a little slack.
-const FEEDBACK_MS = 900;
+// The tint animation (fb-flash, 380ms) plus a little slack.
+const FEEDBACK_MS = 450;
 
 export function useSwipeGesture({ onLike, onSkip, disabled = false }: SwipeGestureOptions) {
   const reducedMotion = usePrefersReducedMotion();
@@ -88,13 +88,17 @@ export function useSwipeGesture({ onLike, onSkip, disabled = false }: SwipeGestu
       window.clearTimeout(timerRef.current);
       const callback = direction === "right" ? onLike : onSkip;
       haptic("tap");
-      setFeedback((previous) => ({ direction, key: (previous?.key ?? 0) + 1 }));
-      // Drop it once it has played (even if Swipe unmounted on a match), so coming back does not replay it.
-      window.clearTimeout(feedbackTimerRef.current);
-      feedbackTimerRef.current = window.setTimeout(() => setFeedback(null), FEEDBACK_MS);
+      // Tint the next card as it takes the top spot.
+      const flash = () => {
+        setFeedback((previous) => ({ direction, key: (previous?.key ?? 0) + 1 }));
+        // Drop it once it has played (even if Swipe unmounted on a match), so coming back does not replay it.
+        window.clearTimeout(feedbackTimerRef.current);
+        feedbackTimerRef.current = window.setTimeout(() => setFeedback(null), FEEDBACK_MS);
+      };
 
       if (reducedMotion) {
         update("idle", REST);
+        flash();
         void callback();
         return;
       }
@@ -114,6 +118,7 @@ export function useSwipeGesture({ onLike, onSkip, disabled = false }: SwipeGestu
       timerRef.current = window.setTimeout(() => {
         // Reset and advance in the same batch so the next card never renders off-screen.
         update("idle", REST);
+        flash();
         void callback();
       }, duration);
     },

@@ -18,6 +18,7 @@ export function SwipeCard({ food, style, isTop, pointerHandlers, likeStampStyle,
   return (
     <div
       aria-hidden={!isTop}
+      data-no-pull
       className={`absolute inset-0 select-none overflow-hidden rounded-[22px] bg-fill shadow-[0_10px_30px_rgba(0,0,0,0.14)] ${
         isTop ? "z-10" : "anim-card-in pointer-events-none"
       }`}
