@@ -154,19 +154,14 @@ img {
   animation: caret-blink 1s steps(1) infinite;
 }
 
-/* Like / skip tint over the next card (components/swipe-feedback.tsx). */
-@keyframes fb-flash {
-  0%,
-  30% {
+/* Like / skip tint on the next card, fading while the top card flies out (lib/use-swipe-gesture.ts). */
+@keyframes fb-tint-out {
+  from {
     opacity: 1;
   }
-  100% {
+  to {
     opacity: 0;
   }
-}
-
-.swipe-feedback {
-  animation: fb-flash 380ms ease-out both;
 }
 
 /* Room top bar and toast: iOS blurs the strip right under the notch, so iPhones get extra room (spec 0011). */
@@ -189,10 +184,5 @@ img {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
-  }
-
-  /* The like/skip tint is only a fade, so it stays. */
-  .swipe-feedback {
-    animation-duration: 380ms !important;
   }
 }

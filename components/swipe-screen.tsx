@@ -1,7 +1,6 @@
 import { Button } from "@/components/button";
 import { HeartIcon, CloseIcon } from "@/components/icons";
 import { SwipeCard } from "@/components/swipe-card";
-import { SwipeFeedback } from "@/components/swipe-feedback";
 import { RoomPlate, TopBar } from "@/components/top-bar";
 import type { DeckStatus } from "@/lib/deck";
 import type { SwipeGesture } from "@/lib/use-swipe-gesture";
@@ -76,14 +75,13 @@ export function SwipeScreen({
                 isTop={isTop}
                 likeStampStyle={gesture.likeStampStyle}
                 nopeStampStyle={gesture.nopeStampStyle}
+                likeTintStyle={gesture.likeTintStyle}
+                nopeTintStyle={gesture.nopeTintStyle}
                 pointerHandlers={gesture.pointerHandlers}
                 style={isTop ? gesture.cardStyle : gesture.backCardStyle}
               />
             );
           })}
-          {gesture.feedback ? (
-            <SwipeFeedback key={gesture.feedback.key} direction={gesture.feedback.direction} />
-          ) : null}
         </div>
       </div>
 

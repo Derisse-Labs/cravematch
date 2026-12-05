@@ -44,16 +44,11 @@ function releaseVelocity(samples: Sample[]) {
   return elapsed > 0 ? (last.x - first.x) / elapsed : 0;
 }
 
-// The tint animation (fb-flash, 380ms) plus a little slack.
-const FEEDBACK_MS = 450;
-
 export function useSwipeGesture({ onLike, onSkip, disabled = false }: SwipeGestureOptions) {
   const reducedMotion = usePrefersReducedMotion();
   const [offset, setOffset] = useState<Point>(REST);
   const [phase, setPhase] = useState<Phase>("idle");
   const [flyMs, setFlyMs] = useState(260);
-  // Bumped on every like/skip so the feedback overlay can replay its animation.
-  const [feedback, setFeedback] = useState<{ direction: SwipeDirection; key: number } | null>(null);
 
   const offsetRef = useRef<Point>(REST);
   const phaseRef = useRef<Phase>("idle");
@@ -62,7 +57,6 @@ export function useSwipeGesture({ onLike, onSkip, disabled = false }: SwipeGestu
   const pointerIdRef = useRef<number | null>(null);
   const timerRef = useRef<number | undefined>(undefined);
   const autoDragRef = useRef<number | null>(null); // rAF id while a button press is "dragging" the card
-  const feedbackTimerRef = useRef<number | undefined>(undefined);
 
   const update = useCallback((nextPhase: Phase, nextOffset: Point) => {
     phaseRef.current = nextPhase;
@@ -74,7 +68,6 @@ export function useSwipeGesture({ onLike, onSkip, disabled = false }: SwipeGestu
   useEffect(
     () => () => {
       window.clearTimeout(timerRef.current);
-      window.clearTimeout(feedbackTimerRef.current);
       if (autoDragRef.current !== null) {
         cancelAnimationFrame(autoDragRef.current);
       }
@@ -88,17 +81,9 @@ export function useSwipeGesture({ onLike, onSkip, disabled = false }: SwipeGestu
       window.clearTimeout(timerRef.current);
       const callback = direction === "right" ? onLike : onSkip;
       haptic("tap");
-      // Tint the next card as it takes the top spot.
-      const flash = () => {
-        setFeedback((previous) => ({ direction, key: (previous?.key ?? 0) + 1 }));
-        // Drop it once it has played (even if Swipe unmounted on a match), so coming back does not replay it.
-        window.clearTimeout(feedbackTimerRef.current);
-        feedbackTimerRef.current = window.setTimeout(() => setFeedback(null), FEEDBACK_MS);
-      };
 
       if (reducedMotion) {
         update("idle", REST);
-        flash();
         void callback();
         return;
       }
@@ -118,7 +103,6 @@ export function useSwipeGesture({ onLike, onSkip, disabled = false }: SwipeGestu
       timerRef.current = window.setTimeout(() => {
         // Reset and advance in the same batch so the next card never renders off-screen.
         update("idle", REST);
-        flash();
         void callback();
       }, duration);
     },
@@ -283,16 +267,30 @@ export function useSwipeGesture({ onLike, onSkip, disabled = false }: SwipeGestu
   const likeStampStyle: CSSProperties = { opacity: stampOpacity(progress), transition: stampTransition };
   const nopeStampStyle: CSSProperties = { opacity: stampOpacity(-progress), transition: stampTransition };
 
+  // Tint over the next card: rises with the drag and has faded out by the time the swipe ends (spec 0011).
+  const tintStyle = (value: number): CSSProperties => {
+    if (phase === "dragging") {
+      return { opacity: clamp(value * 2, 0, 1) };
+    }
+    if (phase === "flying" && value > 0) {
+      return { animation: `fb-tint-out ${flyMs}ms ease-in both` };
+    }
+    return { opacity: 0, transition: "opacity 180ms ease-out" };
+  };
+  const likeTintStyle = tintStyle(progress);
+  const nopeTintStyle = tintStyle(-progress);
+
   const triggerLike = useCallback(() => swipeFromButton("right"), [swipeFromButton]);
   const triggerSkip = useCallback(() => swipeFromButton("left"), [swipeFromButton]);
 
   return {
-    feedback,
     progress,
     cardStyle,
     backCardStyle,
     likeStampStyle,
     nopeStampStyle,
+    likeTintStyle,
+    nopeTintStyle,
     pointerHandlers,
     triggerLike,
     triggerSkip,
