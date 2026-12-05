@@ -1,34 +1,313 @@
 @import "tailwindcss";
 
-:root {
-  color-scheme: light;
-  --font-plus-jakarta-sans: "Plus Jakarta Sans Variable";
+/* Design tokens: basil green on herb-tinted neutrals. Light values here, dark overrides below. */
+@theme {
+  --font-sans: -apple-system, BlinkMacSystemFont, system-ui, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+
+  --color-bg: #f1f3ef;
+  --color-surface: #ffffff;
+  --color-fill: #e4e8e2;
+  --color-label: #111612;
+  --color-label-secondary: #5d665f;
+  --color-label-tertiary: #a3aba5;
+  --color-separator: #cfd5cf;
+  --color-accent: #1f6b45;
+  --color-accent-text: #1f6b45;
+  --color-on-accent: #ffffff;
+  --color-danger: #c4161c;
+
+  --ease-ios: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-* {
-  box-sizing: border-box;
+@media (prefers-color-scheme: dark) {
+  :root {
+    --color-bg: #0c0f0d;
+    --color-surface: #171b18;
+    --color-fill: #232925;
+    --color-label: #f3f5f2;
+    --color-label-secondary: #9aa39c;
+    --color-label-tertiary: #5b635d;
+    --color-separator: #2e3530;
+    --color-accent: #237a4e;
+    --color-accent-text: #66cf92;
+    --color-danger: #ff6961;
+  }
+}
+
+:root {
+  color-scheme: light dark;
 }
 
 html,
-body {
-  min-height: 100%;
+body,
+#root {
+  height: 100%;
+}
+
+html {
+  overscroll-behavior: none;
+  -webkit-text-size-adjust: 100%;
 }
 
 body {
   margin: 0;
-  background:
-    radial-gradient(circle at top, rgba(255, 143, 117, 0.45), transparent 38%),
-    linear-gradient(180deg, #fff7f4 0%, #fff1ec 100%);
-  color: #1f2937;
-  font-family: var(--font-plus-jakarta-sans), sans-serif;
+  overflow: hidden;
+  overscroll-behavior: none;
+  background: var(--color-bg);
+  color: var(--color-label);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  -webkit-tap-highlight-color: transparent;
 }
 
 button,
-input {
+a,
+label {
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+  touch-action: manipulation;
+}
+
+button,
+input,
+textarea {
   font: inherit;
+}
+
+input,
+textarea {
+  caret-color: var(--color-accent-text);
+}
+
+::selection {
+  background: color-mix(in srgb, var(--color-accent) 28%, transparent);
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-accent-text);
+  outline-offset: 2px;
 }
 
 img {
   display: block;
   max-width: 100%;
+  -webkit-user-drag: none;
+}
+
+/* Step transitions */
+@keyframes screen-push {
+  from {
+    opacity: 0;
+    transform: translateX(32px);
+  }
+}
+
+@keyframes screen-fade {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes screen-modal {
+  from {
+    opacity: 0;
+    transform: translateY(24px) scale(0.94);
+  }
+}
+
+@keyframes toast-in {
+  from {
+    opacity: 0;
+    transform: translateY(-16px);
+  }
+}
+
+@keyframes caret-blink {
+  50% {
+    opacity: 0;
+  }
+}
+
+.anim-push {
+  animation: screen-push 360ms var(--ease-ios) both;
+}
+
+.anim-fade {
+  animation: screen-fade 240ms ease-out both;
+}
+
+.anim-modal {
+  animation: screen-modal 420ms var(--ease-ios) both;
+}
+
+.anim-card-in {
+  animation: screen-fade 220ms ease-out both;
+}
+
+.anim-toast {
+  animation: toast-in 320ms var(--ease-ios) both;
+}
+
+.anim-caret {
+  animation: caret-blink 1s steps(1) infinite;
+}
+
+/* Like / skip confirmation over the swipe stack (components/swipe-feedback.tsx). */
+@keyframes fb-out-like {
+  0%,
+  62% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.12);
+  }
+}
+
+@keyframes fb-out-skip {
+  0%,
+  62% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+}
+
+@keyframes fb-pop {
+  0% {
+    transform: scale(0.35);
+  }
+  55% {
+    transform: scale(1.1);
+  }
+  78% {
+    transform: scale(0.96);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+@keyframes fb-beat {
+  0%,
+  35% {
+    transform: scale(0.6);
+  }
+  60% {
+    transform: scale(1.18);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+@keyframes fb-ring {
+  0% {
+    opacity: 0.9;
+    transform: scale(0.8);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.9);
+  }
+}
+
+@keyframes fb-leaf {
+  0% {
+    opacity: 0;
+    transform: translate(0, 0) rotate(var(--tilt)) scale(0.4);
+  }
+  20% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translate(var(--dx), calc(var(--dy) + 18px)) rotate(calc(var(--tilt) + var(--spin))) scale(1);
+  }
+}
+
+@keyframes fb-stick {
+  from {
+    opacity: 0;
+    transform: rotate(var(--r)) translateX(-34px);
+  }
+  to {
+    opacity: 1;
+    transform: rotate(var(--r)) translateX(0);
+  }
+}
+
+@keyframes fb-settle {
+  from {
+    transform: scale(0.7) rotate(-8deg);
+  }
+  to {
+    transform: scale(1) rotate(0);
+  }
+}
+
+.swipe-feedback-like {
+  animation: fb-out-like 820ms ease-out both;
+}
+
+.swipe-feedback-skip {
+  animation: fb-out-skip 760ms ease-out both;
+}
+
+.swipe-feedback-like .fb-badge {
+  animation: fb-pop 460ms var(--ease-ios) both;
+}
+
+.swipe-feedback-skip .fb-badge {
+  animation: fb-settle 380ms var(--ease-ios) both;
+}
+
+.fb-heart {
+  animation: fb-beat 520ms var(--ease-ios) both;
+}
+
+.fb-ring {
+  animation: fb-ring 560ms 60ms ease-out both;
+}
+
+.fb-leaf {
+  animation: fb-leaf 700ms 80ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.fb-stick {
+  transform-box: view-box;
+  transform-origin: 0 0;
+  animation: fb-stick 260ms var(--ease-ios) both;
+}
+
+@keyframes fb-fade {
+  0%,
+  100% {
+    opacity: 0;
+  }
+  20%,
+  65% {
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  /* The like/skip confirmation keeps a plain fade; its moving parts snap to their resting state. */
+  .swipe-feedback {
+    animation: fb-fade 800ms ease-out both !important;
+  }
 }

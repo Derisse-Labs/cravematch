@@ -7,12 +7,81 @@
       content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover"
     />
     <title>CraveMatch</title>
-    <meta name="description" content="Minimal Tinder for Vietnamese food in Da Nang" />
-    <meta name="theme-color" content="#ff5f40" />
+    <meta name="description" content="Swipe Vietnamese dishes with a friend and eat the one you both like." />
+    <meta name="theme-color" content="#f1f3ef" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#0c0f0d" media="(prefers-color-scheme: dark)" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <!-- "default" keeps the status bar text readable in light mode; iOS 15+ tints it from the theme-color above. -->
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <meta name="apple-mobile-web-app-title" content="CraveMatch" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <style>
+      /* Launch splash: painted from the HTML alone, removed by src/main.tsx once the app renders. */
+      #splash {
+        position: fixed;
+        inset: 0;
+        z-index: 100;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 14px;
+        background: #f1f3ef;
+        color: #111612;
+        font: 600 22px/1.2 -apple-system, BlinkMacSystemFont, system-ui, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+        -webkit-font-smoothing: antialiased;
+        transition: opacity 300ms ease-out;
+      }
+      #splash svg {
+        width: 96px;
+        height: 96px;
+        animation: splash-in 520ms cubic-bezier(0.22, 1, 0.36, 1) both;
+      }
+      #splash span {
+        animation: splash-in 520ms 80ms cubic-bezier(0.22, 1, 0.36, 1) both;
+      }
+      #splash.is-leaving {
+        opacity: 0;
+        pointer-events: none;
+      }
+      #splash.is-leaving svg {
+        animation: splash-out 300ms ease-in both;
+      }
+      @keyframes splash-in {
+        from {
+          opacity: 0;
+          transform: scale(0.92);
+        }
+      }
+      @keyframes splash-out {
+        to {
+          transform: scale(1.08);
+        }
+      }
+      @media (prefers-color-scheme: dark) {
+        #splash {
+          background: #0c0f0d;
+          color: #f3f5f2;
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        #splash,
+        #splash svg,
+        #splash span,
+        #splash.is-leaving svg {
+          animation: none;
+          transition: none;
+        }
+      }
+    </style>
   </head>
   <body class="font-sans">
+    <div id="splash" aria-hidden="true">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#1f6b45"/><g fill="#fff"><circle cx="24" cy="25" r="11.314"/><circle cx="40" cy="25" r="11.314"/><path d="M16 33 32 17 48 33 32 49z"/></g><g fill="none" stroke="#1f6b45" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21.5 30h21a10.5 10.5 0 0 1-21 0M29.5 43h5M30 30l11-13M34 30l11-10"/></g></svg>
+      <span>CraveMatch</span>
+    </div>
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>

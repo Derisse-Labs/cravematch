@@ -1,9 +1,12 @@
-import { useEffect } from "react";
+import { useEffect, useRef } from "react";
 
 import confetti from "canvas-confetti";
 
-import { PrimaryButton } from "@/components/primary-button";
-import { RoomExitButton } from "@/components/room-exit-button";
+import { BottomBar } from "@/components/bottom-bar";
+import { Button } from "@/components/button";
+import { TopBar } from "@/components/top-bar";
+import { haptic } from "@/lib/haptics";
+import { sizedImage } from "@/lib/image-url";
 import type { FoodItem } from "@/lib/types";
 
 type MatchScreenProps = {
@@ -12,53 +15,66 @@ type MatchScreenProps = {
   onSeePlaces: () => void;
 };
 
-export function MatchScreen({ food, onLeaveRoom, onSeePlaces }: MatchScreenProps) {
-  useEffect(() => {
-    const fire = () => {
-      confetti({
-        particleCount: 120,
-        spread: 72,
-        startVelocity: 32,
-        origin: { y: 0.62 },
-      });
-    };
+const CONFETTI_COLORS = ["#1f6b45", "#66cf92", "#9aa39c", "#cfd5cf"];
 
-    fire();
+export function MatchScreen({ food, onLeaveRoom, onSeePlaces }: MatchScreenProps) {
+  const canvasRef = useRef<HTMLCanvasElement>(null);
+
+  useEffect(() => {
+    haptic("success");
+    const canvas = canvasRef.current;
+    if (!canvas) {
+      return;
+    }
+
+    // Own canvas, layered under the text, so the burst never covers the headline.
+    const burst = confetti.create(canvas, { resize: true, disableForReducedMotion: true });
+    const timer = window.setTimeout(() => {
+      void burst({
+        particleCount: 70,
+        spread: 70,
+        startVelocity: 34,
+        gravity: 1.1,
+        ticks: 160,
+        scalar: 0.9,
+        origin: { y: 0.55 },
+        colors: CONFETTI_COLORS,
+      });
+    }, 180);
+
+    return () => {
+      window.clearTimeout(timer);
+      burst.reset();
+    };
   }, []);
 
   return (
-    <div className="relative flex min-h-0 flex-1 flex-col justify-between overflow-y-auto px-4 pb-[calc(1.25rem+env(safe-area-inset-bottom))] pt-[calc(1rem+env(safe-area-inset-top))] text-[#2b1814] sm:px-6 sm:py-8">
-      <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(255,95,64,0.72),transparent_68%)] opacity-70" />
+    <>
+      <canvas ref={canvasRef} aria-hidden="true" className="pointer-events-none absolute inset-0 h-full w-full" />
 
-      <div className="relative z-10 flex items-center justify-between gap-3">
-        <div className="text-xs font-bold uppercase tracking-[0.24em] text-[#7c2d12]">Shared match found</div>
-        <RoomExitButton inverse onClick={onLeaveRoom} />
+      <TopBar onClose={onLeaveRoom} />
+
+      <div className="relative flex min-h-0 flex-1 flex-col items-center justify-center overflow-y-auto overscroll-contain px-6 text-center">
+        <h1 className="text-[34px] font-bold leading-[41px] tracking-[-0.01em]">It&apos;s a match</h1>
+        <p className="mt-1 text-[17px] text-label-secondary">You both liked this one.</p>
+
+        <img
+          alt=""
+          className="mt-7 aspect-square w-full max-w-[300px] rounded-[24px] bg-fill object-cover shadow-[0_10px_30px_rgba(0,0,0,0.14)]"
+          draggable={false}
+          {...sizedImage(food.image, 300, 300)}
+        />
+
+        <p className="mt-6 text-[28px] font-bold leading-[34px]">
+          {food.name} <span className="font-normal">{food.emoji}</span>
+        </p>
       </div>
 
-      <div className="relative z-10 flex flex-1 flex-col items-center justify-center gap-6 py-8 text-center">
-        <div className="space-y-3 rounded-[28px] border border-white/70 bg-white/72 px-6 py-5 shadow-[0_18px_40px_rgba(255,95,64,0.14)] backdrop-blur-md">
-          <p className="text-sm font-bold uppercase tracking-[0.28em] text-[#b3290f]">CraveMatch</p>
-          <h1 className="text-5xl font-extrabold tracking-[-0.05em] text-[#221b19]">It&apos;s a Match!</h1>
-        </div>
-
-        <div className="relative h-52 w-52 overflow-hidden rounded-full border-4 border-white/75 shadow-[0_24px_56px_rgba(255,95,64,0.35)]">
-          <img alt={food.name} className="h-full w-full object-cover" src={food.image} />
-        </div>
-
-        <div className="space-y-2">
-          <p className="text-lg font-semibold text-[#6f3b2d]">You both want:</p>
-          <p className="text-3xl font-extrabold tracking-[-0.04em] text-[#9a3412]">
-            <span className="mr-2">{food.emoji}</span>
-            {food.name}
-          </p>
-        </div>
-      </div>
-
-      <div className="relative z-10">
-        <PrimaryButton className="w-full" onClick={onSeePlaces}>
+      <BottomBar>
+        <Button className="relative" onClick={onSeePlaces}>
           See places
-        </PrimaryButton>
-      </div>
-    </div>
+        </Button>
+      </BottomBar>
+    </>
   );
 }

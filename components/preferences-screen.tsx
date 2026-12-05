@@ -1,11 +1,12 @@
 import { useEffect, useState } from "react";
 
-import { PrimaryButton } from "@/components/primary-button";
-import { RoomExitButton } from "@/components/room-exit-button";
+import { BottomBar } from "@/components/bottom-bar";
+import { Button } from "@/components/button";
+import { ShareCodeButton } from "@/components/share-code-button";
+import { RoomPlate, TopBar } from "@/components/top-bar";
 
 type PreferencesScreenProps = {
   roomCode: string;
-  error: string;
   isLoading: boolean;
   initialPrompt: string;
   onContinue: (prompt: string) => Promise<void>;
@@ -13,9 +14,32 @@ type PreferencesScreenProps = {
   onLeaveRoom: () => void;
 };
 
+const MAX_LENGTH = 140;
+const SUGGESTIONS = ["cheap", "close", "quick", "local", "lively"];
+
+const suggestionPattern = (suggestion: string, flags = "i") => new RegExp(`\\b${suggestion}\\b`, flags);
+
+function hasSuggestion(prompt: string, suggestion: string) {
+  return suggestionPattern(suggestion).test(prompt);
+}
+
+/** Remove a suggestion's words and tidy the commas and spaces it leaves behind. */
+function removeSuggestion(prompt: string, suggestion: string) {
+  return prompt
+    .replace(suggestionPattern(suggestion, "gi"), "")
+    .replace(/\s*,(\s*,)+/g, ",")
+    .replace(/\s+,/g, ",")
+    .replace(/\s{2,}/g, " ")
+    .replace(/^[\s,]+|[\s,]+$/g, "");
+}
+
+function appendSuggestion(prompt: string, suggestion: string) {
+  const trimmed = prompt.trim();
+  return (trimmed ? `${trimmed}, ${suggestion}` : suggestion).slice(0, MAX_LENGTH);
+}
+
 export function PreferencesScreen({
   roomCode,
-  error,
   isLoading,
   initialPrompt,
   onContinue,
@@ -29,64 +53,74 @@ export function PreferencesScreen({
   }, [initialPrompt]);
 
   return (
-    <div className="flex min-h-0 flex-1 flex-col justify-between overflow-y-auto px-4 pb-[calc(1.25rem+env(safe-area-inset-bottom))] pt-[calc(1rem+env(safe-area-inset-top))] sm:px-6 sm:py-8">
-      <div className="space-y-6">
-        <div className="flex items-start justify-between gap-3">
-          <div className="space-y-3">
-            <p className="text-xs font-bold uppercase tracking-[0.22em] text-[#9a3412]">Room ready</p>
-            <h1 className="max-w-[16rem] text-4xl font-extrabold tracking-[-0.05em] text-[#221b19]">
-              What are you in the mood for?
-            </h1>
-            <p className="max-w-[20rem] text-sm leading-6 text-[#6b4a42]">
-              Add a short vibe and we&apos;ll rank the places by distance, price and vibe.
-            </p>
-          </div>
-          <RoomExitButton onClick={onLeaveRoom} />
+    <>
+      <TopBar onClose={onLeaveRoom} />
+
+      <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-4 pb-4">
+        <div className="flex items-center justify-between gap-3">
+          <h1 className="flex items-center gap-2.5 text-[34px] font-bold leading-[41px] tracking-[-0.01em]">
+            Room <RoomPlate code={roomCode} size="lg" />
+          </h1>
+          <ShareCodeButton roomCode={roomCode} />
         </div>
+        <p className="mt-1 text-[17px] leading-[22px] text-label-secondary">
+          Send this code to the other phone.
+        </p>
 
-        <div className="rounded-[28px] border border-white/80 bg-white/92 p-5 shadow-[0_18px_40px_rgba(255,95,64,0.10)]">
-          <div className="space-y-5">
-            <div className="rounded-2xl bg-[#fff3ef] px-4 py-3">
-              <p className="text-xs font-bold uppercase tracking-[0.18em] text-[#b3290f]">Share this code</p>
-              <p className="mt-2 text-3xl font-extrabold uppercase tracking-[0.18em] text-[#7c2d12]">{roomCode}</p>
-            </div>
+        <label className="mt-8 block text-[20px] font-semibold leading-[25px]" htmlFor="place-prompt">
+          What are you in the mood for?
+        </label>
+        <p className="mt-0.5 text-[15px] text-label-secondary">Used to rank places once you match.</p>
 
-            <div className="space-y-3">
-              <label className="text-xs font-bold uppercase tracking-[0.2em] text-[#9a3412]" htmlFor="place-prompt">
-                AI filter
-              </label>
-              <textarea
-                id="place-prompt"
-                className="min-h-32 w-full resize-none rounded-[24px] border border-[#f3d0c7] bg-white px-4 py-4 text-base text-[#3b2b27] outline-none ring-0 placeholder:text-[#c08472] focus:border-[#ff5f40]"
-                enterKeyHint="done"
-                maxLength={140}
-                onChange={(event) => setPrompt(event.target.value)}
-                placeholder="Cheap and close, or a lively local spot..."
-                value={prompt}
-              />
-              <p className="text-sm leading-6 text-[#7b5e56]">
-                Try: <span className="font-semibold text-[#9a3412]">cheap</span>, <span className="font-semibold text-[#9a3412]">close</span>, <span className="font-semibold text-[#9a3412]">quick</span>, <span className="font-semibold text-[#9a3412]">local</span>, or <span className="font-semibold text-[#9a3412]">lively</span>.
-              </p>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <div className="space-y-3 pt-6">
-        {error ? (
-          <p className="rounded-2xl border border-red-200 bg-red-50 px-4 py-3 text-sm font-medium text-red-700">
-            {error}
+        <div className="mt-3 rounded-[12px] bg-surface ring-[0.5px] ring-separator focus-within:ring-2 focus-within:ring-label">
+          <textarea
+            className="block min-h-28 w-full resize-none bg-transparent px-4 pt-3 text-[17px] leading-[22px] text-label outline-none placeholder:text-label-secondary"
+            enterKeyHint="done"
+            id="place-prompt"
+            maxLength={MAX_LENGTH}
+            onChange={(event) => setPrompt(event.target.value)}
+            placeholder="Cheap and close, or a lively local spot"
+            value={prompt}
+          />
+          <p className="px-4 pb-2 text-right text-[13px] tabular-nums text-label-secondary">
+            {prompt.length}/{MAX_LENGTH}
           </p>
-        ) : null}
+        </div>
 
-        <PrimaryButton className="w-full" disabled={isLoading} onClick={() => void onContinue(prompt)}>
-          {isLoading ? "Saving..." : "Continue"}
-        </PrimaryButton>
-
-        <PrimaryButton className="w-full" disabled={isLoading} onClick={() => void onSkip()} variant="secondary">
-          Skip and sort by distance
-        </PrimaryButton>
+        <div className="mt-3 flex flex-wrap gap-2">
+          {SUGGESTIONS.map((suggestion) => {
+            const selected = hasSuggestion(prompt, suggestion);
+            return (
+              <button
+                key={suggestion}
+                aria-pressed={selected}
+                className={`relative after:absolute after:inset-x-0 after:-inset-y-1 after:content-[''] h-9 rounded-full px-3.5 text-[15px] font-medium transition-opacity active:opacity-60 active:duration-0 ${
+                  selected ? "bg-label text-bg" : "bg-fill text-label"
+                }`}
+                onClick={() =>
+                  setPrompt((current) =>
+                    hasSuggestion(current, suggestion)
+                      ? removeSuggestion(current, suggestion)
+                      : appendSuggestion(current, suggestion),
+                  )
+                }
+                type="button"
+              >
+                {suggestion}
+              </button>
+            );
+          })}
+        </div>
       </div>
-    </div>
+
+      <BottomBar>
+        <Button disabled={isLoading} onClick={() => void onContinue(prompt)}>
+          {isLoading ? "Saving…" : "Continue"}
+        </Button>
+        <Button disabled={isLoading} onClick={() => void onSkip()} variant="plain">
+          Skip
+        </Button>
+      </BottomBar>
+    </>
   );
 }
