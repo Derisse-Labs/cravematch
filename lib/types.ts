@@ -9,6 +9,9 @@ export type FoodPlace = {
   lng: number;
   price: string;
   googleMapsUrl: string;
+  tags?: string[];
+  openingHours?: string;
+  source?: "osm" | "overture" | "manual";
 };
 
 export type FoodItem = {
@@ -23,8 +26,6 @@ export type RankedFoodPlace = FoodPlace & {
   distanceMeters: number;
   distanceLabel: string;
   priceTier: 1 | 2 | 3;
-  rating: number;
-  reviewCount: number;
   tags: string[];
 };
 

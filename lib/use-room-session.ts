@@ -13,7 +13,7 @@ import {
 } from "@/lib/room-client";
 import { normalizeRoomCode } from "@/lib/room-utils";
 import { ensureSession } from "@/lib/supabase";
-import type { Role, Step } from "@/lib/types";
+import type { FoodItem, Role, Step } from "@/lib/types";
 
 const ROOM_ID_KEY = "cravematch-roomId";
 const ROOM_CODE_KEY = "cravematch-roomCode";
@@ -35,8 +35,10 @@ export function useRoomSession() {
   const [error, setError] = useState("");
   const [isLoading, setIsLoading] = useState(false);
 
-  const currentFood = foods[currentIndex] ?? foods[0];
-  const nextFood = foods[(currentIndex + 1) % foods.length] ?? foods[0];
+  // currentIndex === foods.length means the player has seen every dish (spec 0002).
+  const currentFood: FoodItem | null = foods[currentIndex] ?? null;
+  const nextFood: FoodItem | undefined = foods[currentIndex + 1];
+  const isDeckFinished = currentFood === null;
 
   const matchedFood = useMemo(
     () => foods.find((food) => food.id === match) ?? null,
@@ -51,7 +53,12 @@ export function useRoomSession() {
   const placePreferenceSummary = useMemo(() => getPlacePreferenceSummary(placePrompt), [placePrompt]);
 
   const advanceFood = useCallback(() => {
-    setCurrentIndex((index) => (index + 1) % foods.length);
+    setCurrentIndex((index) => Math.min(index + 1, foods.length));
+  }, []);
+
+  const restartDeck = useCallback(() => {
+    setError("");
+    setCurrentIndex(0);
   }, []);
 
   const clearStoredSession = useCallback(() => {
@@ -349,6 +356,8 @@ export function useRoomSession() {
     role,
     currentFood,
     nextFood,
+    isDeckFinished,
+    restartDeck,
     matchedFood,
     rankedPlaces,
     step,

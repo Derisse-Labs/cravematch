@@ -4,7 +4,6 @@ type ParsedPrompt = {
   prefersDistance: boolean;
   prefersBudget: boolean;
   prefersPremium: boolean;
-  prefersReviews: boolean;
   searchTerms: string[];
   preferredTags: string[];
 };
@@ -17,7 +16,6 @@ const DEMO_USER_LOCATION = {
 const DISTANCE_KEYWORDS = ["close", "near", "nearby", "quick", "walk", "walkable", "fast"];
 const BUDGET_KEYWORDS = ["cheap", "budget", "affordable", "value", "student"];
 const PREMIUM_KEYWORDS = ["date", "date night", "fancy", "premium", "nice", "special"];
-const REVIEW_KEYWORDS = ["best", "top", "top-rated", "high rated", "review", "reviews", "popular"];
 const TAG_KEYWORDS: Record<string, string[]> = {
   cozy: ["cozy", "cosy", "warm", "quiet"],
   local: ["local", "authentic", "traditional"],
@@ -26,7 +24,6 @@ const TAG_KEYWORDS: Record<string, string[]> = {
   lively: ["lively", "busy", "fun"],
   date: ["date", "romantic", "special"],
 };
-const TAG_POOL = ["cozy", "local", "casual", "quick", "lively", "date"] as const;
 const STOP_WORDS = new Set([
   "and",
   "the",
@@ -81,7 +78,6 @@ function parsePrompt(prompt: string): ParsedPrompt {
     prefersDistance: includesKeyword(normalizedPrompt, DISTANCE_KEYWORDS),
     prefersBudget: includesKeyword(normalizedPrompt, BUDGET_KEYWORDS),
     prefersPremium: includesKeyword(normalizedPrompt, PREMIUM_KEYWORDS),
-    prefersReviews: includesKeyword(normalizedPrompt, REVIEW_KEYWORDS),
     searchTerms: normalizedPrompt
       .split(" ")
       .filter((word) => word.length > 2 && !STOP_WORDS.has(word)),
@@ -89,21 +85,6 @@ function parsePrompt(prompt: string): ParsedPrompt {
       .filter(([, keywords]) => includesKeyword(normalizedPrompt, keywords))
       .map(([tag]) => tag),
   };
-}
-
-function hashString(value: string) {
-  let hash = 0;
-
-  for (let index = 0; index < value.length; index += 1) {
-    hash = (hash * 31 + value.charCodeAt(index)) >>> 0;
-  }
-
-  return hash;
-}
-
-function seededNumber(seed: number, min: number, max: number) {
-  const normalizedSeed = Math.abs(Math.sin(seed) * 10000) % 1;
-  return min + normalizedSeed * (max - min);
 }
 
 function getDistanceMeters(lat: number, lng: number) {
@@ -156,28 +137,6 @@ function getPriceTier(price: string): RankedFoodPlace["priceTier"] {
   return 3;
 }
 
-function getRating(place: FoodPlace) {
-  const seed = hashString(`${place.name}:${place.address}:rating`);
-  return Number(seededNumber(seed, 4.1, 4.9).toFixed(1));
-}
-
-function getReviewCount(place: FoodPlace) {
-  const seed = hashString(`${place.name}:${place.address}:reviews`);
-  return Math.round(seededNumber(seed, 120, 1800));
-}
-
-function getTags(place: FoodPlace) {
-  const baseSeed = hashString(`${place.name}:${place.address}:tags`);
-  const tags = new Set<string>();
-
-  for (let index = 0; index < TAG_POOL.length && tags.size < 3; index += 1) {
-    const tagIndex = Math.floor(seededNumber(baseSeed + index, 0, TAG_POOL.length));
-    tags.add(TAG_POOL[tagIndex] ?? TAG_POOL[0]);
-  }
-
-  return [...tags];
-}
-
 function getDistanceScore(distanceMeters: number, maxDistanceMeters: number) {
   if (maxDistanceMeters <= 0) {
     return 1;
@@ -192,10 +151,6 @@ function getBudgetScore(priceTier: RankedFoodPlace["priceTier"]) {
 
 function getPremiumScore(priceTier: RankedFoodPlace["priceTier"]) {
   return (priceTier - 1) / 2;
-}
-
-function getReviewSignal(reviewCount: number) {
-  return Math.min(reviewCount / 1800, 1);
 }
 
 function getTextMatchScore(place: FoodPlace, searchTerms: string[]) {
@@ -219,19 +174,14 @@ function getTagMatchScore(place: RankedFoodPlace, preferredTags: string[]) {
 }
 
 function toRankedPlace(place: FoodPlace): RankedFoodPlace {
-  const baseDistanceMeters = getDistanceMeters(place.lat, place.lng);
-  const distanceSeed = hashString(`${place.name}:${place.address}:distance`);
-  const distanceJitter = Math.round(seededNumber(distanceSeed, -120, 260));
-  const distanceMeters = Math.max(250, baseDistanceMeters + distanceJitter);
+  const distanceMeters = getDistanceMeters(place.lat, place.lng);
 
   return {
     ...place,
     distanceMeters,
     distanceLabel: formatDistance(distanceMeters),
     priceTier: getPriceTier(place.price),
-    rating: getRating(place),
-    reviewCount: getReviewCount(place),
-    tags: getTags(place),
+    tags: place.tags ?? [],
   };
 }
 
@@ -239,7 +189,7 @@ export function getPlacePreferenceSummary(prompt: string) {
   const trimmedPrompt = prompt.trim();
 
   if (!trimmedPrompt) {
-    return "Sorted by distance";
+    return "Sorted by distance from central Da Nang";
   }
 
   const parsedPrompt = parsePrompt(trimmedPrompt);
@@ -251,10 +201,6 @@ export function getPlacePreferenceSummary(prompt: string) {
 
   if (parsedPrompt.prefersBudget) {
     labels.push("better prices");
-  }
-
-  if (parsedPrompt.prefersReviews) {
-    labels.push("strong reviews");
   }
 
   if (parsedPrompt.prefersPremium) {
@@ -288,8 +234,6 @@ export function rankPlaces(places: FoodPlace[], prompt: string) {
       const distanceScore = getDistanceScore(place.distanceMeters, maxDistanceMeters);
       const budgetScore = getBudgetScore(place.priceTier);
       const premiumScore = getPremiumScore(place.priceTier);
-      const reviewScore = place.rating / 5;
-      const reviewSignal = getReviewSignal(place.reviewCount);
       const textMatchScore = getTextMatchScore(place, parsedPrompt.searchTerms);
       const tagMatchScore = getTagMatchScore(place, parsedPrompt.preferredTags);
 
@@ -297,8 +241,6 @@ export function rankPlaces(places: FoodPlace[], prompt: string) {
         distanceScore * (parsedPrompt.prefersDistance ? 3 : 1.2) +
         budgetScore * (parsedPrompt.prefersBudget ? 2.5 : 0) +
         premiumScore * (parsedPrompt.prefersPremium ? 2.2 : 0) +
-        reviewScore * (parsedPrompt.prefersReviews ? 2.3 : 0.6) +
-        reviewSignal * (parsedPrompt.prefersReviews ? 1.4 : 0.2) +
         tagMatchScore * (parsedPrompt.preferredTags.length > 0 ? 2 : 0) +
         textMatchScore * 2;
 
@@ -308,7 +250,6 @@ export function rankPlaces(places: FoodPlace[], prompt: string) {
       (left, right) =>
         right.score - left.score ||
         left.place.distanceMeters - right.place.distanceMeters ||
-        right.place.rating - left.place.rating ||
         left.place.priceTier - right.place.priceTier ||
         left.index - right.index,
     )
