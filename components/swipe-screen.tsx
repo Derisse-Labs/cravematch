@@ -3,6 +3,7 @@ import { HeartIcon, CloseIcon } from "@/components/icons";
 import { SwipeCard } from "@/components/swipe-card";
 import { SwipeFeedback } from "@/components/swipe-feedback";
 import { RoomPlate, TopBar } from "@/components/top-bar";
+import type { DeckStatus } from "@/lib/deck";
 import type { SwipeGesture } from "@/lib/use-swipe-gesture";
 import type { FoodItem, Role } from "@/lib/types";
 
@@ -10,10 +11,12 @@ type SwipeScreenProps = {
   roomCode: string;
   role: Role | null;
   currentFood: FoodItem | null;
+  deckStatus: DeckStatus;
   nextFood?: FoodItem;
   gesture: SwipeGesture;
   onLeaveRoom: () => void;
   onRestart: () => void;
+  onRetryDeck: () => void;
 };
 
 // The button on the side the card is dragged toward swells with the drag.
@@ -21,10 +24,12 @@ export function SwipeScreen({
   roomCode,
   role,
   currentFood,
+  deckStatus,
   nextFood,
   gesture,
   onLeaveRoom,
   onRestart,
+  onRetryDeck,
 }: SwipeScreenProps) {
   const topBar = (
     <TopBar
@@ -33,6 +38,16 @@ export function SwipeScreen({
       title={<RoomPlate code={roomCode} srLabel />}
     />
   );
+
+  // A room opened from a link on a first, uncached start waits for the deck (spec 0007).
+  if (deckStatus !== "ready") {
+    return (
+      <>
+        {topBar}
+        <DeckPending failed={deckStatus === "error"} onRetry={onRetryDeck} />
+      </>
+    );
+  }
 
   if (!currentFood) {
     return (
@@ -92,6 +107,31 @@ export function SwipeScreen({
           <HeartIcon />
         </button>
       </div>
+    </>
+  );
+}
+
+function DeckPending({ failed, onRetry }: { failed: boolean; onRetry: () => void }) {
+  return (
+    <>
+      <div className="flex min-h-0 flex-1 items-center px-3 pb-5 pt-2">
+        <div
+          className={`flex h-full max-h-[540px] w-full flex-col items-center justify-center rounded-[22px] bg-fill px-8 text-center ${
+            failed ? "" : "animate-pulse"
+          }`}
+          role={failed ? "alert" : "status"}
+        >
+          <p className="text-[17px] leading-[22px] text-label-secondary [text-wrap:balance]">
+            {failed ? "Couldn't load the menu. Check your connection and try again." : "Loading the menu…"}
+          </p>
+        </div>
+      </div>
+
+      {failed ? (
+        <div className="shrink-0 px-4 pb-[max(24px,env(safe-area-inset-bottom))]">
+          <Button onClick={onRetry}>Try again</Button>
+        </div>
+      ) : null}
     </>
   );
 }

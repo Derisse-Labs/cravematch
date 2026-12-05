@@ -6,6 +6,7 @@ import { MatchScreen } from "@/components/match-screen";
 import { PreferencesScreen } from "@/components/preferences-screen";
 import { SwipeScreen } from "@/components/swipe-screen";
 import { Toast } from "@/components/toast";
+import { useReloadForUpdateWhen } from "@/lib/app-update";
 import { errorCopy } from "@/lib/error-copy";
 import type { Step } from "@/lib/types";
 import { useRoomSession } from "@/lib/use-room-session";
@@ -34,6 +35,10 @@ export function CraveMatchApp() {
 
   const error = errorCopy(session.error);
 
+  // A new version reloads the page only on an idle Home: not in a room,
+  // not while creating or joining, and not over an error the user still has to read.
+  useReloadForUpdateWhen(session.step === "home" && !session.isLoading && !session.error);
+
   // Remember the step we came from to pick the transition (state adjusted during render).
   const [steps, setSteps] = useState({ current: session.step, previous: session.step });
   if (steps.current !== session.step) {
@@ -49,7 +54,10 @@ export function CraveMatchApp() {
         >
           {session.step === "home" ? (
             <HomeScreen
+              deckStatus={session.deckStatus}
               error={error}
+              heroFood={session.heroFood}
+              onRetryDeck={session.retryDeck}
               isLoading={session.isLoading}
               joinCode={session.joinCode}
               onCreateRoom={session.createRoomSession}
@@ -72,10 +80,12 @@ export function CraveMatchApp() {
           {session.step === "swipe" ? (
             <SwipeScreen
               currentFood={session.currentFood}
+              deckStatus={session.deckStatus}
               gesture={swipeGesture}
               nextFood={session.nextFood}
               onLeaveRoom={session.leaveRoom}
               onRestart={session.restartDeck}
+              onRetryDeck={session.retryDeck}
               role={session.role}
               roomCode={session.roomCode}
             />

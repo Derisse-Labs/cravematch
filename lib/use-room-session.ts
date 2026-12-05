@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
 
-import { foods } from "@/lib/foods";
+import { useDeck } from "@/lib/deck";
 import { getPlacePreferenceSummary, rankPlaces } from "@/lib/place-ranking";
 import {
   createRoomRequest,
@@ -39,14 +39,18 @@ export function useRoomSession() {
   const [notice, setNotice] = useState("");
   const [isLoading, setIsLoading] = useState(false);
 
+  // The deck swaps to a fresh copy only on the home screen (spec 0007).
+  const deck = useDeck(step === "home");
+  const foods = deck.foods;
+
   // currentIndex === foods.length means the player has seen every dish (spec 0002).
   const currentFood: FoodItem | null = foods[currentIndex] ?? null;
   const nextFood: FoodItem | undefined = foods[currentIndex + 1];
-  const isDeckFinished = currentFood === null;
+  const isDeckFinished = deck.status === "ready" && currentFood === null;
 
   const matchedFood = useMemo(
     () => foods.find((food) => food.id === match) ?? null,
-    [match],
+    [foods, match],
   );
 
   const rankedPlaces = useMemo(
@@ -58,7 +62,7 @@ export function useRoomSession() {
 
   const advanceFood = useCallback(() => {
     setCurrentIndex((index) => Math.min(index + 1, foods.length));
-  }, []);
+  }, [foods.length]);
 
   const restartDeck = useCallback(() => {
     setError("");
@@ -370,6 +374,9 @@ export function useRoomSession() {
   }, [inRoom, resetToHome, role, roomId]);
 
   return {
+    deckStatus: deck.status,
+    retryDeck: deck.retry,
+    heroFood: foods[0] ?? null,
     roomCode,
     role,
     currentFood,

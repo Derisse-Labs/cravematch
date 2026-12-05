@@ -32,6 +32,12 @@ docker run --rm --network supabase_default \
   amacneil/dbmate --migrations-dir /db/migrations --no-dump-schema up
 ```
 
+### First deploy of the deck in Supabase (spec 0007), once
+
+1. Create the admin user in Studio (Authentication → Add user, email and password, auto-confirm).
+2. In the SQL editor, after the migration: `insert into cravematch.admins (user_id) select id from auth.users where email = '<admin email>';`
+3. Put `CRAVEMATCH_ADMIN_EMAIL` and `CRAVEMATCH_ADMIN_PASSWORD` in the repo's gitignored `.env` (never with a `VITE_` prefix) for `pnpm import:places -- --push`.
+
 Use the Docker Hub image `amacneil/dbmate`: pulls from ghcr.io are denied on the VPS. A new table that needs Realtime also needs an admin step: add it to `bootstrap/cravematch-realtime.sql` and run that as `supabase_admin`.
 
 ## 3. Build and go live (on the VPS)

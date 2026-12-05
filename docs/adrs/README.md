@@ -20,7 +20,8 @@ One file per decision that is hard to reverse or that a future reader would ask 
 | [0008](0008-separate-api-hostname-and-cloudflare-access-for-studio.md) | A separate API hostname; Studio behind Cloudflare Access only | Accepted |
 | [0009](0009-docker-nginx-traefik-manual-deploys.md) | nginx in Docker behind Traefik, deployed by hand | Accepted |
 | [0010](0010-post-merge-branch-cleanup.md) | Clean up merged branches and worktrees with a post-merge hook | Accepted |
-| [0011](0011-static-open-data-import.md) | Food and place data imported offline from open sources | Accepted |
+| [0011](0011-static-open-data-import.md) | Food and place data imported offline from open sources | Superseded by 0012 |
+| [0012](0012-food-data-in-supabase-edited-by-admin.md) | Food and place data in Supabase, edited by an admin | Accepted |
 
 Add a row here with every new ADR.
 

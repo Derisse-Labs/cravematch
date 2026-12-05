@@ -8,14 +8,15 @@
     "build": "tsc --noEmit && vite build",
     "preview": "vite preview --host 0.0.0.0",
     "icons": "node scripts/generate-icons.mjs",
-    "import:places": "node scripts/import-places.ts"
+    "import:places": "node --env-file-if-exists=.env --env-file-if-exists=.env.local scripts/import-places.ts"
   },
   "packageManager": "pnpm@10.12.1",
   "dependencies": {
     "@supabase/supabase-js": "^2.120.0",
     "canvas-confetti": "^1.9.4",
     "react": "^19.3.1",
-    "react-dom": "^19.3.1"
+    "react-dom": "^19.3.1",
+    "workbox-window": "^7.4.1"
   },
   "devDependencies": {
     "@tailwindcss/vite": "^4.3.5",

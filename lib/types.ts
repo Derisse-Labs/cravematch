@@ -12,6 +12,16 @@ export type FoodPlace = {
   tags?: string[];
   openingHours?: string;
   source?: "osm" | "overture" | "manual";
+  // Recorded by the owner (spec 0008); unused until then.
+  pricePaidK?: number;
+  rating?: number;
+  note?: string;
+};
+
+export type PhotoCredit = {
+  author: string;
+  license: string;
+  sourceUrl: string;
 };
 
 export type FoodItem = {
@@ -19,6 +29,8 @@ export type FoodItem = {
   name: string;
   emoji: string;
   image: string;
+  // Absent for the owner's own photos, which need no credit.
+  photoCredit?: PhotoCredit;
   places: FoodPlace[];
 };
 

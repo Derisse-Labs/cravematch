@@ -26,7 +26,7 @@
 - Vite + React + TypeScript PWA (`vite-plugin-pwa`), Tailwind v4. No Next.js, no server of our own.
 - Single page only. No route-based UI flow; the screen is chosen by `step` in `lib/use-room-session.ts`.
 - Rooms live in self-hosted Supabase (schema `cravematch`); users sign in anonymously.
-- Use only the static food data in `lib/foods.ts`.
+- Food data lives in Supabase (tables `dishes`, `places`, `dish_places`); only admins write it (ADR 0012). Only free, storable sources: OpenStreetMap, Wikimedia Commons, the owner's own photos and notes. Never Google Places, Yelp or TripAdvisor data.
 - Sync with Supabase Realtime, with a 10-second poll as fallback.
 - Never put the `service_role` key, or any other secret, in the app or the repo. The anon key is public by design.
 - Keep the app fast and simple.
@@ -38,6 +38,8 @@
 - `lib/supabase.ts` creates the client (schema `cravematch`) and the anonymous session.
 - `lib/room-client.ts` talks to Supabase: RPCs `create_room`, `join_room`, `leave_room`; tables `rooms`, `room_members`, `likes`; the Realtime subscription.
 - `lib/use-room-session.ts` holds the session state, screen steps, Realtime refetch and the fallback poll.
+- `lib/deck.ts` loads the deck (`get_deck()`), caches it in local storage, and swaps in a fresh copy only on the home screen.
+- `scripts/import-places.ts` (dev only) finds OSM places per dish and sends them to the database with `--push` as an admin.
 - Place ranking (`lib/place-ranking.ts`) and the map embed (`lib/place-map.ts`) run in the browser.
 - Explainer with diagrams: "CraveMatch: how it works" (Claude doc).
 
@@ -46,6 +48,7 @@
 - Admin steps, run once as `supabase_admin`: `bootstrap/cravematch.sql` (schema, migrator role, grants), `bootstrap/cravematch-realtime.sql` (Realtime publication, after the migration).
 - Matches are decided only in the database (trigger `sync_match`); clients never write `matched_food_id`.
 - Rooms and members are written only through the RPCs; clients may insert likes and the host may update `place_prompt`, `preferences_ready`.
+- The deck is read by everyone and written only by users in `cravematch.admins` (email + password account, added by hand in Studio). Rows are hidden, never deleted; the import skips rows with `edited = true`.
 - Migrations are forward-only. Back up production before running one.
 
 ## Behavior Rules
