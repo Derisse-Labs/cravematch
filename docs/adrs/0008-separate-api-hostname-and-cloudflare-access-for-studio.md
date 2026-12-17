@@ -1,6 +1,6 @@
 # 0008. A separate API hostname; Studio behind Cloudflare Access only
 
-- Status: Accepted
+- Status: Superseded by 0014
 - Date: 2026-12-04
 
 ## Context

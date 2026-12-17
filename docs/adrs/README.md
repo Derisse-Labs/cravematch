@@ -17,12 +17,13 @@ One file per decision that is hard to reverse or that a future reader would ask 
 | [0005](0005-room-rules-enforced-in-the-database.md) | Room rules and the match are enforced in the database | Accepted |
 | [0006](0006-realtime-with-refetch-and-polling-fallback.md) | Live updates through Realtime, with refetch and a polling fallback | Accepted |
 | [0007](0007-dbmate-migrations.md) | dbmate for database migrations | Accepted |
-| [0008](0008-separate-api-hostname-and-cloudflare-access-for-studio.md) | A separate API hostname; Studio behind Cloudflare Access only | Accepted |
+| [0008](0008-separate-api-hostname-and-cloudflare-access-for-studio.md) | A separate API hostname; Studio behind Cloudflare Access only | Superseded by 0014 |
 | [0009](0009-docker-nginx-traefik-manual-deploys.md) | nginx in Docker behind Traefik, deployed by hand | Superseded by 0013 |
 | [0010](0010-post-merge-branch-cleanup.md) | Clean up merged branches and worktrees with a post-merge hook | Accepted |
 | [0011](0011-static-open-data-import.md) | Food and place data imported offline from open sources | Superseded by 0012 |
 | [0012](0012-food-data-in-supabase-edited-by-admin.md) | Food and place data in Supabase, edited by an admin | Accepted |
 | [0013](0013-ci-cd-ghcr-vps.md) | CI on every PR; merges to main deployed from GHCR by GitHub Actions | Accepted |
+| [0014](0014-api-hostname-serves-app-paths-only.md) | The API hostname serves app paths only; Studio behind Cloudflare Access | Accepted |
 
 Add a row here with every new ADR.
 
