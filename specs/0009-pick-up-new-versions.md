@@ -1,6 +1,6 @@
 # 0009. Pick up a new version without repeated refreshes
 
-- Status: Approved
+- Status: Implemented
 - Date: 2026-12-05
 - ADRs: none
 
@@ -25,7 +25,7 @@ Why it happens today: `registerType: "autoUpdate"` is set, but nothing reloads t
 
 New behavior:
 1. The service worker is registered from `src/main.tsx` with `registerSW` from `virtual:pwa-register`, still in `autoUpdate` mode. A new worker installs and takes control in the background, but the page keeps running the version it loaded: the plugin's immediate reload is replaced by `onNeedReload`, which only marks a reload as pending.
-2. When a reload is pending and the user is on an idle Home screen (not creating or joining, no error showing), the page reloads once into the new version. On a normal launch this happens while the splash or Home is showing, so the user sees at most one quick reload.
+2. When a reload is pending and the user is on Home and nothing is loading (not creating or joining), the page reloads once into the new version, even when Home shows an error: the error may come from the old version itself, for example an API key that was replaced. On a normal launch this happens while the splash or Home is showing, so the user sees at most one quick reload.
 3. When a reload is pending and the user is in a room (Preferences, Swipe, Match or Locations), nothing happens. The reload happens the next time they are on an idle Home, for example after leaving the room. If they never get there, the next launch loads the new version.
 4. A guest who opens a `?room=` link goes straight to Swipe, so the update waits until they reach Home. The room is never interrupted.
 5. When the app comes back to the foreground (`visibilitychange` to visible), it asks the browser to check for a new `sw.js`, at most once a minute. This is how an installed phone that stays open in the background picks up a deploy.
@@ -40,7 +40,7 @@ None. Front end only:
 - `package.json`: add `workbox-window` (needed by `virtual:pwa-register`).
 - `lib/app-update.ts` (new): `startAppUpdates()` registers the worker with `onNeedReload` and the foreground check; `useReloadForUpdateWhen(canReload)` reloads once when a reload is pending and `canReload` is true.
 - `src/main.tsx`: calls `startAppUpdates()` (production builds only).
-- `components/crave-match-app.tsx`: `useReloadForUpdateWhen(step === "home" && !isLoading && !error)`.
+- `components/crave-match-app.tsx`: `useReloadForUpdateWhen(step === "home" && !isLoading)`.
 - `src/vite-env.d.ts`: references the `vite-plugin-pwa/vanillajs` types.
 
 ## Acceptance criteria

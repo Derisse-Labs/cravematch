@@ -43,8 +43,9 @@ export function CraveMatchApp() {
   const error = errorCopy(session.error);
 
   // A new version reloads the page only on an idle Home: not in a room,
-  // not while creating or joining, and not over an error the user still has to read.
-  useReloadForUpdateWhen(session.step === "home" && !session.isLoading && !session.error);
+  // not while creating or joining. It does reload over an error: the old version may be the
+  // cause (a replaced API key leaves it failing on Home with no other way out).
+  useReloadForUpdateWhen(session.step === "home" && !session.isLoading);
 
   // Remember the step we came from to pick the transition (state adjusted during render).
   const [steps, setSteps] = useState({ current: session.step, previous: session.step });
